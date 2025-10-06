@@ -109,6 +109,11 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
       bool doKeep = false;
       if (tf.GetHeader()->type == TimeFrame::META) {
          LOG(info) << " META information";
+         #ifdef 1
+         {
+            LOG(info) << "TF(META) id : " << tf.GetHeader()->timeFrameId;
+         }
+         #endif
          doKeep = true;
       } else {
 
