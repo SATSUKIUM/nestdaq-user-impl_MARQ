@@ -114,7 +114,7 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
             LOG(info) << "TF(META) id : " << tf.GetHeader()->timeFrameId;
          }
          #endif
-         #if 1
+         #if 0
          {
             std::ofstream outFile("/home/nestdaq/kashima/run/TFid_output.txt", std::ios::app);
             outFile << "TF(META) id : " << tf.GetHeader()->timeFrameId << std::endl;
