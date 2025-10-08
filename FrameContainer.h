@@ -85,7 +85,7 @@ namespace nestdaq {
    protected:
       datatype* fData;
       uint64_t fNumData;
-   };
+   }; // DataFrame
 
    
    template <class frametype, class child>
