@@ -33,7 +33,7 @@ double FilterTimeFrameSliceBySomething::TFRange(TTF& tf)
     double first_hit = -1;
     double last_hit = 0;
 
-    auto& TFheader = tf.GetHeader();
+    auto TFheader = tf.GetHeader();
     double numFEE = TFheader->numSource;
 
     int numSTF = tf.size();
@@ -43,7 +43,7 @@ double FilterTimeFrameSliceBySomething::TFRange(TTF& tf)
     
     int STF_count = 0;
     for(auto& STF : tf){
-        auto& STFheader = STF->GetHeader();
+        auto STFheader = STF->GetHeader();
         int numHBF = STFheader->numMessages;
         std::cout << "numHBF : " << numHBF << " (supposed to be 4?)" << std::endl;
 
