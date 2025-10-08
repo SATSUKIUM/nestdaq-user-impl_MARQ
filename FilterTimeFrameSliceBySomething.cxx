@@ -25,6 +25,33 @@ namespace bpo = boost::program_options;
 FilterTimeFrameSliceBySomething::FilterTimeFrameSliceBySomething()
 {
 }
+double FilterTimeFrameSliceBySomething::TFRange(TTF& tf)
+{
+    // analyze TF(meta)
+
+    double time_range;
+    double first_hit = -1;
+    double last_hit = 0;
+
+    auto& TFheader = tf.GetHeader();
+    double numFEE = TFheader->numSource;
+
+    int numSTF = tf.size();
+
+    std::cout << "numFEE : " << numFEE << std::endl;
+    std::cout << "numSTF : " << numSTF << std::endl;
+    
+    int STF_count = 0;
+    for(auto& STF : tf){
+        auto& STFheader = STF->GetHeader();
+        int numHBF = STFheader->numMessages;
+        std::cout << "numHBF : " << numHBF << " (supposed to be 4?)" << std::endl;
+
+    }
+
+    return 0;
+}
+
 
 bool FilterTimeFrameSliceBySomething::ProcessSlice(TTF& tf)
 {
@@ -87,7 +114,7 @@ bool FilterTimeFrameSliceBySomething::ProcessSlice(TTF& tf)
             } else if (header->femType == SubTimeFrame::TDC64H_V3) {
                 TDC64H_V3::tdc64 tdc;
                 TDC64H_V3::Unpack(hbf->UncheckedAt(i), &tdc);
-                if (header->femId == 0xc0a802aa) {
+                if (header->femId == 0xc0a802aa) {// T1を読み出すAMANEQ
                     if (tdc.ch == 12) {
                         // TOF
                         t1tof_r_hits.push_back(std::make_unique<int>(tdc.tdc));
@@ -95,7 +122,7 @@ bool FilterTimeFrameSliceBySomething::ProcessSlice(TTF& tf)
                         // TOF
                         t1tof_l_hits.push_back(std::make_unique<int>(tdc.tdc));
                     }
-                } else if (header->femId == 0xc0a802a9) {
+                } else if (header->femId == 0xc0a802a9) {// UTOFを読み出すAMANEQ
                     if (tdc.ch == 10) {
                         // TOF
                         utof_r_hits.push_back(std::make_unique<int>(tdc.tdc));
