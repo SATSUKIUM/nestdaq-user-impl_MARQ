@@ -51,7 +51,7 @@ double FilterTimeFrameSliceBySomething::TFRange(TTF& tf)
 
 
         if(STFheader->femType == SubTimeFrame::TDC64H){
-            if(STFheader->femId == 0xc0a802a9) //UTOFを読み出すAMANEQ
+            if(STFheader->femId == 0xc0a802a9){ //UTOFを読み出すAMANEQ
                 TDC64H_V3::tdc64 tdc;
                 if(first_hit == -1){
                     auto& firsthbf = stf->at(0); // SubTimeFrameの上から１つ目のHB
@@ -64,6 +64,7 @@ double FilterTimeFrameSliceBySomething::TFRange(TTF& tf)
                         last_hit = tdc.tdc;
                     }
                 }
+            }
         }
     }
 
