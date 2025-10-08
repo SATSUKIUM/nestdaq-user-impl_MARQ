@@ -64,7 +64,7 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
 
    if (Receive(inParts, fInputChannelName,0,1) <= 0) return true;
    
-   #if 1
+   #if 0
    unsigned long long startDataSize = 0;
    {  // debug
       std::ofstream outFile("/home/nestdaq/kashima/run/output.txt", std::ios::app);
@@ -114,9 +114,10 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
       if (tf.GetHeader()->type == TimeFrame::META) {
          LOG(info) << " META information";
          #if DEBUG
-            LOG(info) << "\tTF range : " << TFRange(tf);
+            double duration = TFRange(tf);
+            LOG(info) << "\tTF range : " << duration;
          #endif
-         
+
          #if 0
          {
             LOG(info) << "TF(META) id : " << tf.GetHeader()->timeFrameId;
