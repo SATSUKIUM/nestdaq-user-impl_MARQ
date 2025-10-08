@@ -50,10 +50,10 @@ double FilterTimeFrameSliceBySomething::TFRange(TTF& tf)
         std::cout << "numHBF : " << numHBF << " (supposed to be 4?)" << std::endl;
         #endif
 
-
+        TDC64H_V3::tdc64 tdc;
         if(STFheader->femType == SubTimeFrame::TDC64H){
             if(STFheader->femId == 0xc0a802a9){ //UTOFを読み出すAMANEQ
-                TDC64H_V3::tdc64 tdc;
+                
                 if(first_hit == -1){
                     auto& firsthbf = stf->at(0); // SubTimeFrameの上から１つ目のHB
                     TDC64H::Unpack(firsthbf->UncheckedAt(0), &tdc);
