@@ -50,6 +50,7 @@ protected:
    virtual bool ParseMessages(FairMQParts& inParts);
 
    virtual bool ProcessSlice(TTF& ) { return true; }
+   virtual double TFRange(TTF& ) { return 0; }
    
    std::string fInputChannelName;
    std::string fOutputChannelName;
