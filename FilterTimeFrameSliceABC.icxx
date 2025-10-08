@@ -104,11 +104,19 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
    auto t_end = std::chrono::high_resolution_clock::now();
    double elapsed_ms_for_slice = 0; // 全部のsliceを処理するのにかかる時間
 
+   double time_range;
+   double first_hit = -1;
+   double last_hit = 0;
+
    for (uint64_t ifrm = 0, nfrm = fTFs.size(); ifrm < nfrm; ++ifrm) {
       auto& tf = fTFs[ifrm];
       bool doKeep = false;
       if (tf.GetHeader()->type == TimeFrame::META) {
          LOG(info) << " META information";
+         #if DEBUG
+            LOG(info) << "\tTF range : " << TFRange(tf);
+         #endif
+         
          #if 0
          {
             LOG(info) << "TF(META) id : " << tf.GetHeader()->timeFrameId;
