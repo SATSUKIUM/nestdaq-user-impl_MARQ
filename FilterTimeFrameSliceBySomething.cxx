@@ -9,6 +9,7 @@
 #include "UnpackTdc.h"
 #include "SubTimeFrameHeader.h"
 #include "TimeFrameHeader.h"
+#include "FrameContainer.h"
 
 // 書き出しファイル名用
 #include <chrono>
