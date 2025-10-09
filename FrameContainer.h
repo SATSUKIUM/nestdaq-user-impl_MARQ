@@ -16,6 +16,8 @@
 #include "HeartbeatFrameHeader.h"
 #include <iostream>
 
+#define DEBUG 0
+
 namespace nestdaq {
    template <typename frametype> class Header {
    public:
@@ -67,7 +69,7 @@ namespace nestdaq {
 
       template <typename unit>
       void CopyAllTo(std::vector<unit>* output) {
-         #if 0
+         #if DEBUG
          std::cout << std::hex << this->GetHeader()->magic << " n data = " << this->GetNumData() <<  std::endl;
          #endif
          this->template CopyHeaderTo<unit>(output);
@@ -100,7 +102,7 @@ namespace nestdaq {
       }
       template <typename unit> void CopyAllTo(std::vector<unit>* output) {
          this->template CopyHeaderTo<unit>(output);
-         #if 0
+         #if DEBUG
          std::cout << "Header magic : " << std::hex << this->GetHeader()->magic << std::endl;
          #endif
          for (int i = 0,n = this->size(); i < n; ++i) {
