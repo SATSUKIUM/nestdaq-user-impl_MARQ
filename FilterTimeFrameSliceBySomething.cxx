@@ -17,7 +17,7 @@
 #include <iomanip>
 #include <sstream>
 
-#define DEBUG 0
+#define DEBUG 1
 #define OF_DEBUG 0
 
 using nestdaq::FilterTimeFrameSliceBySomething;
@@ -53,15 +53,23 @@ double FilterTimeFrameSliceBySomething::TFRange(TTF& tf)
         TDC64H_V3::tdc64 tdc;
         if(STFheader->femType == SubTimeFrame::TDC64H){
             if(STFheader->femId == 0xc0a802a9){ //UTOFを読み出すAMANEQ
-                if(first_hit == -1){
-                    auto& firsthbf = stf->at(0); // SubTimeFrameの上から１つ目のHB
-                    TDC64H_V3::Unpack(firsthbf->UncheckedAt(0), &tdc);
-                    first_hit = tdc.tdc;
-                }else{
-                    for(auto& hbf : *stf){
-                        int nData = hbf->GetNumData();
-                        TDC64H_V3::Unpack(hbf->UncheckedAt(nData-1), &tdc);
-                        last_hit = tdc.tdc;
+                #if DEBUG
+                    std::cout << "UTOF found" << std::endl;
+                #endif
+
+                for(auto& hbf : *stf){
+                    int nData = hbf->GetNumData();
+                    TDC64H_V3::Unpack(hbf->UncheckedAt(0), &tdc);
+                    if(tdc.ch == 10){
+                        #if DEBUG
+                            std::cout << "\tUTOF R found" << std::endl;
+                        #endif
+                        if(first_hit == -1){
+                            first_hit = tdc.tdc;
+                        }else{
+                            TDC64H_V3::Unpack(hbf->UncheckedAt(nData-1), &tdc);
+                            last_hit = tdc.tdc;
+                        }
                     }
                 }
             }
