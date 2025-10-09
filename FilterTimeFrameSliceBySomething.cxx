@@ -39,11 +39,17 @@ double FilterTimeFrameSliceBySomething::TFRange(TTF& tf)
 
     int numSTF = tf.size();
 
+    #if DEBUG
     std::cout << "numFEE : " << numFEE << std::endl;
     std::cout << "numSTF : " << numSTF << std::endl;
+    #endif
     
-    // int STF_count = 0;
+    int STF_count = 0;
     for(auto& stf : tf){
+        #if 1
+            std::cout << "\t#stf : " << STF_count << std::endl;
+            STF_count++;
+        #endif
         auto STFheader = stf->GetHeader();
         int numHBF = STFheader->numMessages;
         #if 0
