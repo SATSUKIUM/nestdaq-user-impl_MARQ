@@ -50,6 +50,9 @@ double FilterTimeFrameSliceBySomething::TFRange(TTF& tf)
             std::cout << "\t#stf : " << STF_count << std::endl;
             STF_count++;
         #endif
+        #if 1
+            std::cout << "numHBF : " << stf->size() <<std::endl;
+        #endif
         auto STFheader = stf->GetHeader();
         int numHBF = STFheader->numMessages;
         #if 0
