@@ -100,7 +100,9 @@ namespace nestdaq {
       }
       template <typename unit> void CopyAllTo(std::vector<unit>* output) {
          this->template CopyHeaderTo<unit>(output);
-         std::cout << std::hex << this->GetHeader()->magic << std::endl;
+         #if 0
+         std::cout << "Header magic : " << std::hex << this->GetHeader()->magic << std::endl;
+         #endif
          for (int i = 0,n = this->size(); i < n; ++i) {
             this->at(i)->template CopyAllTo<unit>(output);
          }
