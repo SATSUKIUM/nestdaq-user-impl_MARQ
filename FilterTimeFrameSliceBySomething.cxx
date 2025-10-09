@@ -68,7 +68,7 @@ double FilterTimeFrameSliceBySomething::TFRange(TTF& tf)
         }
     }
 
-    return (last_hit - first_hit)*0.9762265*0.0001;
+    return (last_hit - first_hit)*0.9762265*0.001;
 }
 
 
