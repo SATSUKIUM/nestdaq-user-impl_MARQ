@@ -60,7 +60,7 @@ double FilterTimeFrameSliceBySomething::TFRange(TTF& tf)
         int nData = 0;
         if(STFheader->femType == SubTimeFrame::TDC64H_V3){
             if(STFheader->femId == 0xc0a802a9){ //UTOFを読み出すAMANEQ
-                #if 1
+                #if 0
                 std::cout << std::hex
                     << "femId=" << STFheader->femId
                     << " femType=" << STFheader->femType
@@ -73,6 +73,10 @@ double FilterTimeFrameSliceBySomething::TFRange(TTF& tf)
                 #endif
 
                 for(auto& hbf : *stf){
+                    #if 1
+                        std::cout << "hbf ptr = " << hbf << std::endl;
+                    #endif
+
                     int nData = 0;
                     nData = hbf->GetNumData();
                     if(nData == 0){
