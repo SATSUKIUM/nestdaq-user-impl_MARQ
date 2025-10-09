@@ -58,7 +58,7 @@ double FilterTimeFrameSliceBySomething::TFRange(TTF& tf)
                     TDC64H_V3::Unpack(firsthbf->UncheckedAt(0), &tdc);
                     first_hit = tdc.tdc;
                 }else{
-                    for(auto& hbf : stf){
+                    for(auto& hbf : *stf){
                         int nData = hbf->GetNumData();
                         TDC64H_V3::Unpack(hbf->UncheckedAt(nData-1), &tdc);
                         last_hit = tdc.tdc;
