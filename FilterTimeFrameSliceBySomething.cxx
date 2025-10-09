@@ -60,6 +60,14 @@ double FilterTimeFrameSliceBySomething::TFRange(TTF& tf)
         int nData = 0;
         if(STFheader->femType == SubTimeFrame::TDC64H_V3){
             if(STFheader->femId == 0xc0a802a9){ //UTOFを読み出すAMANEQ
+                #if 1
+                std::cout << std::hex
+                    << "femId=" << STFheader->femId
+                    << " femType=" << STFheader->femType
+                    << " len=" << STFheader->length
+                    << " hlen=" << STFheader->hLength
+                    << std::dec << std::endl;
+                #endif
                 #if DEBUG
                     std::cout << "AMANEQ which is in charge of R/O UTOF found" << std::endl;
                 #endif
@@ -69,8 +77,6 @@ double FilterTimeFrameSliceBySomething::TFRange(TTF& tf)
                     nData = hbf->GetNumData();
                     if(nData == 0){
                         std::cout << "no tdc hits or error" << std::endl;
-                    }else{
-                        return -1;
                         continue;
                     }
 
