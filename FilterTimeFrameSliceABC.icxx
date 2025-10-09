@@ -115,7 +115,9 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
          LOG(info) << " META information";
          #if DEBUG
             double duration = TFRange(tf);
+            if(duration > 0){
             LOG(info) << "\tTF range : " << duration;
+            }
          #endif
 
          #if 0

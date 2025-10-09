@@ -67,7 +67,13 @@ double FilterTimeFrameSliceBySomething::TFRange(TTF& tf)
                 for(auto& hbf : *stf){
                     int nData = 0;
                     nData = hbf->GetNumData();
-                    if(nData == 0) std::cout << "no tdc hits or error" << std::endl;
+                    if(nData == 0){
+                        std::cout << "no tdc hits or error" << std::endl;
+                    }else{
+                        return -1;
+                        continue;
+                    }
+
                     #if 1
                         std::cout << "\t\t# of TDC hits in HBF : " << nData << std::endl;
                     #endif
