@@ -57,14 +57,20 @@ double FilterTimeFrameSliceBySomething::TFRange(TTF& tf)
         #endif
 
         TDC64H_V3::tdc64 tdc;
+        int nData = 0;
         if(STFheader->femType == SubTimeFrame::TDC64H_V3){
             if(STFheader->femId == 0xc0a802a9){ //UTOFを読み出すAMANEQ
                 #if DEBUG
-                    std::cout << "UTOF found" << std::endl;
+                    std::cout << "AMANEQ which is in charge of R/O UTOF found" << std::endl;
                 #endif
 
                 for(auto& hbf : *stf){
-                    int nData = hbf->GetNumData();
+                    int nData = 0;
+                    nData = hbf->GetNumData();
+                    if(nData == 0) std::cout << "no tdc hits or error" << std::endl;
+                    #if 1
+                        std::cout << "\t\t# of TDC hits in HBF : " << nData << std::endl;
+                    #endif
                     TDC64H_V3::Unpack(hbf->UncheckedAt(0), &tdc);
                     if(tdc.ch == 10){
                         #if DEBUG
