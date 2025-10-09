@@ -50,12 +50,11 @@ double FilterTimeFrameSliceBySomething::TFRange(TTF& tf)
         std::cout << "numHBF : " << numHBF << " (supposed to be 4?)" << std::endl;
         #endif
 
-        // TDC64H_V3::tdc64 tdc;
-        // if(STFheader->femType == SubTimeFrame::TDC64H){
-        //     if(STFheader->femId == 0xc0a802a9){ //UTOFを読み出すAMANEQ
-                
-        //         if(first_hit == -1){
-        //             auto& firsthbf = stf->at(0); // SubTimeFrameの上から１つ目のHB
+        TDC64H_V3::tdc64 tdc;
+        if(STFheader->femType == SubTimeFrame::TDC64H){
+            if(STFheader->femId == 0xc0a802a9){ //UTOFを読み出すAMANEQ
+                if(first_hit == -1){
+                    auto& firsthbf = stf->at(0); // SubTimeFrameの上から１つ目のHB
         //             TDC64H::Unpack(firsthbf->UncheckedAt(0), &tdc);
         //             first_hit = tdc.tdc;
         //         }else{
@@ -64,9 +63,9 @@ double FilterTimeFrameSliceBySomething::TFRange(TTF& tf)
         //                 TDC64H::Unpack(hbf->UncheckedAt(nData-1), &tdc);
         //                 last_hit = tdc.tdc;
         //             }
-        //         }
-        //     }
-        // }
+                }
+            }
+        }
     }
 
     return (last_hit - first_hit)*0.9762265*0.0001;
