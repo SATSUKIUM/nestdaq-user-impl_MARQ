@@ -55,14 +55,14 @@ double FilterTimeFrameSliceBySomething::TFRange(TTF& tf)
             if(STFheader->femId == 0xc0a802a9){ //UTOFを読み出すAMANEQ
                 if(first_hit == -1){
                     auto& firsthbf = stf->at(0); // SubTimeFrameの上から１つ目のHB
-        //             TDC64H::Unpack(firsthbf->UncheckedAt(0), &tdc);
-        //             first_hit = tdc.tdc;
-        //         }else{
-        //             for(auto& hbf : stf){
-        //                 int nData = hbf->GetNumData();
-        //                 TDC64H::Unpack(hbf->UncheckedAt(nData-1), &tdc);
-        //                 last_hit = tdc.tdc;
-        //             }
+                    TDC64H_V3::Unpack(firsthbf->UncheckedAt(0), &tdc);
+                    first_hit = tdc.tdc;
+                }else{
+                    for(auto& hbf : stf){
+                        int nData = hbf->GetNumData();
+                        TDC64H_V3::Unpack(hbf->UncheckedAt(nData-1), &tdc);
+                        last_hit = tdc.tdc;
+                    }
                 }
             }
         }
