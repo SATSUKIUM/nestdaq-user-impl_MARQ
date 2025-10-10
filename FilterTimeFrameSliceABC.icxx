@@ -16,6 +16,9 @@
 #include <chrono> //処理時間計測用
 
 #define DEBUG 1
+#define DEBUG_throughput 1
+#define DEBUG_TFRange 0
+#define DEBUG_TTFdump 1
 
 using nestdaq::FilterTimeFrameSliceABC;
 namespace bpo = boost::program_options;
@@ -111,9 +114,12 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
    for (uint64_t ifrm = 0, nfrm = fTFs.size(); ifrm < nfrm; ++ifrm) {
       auto& tf = fTFs[ifrm];
       bool doKeep = false;
+      #if DEBUG_TTFdump
+      TTFdump(tf);
+      #endif
       if (tf.GetHeader()->type == TimeFrame::META) {
          LOG(info) << " META information";
-         #if DEBUG
+         #if DEBUG_TFRange
             double duration = TFRange(tf);
             if(duration > 0){
             LOG(info) << "\tTF range : " << duration;
