@@ -51,6 +51,7 @@ protected:
 
    virtual bool ProcessSlice(TTF& ) { return true; }
    virtual double TFRange(TTF& ) { return 0; }
+   virtual void TTFdump(TTF& ) {}
    
    std::string fInputChannelName;
    std::string fOutputChannelName;
