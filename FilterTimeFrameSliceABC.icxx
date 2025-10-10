@@ -18,7 +18,8 @@
 #define DEBUG 1
 #define DEBUG_throughput 1
 #define DEBUG_TFRange 0
-#define DEBUG_TTFdump 1
+#define DEBUG_TTFdump 0
+#define DEBUG_output_TTFdump 1
 
 using nestdaq::FilterTimeFrameSliceABC;
 namespace bpo = boost::program_options;
@@ -67,6 +68,18 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
 
    if (Receive(inParts, fInputChannelName,0,1) <= 0) return true;
    
+   #if DEBUG_output_TTFdump
+   std::ofstream ofs("/home/nestdaq/kashima/run/output_TFlength.txt", std::ios::app);
+   ofs << "ConditionalRun" << std::endl;
+   for(uint64_t iTF = 0, nTFs = fTFs.size(); iTF < nTFs; ++iTF){
+      auto& tf = fTFs[iTF];
+      if(tf.GetHeader->type == TimeFrame::META){
+         ofs << "meta_tf_size=" << tf.GetRealLength();
+      }
+   }
+   ofs << "nSlices=" << fTFs.size()-1 << std::endl; // metaを除いたTFの数、つまりsliceの数
+   ofs.close();
+   #endif
    #if 0
    unsigned long long startDataSize = 0;
    {  // debug
