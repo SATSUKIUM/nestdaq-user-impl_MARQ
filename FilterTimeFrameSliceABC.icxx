@@ -68,18 +68,6 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
 
    if (Receive(inParts, fInputChannelName,0,1) <= 0) return true;
    
-   #if DEBUG_output_TTFdump
-   std::ofstream ofs("/home/nestdaq/kashima/run/output_TFlength.txt", std::ios::app);
-   ofs << "ConditionalRun" << std::endl;
-   for(uint64_t iTF = 0, nTFs = fTFs.size(); iTF < nTFs; ++iTF){
-      auto& tf = fTFs[iTF];
-      if(tf.GetHeader->type == TimeFrame::META){
-         ofs << "meta_tf_size=" << tf.GetRealLength();
-      }
-   }
-   ofs << "nSlices=" << fTFs.size()-1 << std::endl; // metaを除いたTFの数、つまりsliceの数
-   ofs.close();
-   #endif
    #if 0
    unsigned long long startDataSize = 0;
    {  // debug
@@ -112,6 +100,19 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
    //if (fDoCheck) {
    // LOG(info) << "num tf = " << fTFs.size();
 //   }
+
+   #if DEBUG_output_TTFdump
+   std::ofstream ofs("/home/nestdaq/kashima/run/output_TFlength.txt", std::ios::app);
+   ofs << "ConditionalRun" << std::endl;
+   for(uint64_t iTF = 0, nTFs = fTFs.size(); iTF < nTFs; ++iTF){
+      auto& tf = fTFs[iTF];
+      if(tf.GetHeader->type == TimeFrame::META){
+         ofs << "meta_tf_size=" << tf.GetRealLength();
+      }
+   }
+   ofs << "nSlices=" << fTFs.size()-1 << std::endl; // metaを除いたTFの数、つまりsliceの数
+   ofs.close();
+   #endif
 
    int isSliceExist = 0; // sliceあるかどうか
    int numSlice = 0; // sliceつまりコインシデンスの数
