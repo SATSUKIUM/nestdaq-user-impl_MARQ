@@ -75,7 +75,8 @@ double FilterTimeFrameSliceBySomething::TFRange(TTF& tf)
                     std::cout << "AMANEQ which is in charge of R/O UTOF found" << std::endl;
                 #endif
 
-                for(auto& hbf : *stf){
+                auto& hbf = stf->at(0); // stfをループするんじゃなくて、hbfがTFSで結合されている(かも)という話を古川さんから聞いたので最初の要素だけ使ってみる。(実際、stf->size()は1だった)
+                // for(auto& hbf : *stf){
                     #if 1
                         std::cout << "hbf ptr = " << hbf << std::endl;
                     #endif
@@ -102,7 +103,7 @@ double FilterTimeFrameSliceBySomething::TFRange(TTF& tf)
                             last_hit = tdc.tdc;
                         }
                     }
-                }
+                // }
             }
         }
     }
