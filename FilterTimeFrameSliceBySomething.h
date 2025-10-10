@@ -33,6 +33,7 @@ public:
 
    virtual bool ProcessSlice(TTF& ) override;
    virtual double TFRange(TTF& ) override;
+   virtual void TTFdump(TTF& ) override;
    std::map<int, std::vector<int>> GeoIDs;//チャンネルマップ(Geo=Ipアドレス)
 };
 
