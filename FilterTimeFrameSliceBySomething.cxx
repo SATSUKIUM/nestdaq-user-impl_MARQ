@@ -26,6 +26,48 @@ namespace bpo = boost::program_options;
 FilterTimeFrameSliceBySomething::FilterTimeFrameSliceBySomething()
 {
 }
+void FilterTimeFrameSliceBySomething::TTFdump(TTF& tf)
+{
+    int numSTF = tf.size();
+    auto TFheader = tf.GetHeader();
+    double numFEE = TFheader->numSource;
+    #if 1
+    std::cout << "tf.size() : " << numSTF << "\ntf.GetHeader->numSource : " << numFEE << std::endl;
+    #endif
+
+    #if 1
+    if(TFheader->type == TimeFrame::META) // TimeFrameHeader.hによると、TimeFrame名前空間のMETAはuint16_tの1という値である
+    {
+        std::cout << "meta tf received" << std::endl;
+    }else if(TFheader->type == TimeFrame::SLICE) // TimeFrame::SLICE == uint16_t 2
+    {
+        std::cout << "slice tf received" << std::endl;
+    }
+    #endif
+
+    #if 1
+    if(TFheader->type == TimeFrame::META){
+        std::cout << "meta tf length (supposed to be fixed length?) " << "\n\ttf.GetRealLength() : " << tf.GetRealLength() << std::endl;
+    }
+    #endif
+
+    for(auto& stf : tf){
+        auto STFheader = stf->GetHeader();
+        #if 1
+        std::cout << "STFheader->numMessages : " << STFheader->numMessages;
+        #endif
+
+        std::cout << "STFheader->femType : " << STFheader->femType << std::endl;
+        std::cout << "STFheader->femId : " << STFheader->femId << std::endl;
+        for(auto& hbf : *stf){
+            double numData = 0;
+            // auto& HBFheader = hbf->GetHeader();
+            numData = hbf->GetNumData(); // FrameContainer.hのDataFrameクラスに実装されたメンバ関数(実態はHBFのサイズをデータタイプ(の大きさ)で割った値)
+            std::cout << "hbf->GetNumData() : " << numData << std::endl;
+        }
+    }
+    
+}
 double FilterTimeFrameSliceBySomething::TFRange(TTF& tf)
 {
     // analyze TF(meta)
@@ -50,7 +92,7 @@ double FilterTimeFrameSliceBySomething::TFRange(TTF& tf)
             std::cout << "\t#stf : " << STF_count << std::endl;
             STF_count++;
         #endif
-        #if 1
+        #if 0
             std::cout << "numHBF : " << stf->size() <<std::endl;
         #endif
         auto STFheader = stf->GetHeader();
@@ -71,13 +113,13 @@ double FilterTimeFrameSliceBySomething::TFRange(TTF& tf)
                     << " hlen=" << STFheader->hLength
                     << std::dec << std::endl;
                 #endif
-                #if DEBUG
+                #if 0
                     std::cout << "AMANEQ which is in charge of R/O UTOF found" << std::endl;
                 #endif
 
                 auto& hbf = stf->at(0); // stfをループするんじゃなくて、hbfがTFSで結合されている(かも)という話を古川さんから聞いたので最初の要素だけ使ってみる。(実際、stf->size()は1だった)
                 // for(auto& hbf : *stf){
-                    #if 1
+                    #if 0
                         std::cout << "hbf ptr = " << hbf << std::endl;
                     #endif
 
