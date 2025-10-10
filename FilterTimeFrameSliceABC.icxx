@@ -115,7 +115,9 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
       auto& tf = fTFs[ifrm];
       bool doKeep = false;
       #if DEBUG_TTFdump
-      TTFdump(tf);
+      if(tf.GetHeader()->type == TimeFrame::META){
+         TTFdump(tf);
+      }
       #endif
       if (tf.GetHeader()->type == TimeFrame::META) {
          LOG(info) << " META information";
