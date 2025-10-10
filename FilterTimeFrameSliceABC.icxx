@@ -106,7 +106,7 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
    ofs << "ConditionalRun" << std::endl;
    for(uint64_t iTF = 0, nTFs = fTFs.size(); iTF < nTFs; ++iTF){
       auto& tf = fTFs[iTF];
-      if(tf.GetHeader->type == TimeFrame::META){
+      if(tf.GetHeader()->type == TimeFrame::META){
          ofs << "meta_tf_size=" << tf.GetRealLength();
       }
    }
