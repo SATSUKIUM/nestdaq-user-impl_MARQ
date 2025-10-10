@@ -84,6 +84,11 @@ bool TimeFrameSlicerByLogicTiming::ConditionalRun()
    }
 #endif
    ParseMessages(inParts);
+   #if 1
+   {
+      std::cout << "\nfNumHBF\n : " << fNumHBF << std::endl; // supposed to be 4 for T103
+   }
+   #endif
 
    using copyUnit = uint32_t;
    //----------------------------------------------------------------------
