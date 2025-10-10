@@ -31,11 +31,11 @@ void FilterTimeFrameSliceBySomething::TTFdump(TTF& tf)
     int numSTF = tf.size();
     auto TFheader = tf.GetHeader();
     double numFEE = TFheader->numSource;
-    #if 1
+    #if 0
     std::cout << "tf.size() : " << numSTF << "\ntf.GetHeader->numSource : " << numFEE << std::endl;
     #endif
 
-    #if 1
+    #if 0
     if(TFheader->type == TimeFrame::META) // TimeFrameHeader.hによると、TimeFrame名前空間のMETAはuint16_tの1という値である
     {
         std::cout << "meta tf received" << std::endl;
@@ -53,10 +53,11 @@ void FilterTimeFrameSliceBySomething::TTFdump(TTF& tf)
 
     for(auto& stf : tf){
         auto STFheader = stf->GetHeader();
-        #if 1
-        std::cout << "STFheader->numMessages : " << STFheader->numMessages;
+        #if 0
+        std::cout << "STFheader->numMessages : " << STFheader->numMessages << std::endl; // 4かと思ったけど、5なんだよな。
         #endif
 
+        #if 0
         std::cout << "STFheader->femType : " << STFheader->femType << std::endl;
         std::cout << "STFheader->femId : " << STFheader->femId << std::endl;
         for(auto& hbf : *stf){
@@ -65,6 +66,7 @@ void FilterTimeFrameSliceBySomething::TTFdump(TTF& tf)
             numData = hbf->GetNumData(); // FrameContainer.hのDataFrameクラスに実装されたメンバ関数(実態はHBFのサイズをデータタイプ(の大きさ)で割った値)
             std::cout << "hbf->GetNumData() : " << numData << std::endl;
         }
+        #endif
     }
     
 }
