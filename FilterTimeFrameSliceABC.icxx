@@ -104,13 +104,15 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
    #if DEBUG_output_TTFdump
    std::ofstream ofs("/home/nestdaq/kashima/run/output_TFlength.txt", std::ios::app);
    ofs << "ConditionalRun" << std::endl;
+   int nMETA = 0;
    for(uint64_t iTF = 0, nTFs = fTFs.size(); iTF < nTFs; ++iTF){
       auto& tf = fTFs[iTF];
       if(tf.GetHeader()->type == TimeFrame::META){
-         ofs << "meta_tf_size=" << tf.GetRealLength();
+         ofs << "meta_tf_size=" << tf.GetRealLength() << std::endl;
+         nMETA++;
       }
    }
-   ofs << "nSlices=" << fTFs.size()-1 << std::endl; // metaを除いたTFの数、つまりsliceの数
+   ofs << "nSlices=" << fTFs.size()-nMETA << std::endl; // metaを除いたTFの数、つまりsliceの数
    ofs.close();
    #endif
 
@@ -134,7 +136,9 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
       }
       #endif
       if (tf.GetHeader()->type == TimeFrame::META) {
+         #if 0
          LOG(info) << " META information";
+         #endif
          #if DEBUG_TFRange
             double duration = TFRange(tf);
             if(duration > 0){
