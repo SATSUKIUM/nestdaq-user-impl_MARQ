@@ -17,7 +17,7 @@
 #include <iomanip>
 #include <sstream>
 
-#define DEBUG 1
+#define DEBUG 0
 #define OF_DEBUG 0
 
 using nestdaq::FilterTimeFrameSliceBySomething;
@@ -45,7 +45,7 @@ void FilterTimeFrameSliceBySomething::TTFdump(TTF& tf)
     }
     #endif
 
-    #if 1
+    #if 0
     if(TFheader->type == TimeFrame::META){
         std::cout << "meta tf length (supposed to be fixed length?) " << "\n\ttf.GetRealLength() : " << tf.GetRealLength() << std::endl;
     }
@@ -132,7 +132,7 @@ double FilterTimeFrameSliceBySomething::TFRange(TTF& tf)
                         continue;
                     }
 
-                    #if 1
+                    #if 0
                         std::cout << "\t\t# of TDC hits in HBF : " << nData << std::endl;
                     #endif
                     TDC64H_V3::Unpack(hbf->UncheckedAt(0), &tdc);
