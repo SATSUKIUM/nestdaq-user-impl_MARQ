@@ -84,7 +84,7 @@ bool TimeFrameSlicerByLogicTiming::ConditionalRun()
    }
 #endif
    ParseMessages(inParts);
-   #if 1
+   #if 0
    {
       std::cout << "\nfNumHBF\n : " << fNumHBF << std::endl; // is 4 for T103
    }
