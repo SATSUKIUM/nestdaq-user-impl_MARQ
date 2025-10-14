@@ -19,7 +19,7 @@
 #define DEBUG_throughput 1
 #define DEBUG_TFRange 0
 #define DEBUG_TTFdump 0
-#define DEBUG_output_TTFdump 1
+#define DEBUG_output_TTFdump 0
 
 using nestdaq::FilterTimeFrameSliceABC;
 namespace bpo = boost::program_options;
@@ -68,7 +68,7 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
 
    if (Receive(inParts, fInputChannelName,0,1) <= 0) return true;
    
-   #if 0
+   #if DEBUG_throughput
    unsigned long long startDataSize = 0;
    {  // debug
       std::ofstream outFile("/home/nestdaq/kashima/run/output.txt", std::ios::app);
@@ -176,6 +176,7 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
       tf.GetHeader()->length = tf.GetRealLength();
       tf.CopyAllTo<copyUnit>(outdata);
    }
+   #if DEBUG_throughput
    {
       std::ofstream outFile("/home/nestdaq/kashima/run/output.txt", std::ios::app);
       outFile << "isSliceExist: " << isSliceExist << std::endl;
@@ -184,6 +185,7 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
       outFile << "elapsed_ms: " << elapsed_ms_for_slice << std::endl;
       outFile.close();
    }
+   #endif
    
    // LOG(info) << outdata->size() ;
    
@@ -219,7 +221,7 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
    // auto t_end = std::chrono::high_resolution_clock::now();
    // 経過時間をミリ秒単位で取得
    // double elapsed_ms = std::chrono::duration<double, std::milli>(t_end - t_start).count();
-   #if 1
+   #if DEBUG_throughput
    {
       std::ofstream outFile("/home/nestdaq/kashima/run/output.txt", std::ios::app);
       t_end_inparts = std::chrono::high_resolution_clock::now();
