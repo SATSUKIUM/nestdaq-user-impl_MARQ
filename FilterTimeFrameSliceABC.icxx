@@ -113,9 +113,11 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
    }
    #endif
 
+   #if 0
    if (fDoCheck) {
       LOG(info) << "ConditionalRun";
    }
+   #endif
 
    #if DEBUG_throughput_detailed
    auto  t_before_Parse = std::chrono::high_resolution_clock::now();
