@@ -98,6 +98,7 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
    } // debug
    #endif
    #if DEBUG_throughput_detailed
+   {
    unsigned long long inParts_size = 0;
    std::ofstream ofs("/home/nestdaq/kashima/run/output_detailed.txt", std::ios::app);
    ofs << "received_messages" << std::endl;
@@ -109,6 +110,7 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
    }
    ofs << "inParts_size(byte): " << inParts_size << std::endl;
    ofs.close();
+   }
    #endif
 
    if (fDoCheck) {
@@ -218,12 +220,14 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
    }
    #endif
    #if DEBUG_throughput_detailed
+   {
    std::ofstream ofs("/home/nestdaq/kashima/run/output_detailed.txt", std::ios::app);
    ofs << "isSliceExist: " << isSliceExist << std::endl;
    ofs << "numSlice: " << numSlice << std::endl;
    ofs << "sizeSlices: " << sizeSlice << std::endl;
    ofs << "elapsed_TOF_calc: " << elapsed_ms_for_slice << std::endl;
    ofs.close();
+   }
    #endif
    
    //↓これなに
@@ -279,6 +283,7 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
    }
    #endif
    #if DEBUG_throughput_detailed
+   {
    std::ofstream ofs("/home/nestdaq/kashima/run/output_detailed.txt", std::ios::app);
    double elapsed_us_Recv = std::chrono::duration<double, std::micro>(t_Rec - t_CondRun).count();
    double elapsed_us_Parse = std::chrono::duration<double, std::micro>(t_after_Parse - t_before_Parse).count();
@@ -289,6 +294,7 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
    ofs << "elapsed_us_Send: " << elapsed_us_Send << std::endl;
    ofs << "total_elapsed_us: " << total_elapsed_us << std::endl;
    ofs.close();
+   }
    #endif
 
    return true;
