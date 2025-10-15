@@ -16,10 +16,11 @@
 #include <chrono> //処理時間計測用
 
 #define DEBUG 1
-#define DEBUG_throughput 1
+#define DEBUG_throughput 0
 #define DEBUG_TFRange 0
 #define DEBUG_TTFdump 0
 #define DEBUG_output_TTFdump 0
+#define DEBUG_throughput_detailed 1
 
 using nestdaq::FilterTimeFrameSliceABC;
 namespace bpo = boost::program_options;
@@ -53,6 +54,9 @@ void FilterTimeFrameSliceABC::PreRun()
 
 bool FilterTimeFrameSliceABC::ConditionalRun()
 {
+   #if DEBUG_throughput_detailed
+   auto t_CondRun = std::chrono::high_resolution_clock::now();
+   #endif
    fDoCheck = fKTimer[0].Check();
    for (auto& tf : fTFs) {
       tf.Clear();
@@ -61,12 +65,19 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
    
    FairMQParts inParts;
    FairMQParts outParts;
+   #if DEBUG_throughput
    // メッセージをTFSから受け取る直前でストップウォッチ開始
    auto t_start_inparts = std::chrono::high_resolution_clock::now();
    auto t_end_inparts = std::chrono::high_resolution_clock::now();
    double elapsed_ms_inparts = 0; // 全部のsliceを処理するのにかかる時間
+   #endif
+
+   
 
    if (Receive(inParts, fInputChannelName,0,1) <= 0) return true;
+   #if DEBUG_throughput_detailed
+   auto t_Rec = std::chrono::high_resolution_clock::now();
+   #endif
    
    #if DEBUG_throughput
    unsigned long long startDataSize = 0;
@@ -86,12 +97,32 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
       outFile.close();
    } // debug
    #endif
+   #if DEBUG_throughput_detailed
+   unsigned long long inParts_size = 0;
+   std::ofstream ofs("/home/nestdaq/kashima/run/output_detailed.txt", std::ios::app);
+   ofs << "received_messages" << std::endl;
+   for(int i=0; i<inParts.Size(); ++i){
+      const auto& msg = inParts.At(i);
+      unsigned long long partSize = msg->GetSize();
+      inParts_size += partSize;
+      // ofs << "Message_index: " << i << " size: " << partSize << " [byte]" << std::endl;
+   }
+   ofs << "inParts_size(byte): " << inParts_size << std::endl;
+   ofs.close();
+   #endif
 
    if (fDoCheck) {
       LOG(info) << "ConditionalRun";
    }
 
+   #if DEBUG_throughput_detailed
+   auto  t_before_Parse = std::chrono::high_resolution_clock::now();
+   #endif
    ParseMessages(inParts);
+   #if DEBUG_throughput_detailed
+   auto t_after_Parse = std::chrono::high_resolution_clock::now();
+   #endif
+
 
    using copyUnit = uint32_t;
 
@@ -165,7 +196,7 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
          t_start = std::chrono::high_resolution_clock::now();
          doKeep = ProcessSlice(tf);
          t_end = std::chrono::high_resolution_clock::now();
-         elapsed_ms_for_slice += std::chrono::duration<double, std::milli>(t_end - t_start).count();
+         elapsed_ms_for_slice += std::chrono::duration<double, std::micro>(t_end - t_start).count();
 
 
          sizeSlice += tf.GetRealLength();
@@ -186,9 +217,17 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
       outFile.close();
    }
    #endif
+   #if DEBUG_throughput_detailed
+   std::ofstream ofs("/home/nestdaq/kashima/run/output_detailed.txt", std::ios::app);
+   ofs << "isSliceExist: " << isSliceExist << std::endl;
+   ofs << "numSlice: " << numSlice << std::endl;
+   ofs << "sizeSlices: " << sizeSlice << std::endl;
+   ofs << "elapsed_TOF_calc: " << elapsed_ms_for_slice << std::endl;
+   ofs.close();
+   #endif
    
+   //↓これなに
    // LOG(info) << outdata->size() ;
-   
    FairMQMessagePtr msgall(MessageUtil::NewMessage(*this,std::move(outdataptr)));
    outParts.AddPart(std::move(msgall));
    
@@ -197,6 +236,9 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
       LOG(info) << "num timeframes (including meta) : " << fTFs.size();
    }
 
+   #if DEBUG_throughput_detailed
+   auto t_before_Send = std::chrono::high_resolution_clock::now();
+   #endif
    ////////////////////////////////////////////////////
    // Transfer the data to all of output channel
    ////////////////////////////////////////////////////
@@ -214,8 +256,14 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
       }
       if (fNumDestination==1) {
          std::this_thread::sleep_for(std::chrono::milliseconds(1));
+         #if DEBUG_throughput_detailed
+         std::cout << "\nSleep 1ms\n";
+         #endif
       }
    }
+   #if DEBUG_throughput_detailed
+   auto t_after_Send = std::chrono::high_resolution_clock::now();
+   #endif
    
    // メッセージを送った後でストップウォッチ停止
    // auto t_end = std::chrono::high_resolution_clock::now();
@@ -229,6 +277,18 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
       outFile << "process_time_per_conditionalRun: " << elapsed_ms_inparts << " [ms]" << std::endl;
       outFile.close();
    }
+   #endif
+   #if DEBUG_throughput_detailed
+   std::ofstream ofs("/home/nestdaq/kashima/run/output_detailed.txt", std::ios::app);
+   double elapsed_us_Recv = std::chrono::duration<double, std::micro>(t_Rec - t_CondRun).count();
+   double elapsed_us_Parse = std::chrono::duration<double, std::micro>(t_after_Parse - t_before_Parse).count();
+   double elapsed_us_Send = std::chrono::duration<double, std::micro>(t_after_Send - t_before_Send).count();
+   double total_elapsed_us = std::chrono::duration<double, std::micro>(t_after_Send - t_CondRun).count();
+   ofs << "elapsed_us_Recv: " << elapsed_us_Recv << std::endl;
+   ofs << "elapsed_us_Parse: " << elapsed_us_Parse << std::endl;
+   ofs << "elapsed_us_Send: " << elapsed_us_Send << std::endl;
+   ofs << "total_elapsed_us: " << total_elapsed_us << std::endl;
+   ofs.close();
    #endif
 
    return true;
