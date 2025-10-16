@@ -73,10 +73,12 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
    #endif
 
    
-
+   #if DEBUG_throughput_detailed
+   auto t_Rec_0 = std::chrono::high_resolution_clock::now();
+   #endif
    if (Receive(inParts, fInputChannelName,0,1) <= 0) return true;
    #if DEBUG_throughput_detailed
-   auto t_Rec = std::chrono::high_resolution_clock::now();
+   auto t_Rec_1 = std::chrono::high_resolution_clock::now();
    #endif
    
    #if DEBUG_throughput
@@ -287,10 +289,12 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
    #if DEBUG_throughput_detailed
    {
    std::ofstream ofs("/home/nestdaq/kashima/run/output_detailed.txt", std::ios::app);
-   double elapsed_us_Recv = std::chrono::duration<double, std::micro>(t_Rec - t_CondRun).count();
+   double elapsed_us_before_Recv = std::chrono::duration<double, std::micro>(t_Rec_0 - t_CondRun).count();
+   double elapsed_us_Recv = std::chrono::duration<double, std::micro>(t_Rec_1 - t_Rec_0).count();
    double elapsed_us_Parse = std::chrono::duration<double, std::micro>(t_after_Parse - t_before_Parse).count();
    double elapsed_us_Send = std::chrono::duration<double, std::micro>(t_after_Send - t_before_Send).count();
    double total_elapsed_us = std::chrono::duration<double, std::micro>(t_after_Send - t_CondRun).count();
+   ofs << "elapsed_us_before_Recv: " << elapsed_us_before_Recv << std::endl;
    ofs << "elapsed_us_Recv: " << elapsed_us_Recv << std::endl;
    ofs << "elapsed_us_Parse: " << elapsed_us_Parse << std::endl;
    ofs << "elapsed_us_Send: " << elapsed_us_Send << std::endl;
