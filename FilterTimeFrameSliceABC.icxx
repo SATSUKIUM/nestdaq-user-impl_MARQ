@@ -83,12 +83,10 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
    #if DEBUG_throughput_detailed
    int recv_status = 0;
    recv_status = Receive(inParts, fInputChannelName,0,1);
-   if (recv_status <= 0){
       std::cout << "Receive return value: " << recv_status << std::endl;
-      return true;
-   }
+      if(recv_status <= 0) return true;
    #endif
-   
+
    #if DEBUG_throughput_detailed
    auto t_Rec_1 = std::chrono::high_resolution_clock::now();
    #endif
