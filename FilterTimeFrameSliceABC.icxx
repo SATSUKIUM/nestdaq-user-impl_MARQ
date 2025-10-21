@@ -85,6 +85,14 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
    recv_status = Receive(inParts, fInputChannelName,0,1);
    if(recv_status < 12864){ // header and so on, no TDC data
       std::cout << "\n\n\nReceive return value: " << recv_status << std::endl;
+      #if 1
+      {
+      std::ofstream ofs("/home/nestdaq/kashima/run/recv_status.txt", std::ios::app);
+      ofs << "Receive return value: " << recv_status << std::endl;
+      ofs.close();
+      }
+      #endif
+      }
    }
       if(recv_status <= 0) return true;
    #endif
