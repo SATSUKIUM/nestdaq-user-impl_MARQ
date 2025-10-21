@@ -92,9 +92,8 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
       ofs.close();
       }
       #endif
-      }
    }
-      if(recv_status <= 0) return true;
+   if(recv_status <= 0) return true;
    #endif
 
    #if DEBUG_throughput_detailed
