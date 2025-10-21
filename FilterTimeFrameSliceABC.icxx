@@ -83,12 +83,16 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
    #if DEBUG_throughput_detailed
    int recv_status = 0;
    recv_status = Receive(inParts, fInputChannelName,0,1);
+   #if DEBUG_throughput_detailed
+   auto t_Rec_1 = std::chrono::high_resolution_clock::now();
+   #endif
    if(recv_status < 12864){ // header and so on, no TDC data
       std::cout << "\n\n\nReceive return value: " << recv_status << std::endl;
       #if 1
       {
       std::ofstream ofs("/home/nestdaq/kashima/run/recv_status.txt", std::ios::app);
       ofs << "Receive return value: " << recv_status << std::endl;
+      ofs << "Time taken for Receive: " << std::chrono::duration_cast<std::chrono::microseconds>(t_Rec_1 - t_Rec_0).count() << " [us]" << std::endl;
       ofs.close();
       }
       #endif
@@ -96,9 +100,7 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
    if(recv_status <= 0) return true;
    #endif
 
-   #if DEBUG_throughput_detailed
-   auto t_Rec_1 = std::chrono::high_resolution_clock::now();
-   #endif
+   
    
    #if DEBUG_throughput
    unsigned long long startDataSize = 0;
