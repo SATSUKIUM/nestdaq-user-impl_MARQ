@@ -286,10 +286,10 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
       }
       if (fNumDestination==1) {
          std::this_thread::sleep_for(std::chrono::milliseconds(1));
-         #if DEBUG_throughput_detailed
+         #if 0
          std::cout << "\nSleep 1ms\n";
          #endif
-         #if DEBUG_throughput_detailed
+         #if 0
          {
          std::ofstream ofs("/home/nestdaq/kashima/run/sleep_log.txt", std::ios::app);
          ofs << "Sleep 1ms in ConditionalRun\n";
