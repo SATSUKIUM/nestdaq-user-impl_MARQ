@@ -18,6 +18,7 @@
 namespace bpo = boost::program_options;
 #define LOG_INFO 0
 #define LOG_DEBUG4 0
+#define throughput_output 1
 
 //_____________________________________________________________________________
 void addCustomOptions(bpo::options_description& options)
@@ -55,6 +56,9 @@ TFBFilePlayer::TFBFilePlayer()
 //_____________________________________________________________________________
 bool TFBFilePlayer::ConditionalRun()
 {
+    #if throughput_output
+    auto t0 = std::chrono::high_resolution_clock::now();
+    #endif
     namespace TF  = TimeFrame;
     namespace STF = SubTimeFrame;
     namespace FSH = FileSinkHeader;
@@ -361,6 +365,15 @@ bool TFBFilePlayer::ConditionalRun()
 
     if (fWait != 0) std::this_thread::sleep_for(std::chrono::milliseconds(fWait));
 
+    #if throughput_output
+    {
+        auto t1 = std::chrono::high_resolution_clock::now();
+        double elapsed_us = std::chrono::duration<double, std::micro>(t1 - t0).count();
+        std::ofstream outFile("/home/nestdaq/kashima/run/output_tfbfileplayer.txt", std::ios::app);
+        outFile << "process_time_per_ConditionalRun: " << elapsed_us << " [us]" << std::endl;
+        outFile.close();
+    }
+    #endif
     return true;
 }
 
