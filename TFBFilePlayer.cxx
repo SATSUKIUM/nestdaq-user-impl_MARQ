@@ -395,7 +395,7 @@ bool TFBFilePlayer::ConditionalRun()
         unsigned long long outSize = 0;
         for(size_t i=0; i<outParts.Size(); ++i){
             const auto& part = outParts.At(i);
-            outSize += part.GetSize();
+            outSize += part->GetSize();
         }
         outFile << "outParts_Size: " << outSize << std::endl;
         outFile.close();
