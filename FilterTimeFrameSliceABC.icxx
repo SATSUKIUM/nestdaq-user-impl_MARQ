@@ -289,6 +289,13 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
          #if DEBUG_throughput_detailed
          std::cout << "\nSleep 1ms\n";
          #endif
+         #if DEBUG_throughput_detailed
+         {
+         std::ofstream ofs("/home/nestdaq/kashima/run/sleep_log.txt", std::ios::app);
+         ofs << "Sleep 1ms in ConditionalRun\n";
+         ofs.close();
+         }
+         #endif
       }
    }
    #if DEBUG_throughput_detailed
