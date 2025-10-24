@@ -347,6 +347,20 @@ bool TFBFilePlayer::ConditionalRun()
     LOG(debug4) << " n-iteration = " << fNumIteration << ": out parts.size() = " << outParts.Size();
     #endif
 
+    #if output_OutSize
+    {
+        std::ofstream outFile("/home/nestdaq/kashima/run/output_tfbfileplayer_outsize.txt", std::ios::app);
+        // outFile << outParts.GetTotalSize() << std::endl; // こんなんあったっけ
+        unsigned long long outSize = 0;
+        for(size_t i=0; i<outParts.Size(); ++i){
+            const auto& part = outParts.At(i);
+            outSize += part->GetSize();
+        }
+        outFile << "outParts_Size: " << outSize << std::endl;
+        outFile.close();
+    }
+    #endif
+
     auto poller = NewPoller(fOutputChannelName);
     while (!NewStatePending()) {
         poller->Poll(fPollTimeoutMS);
@@ -388,19 +402,7 @@ bool TFBFilePlayer::ConditionalRun()
         }
     }
     #endif
-    #if output_OutSize
-    {
-        std::ofstream outFile("/home/nestdaq/kashima/run/output_tfbfileplayer_outsize.txt", std::ios::app);
-        // outFile << outParts.GetTotalSize() << std::endl; // こんなんあったっけ
-        unsigned long long outSize = 0;
-        for(size_t i=0; i<outParts.Size(); ++i){
-            const auto& part = outParts.At(i);
-            outSize += part->GetSize();
-        }
-        outFile << "outParts_Size: " << outSize << std::endl;
-        outFile.close();
-    }
-    #endif
+    
     return true;
 }
 
