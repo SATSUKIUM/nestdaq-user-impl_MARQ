@@ -400,6 +400,7 @@ bool TFBFilePlayer::ConditionalRun()
         outFile << "outParts_Size: " << outSize << std::endl;
         outFile.close();
     }
+    #endif
     return true;
 }
 
