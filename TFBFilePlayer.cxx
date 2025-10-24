@@ -18,7 +18,9 @@
 namespace bpo = boost::program_options;
 #define LOG_INFO 0
 #define LOG_DEBUG4 0
-#define throughput_output 1
+#define throughput_output 0
+#define test_emulate_OnSite 1
+#define output_OutSize 1
 
 //_____________________________________________________________________________
 void addCustomOptions(bpo::options_description& options)
@@ -57,6 +59,9 @@ TFBFilePlayer::TFBFilePlayer()
 bool TFBFilePlayer::ConditionalRun()
 {
     #if throughput_output
+    auto t0 = std::chrono::high_resolution_clock::now();
+    #endif
+    #if test_emulate_OnSite
     auto t0 = std::chrono::high_resolution_clock::now();
     #endif
     namespace TF  = TimeFrame;
@@ -374,6 +379,27 @@ bool TFBFilePlayer::ConditionalRun()
         outFile.close();
     }
     #endif
+    #if test_emulate_OnSite
+    {
+        auto t1 = std::chrono::high_resolution_clock::now();
+        double elapsed_us = std::chrono::duration<double, std::micro>(t1 - t0).count();
+        if (elapsed_us < 4 * 524) { // assuming 4 HBFs in one TF
+            std::this_thread::sleep_for(std::chrono::microseconds(4*524) - std::chrono::microseconds(static_cast<int64_t>(elapsed_us)));
+        }
+    }
+    #endif
+    #if output_OutSize
+    {
+        std::ofstream outFile("/home/nestdaq/kashima/run/output_tfbfileplayer_outsize.txt", std::ios::app);
+        // outFile << outParts.GetTotalSize() << std::endl; // こんなんあったっけ
+        unsigned long long outSize = 0;
+        for(size_t i=0; i<outParts.Size(); ++i){
+            const auto& part = outParts.At(i);
+            outSize += part.GetSize();
+        }
+        outFile << "outParts_Size: " << outSize << std::endl;
+        outFile.close();
+    }
     return true;
 }
 
