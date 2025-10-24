@@ -16,6 +16,7 @@
 #include "TFBFilePlayer.h"
 
 namespace bpo = boost::program_options;
+#define LOG_INFO 0
 
 //_____________________________________________________________________________
 void addCustomOptions(bpo::options_description& options)
@@ -83,8 +84,10 @@ bool TFBFilePlayer::ConditionalRun()
         fInputFile.read(reinterpret_cast<char *>(&fsh) + sizeof(uint64_t),
                         sizeof(FSH::Header) - sizeof(uint64_t));
         if (fInputFile.eof()) return false;
+        #if LOG_INFO
         LOG(info) << "FileSink Header magic : " << std::hex << fsh.magic
                   << "(" << hmagic << ")" << " size : " << std::dec << fsh.size << std::endl;
+        #endif
         return true;
     } else
     if (magic == FST::MAGIC) {
@@ -95,8 +98,10 @@ bool TFBFilePlayer::ConditionalRun()
         fInputFile.read(reinterpret_cast<char *>(&fst) + sizeof(uint64_t),
                         sizeof(FST::Trailer) - sizeof(uint64_t));
         if (fInputFile.eof()) return false;
+        #if LOG_INFO
         LOG(info) << "FileSink Trailer magic : " << std::hex << fst.magic
                   << "(" << hmagic << ")" << " size : " << std::dec << fst.size << std::endl;
+        #endif
         return true;
     } else
     if (magic != TF::MAGIC) {
