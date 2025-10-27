@@ -185,11 +185,13 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
    double first_hit = -1;
    double last_hit = 0;
 
+   int meta_count = 0;
    for (uint64_t ifrm = 0, nfrm = fTFs.size(); ifrm < nfrm; ++ifrm) {
       auto& tf = fTFs[ifrm];
       bool doKeep = false;
       #if DEBUG_TTFdump
-      if(tf.GetHeader()->type == TimeFrame::META){
+      if(meta_count == 0 && tf.GetHeader()->type == TimeFrame::META){
+         meta_count++;
          TTFdump(tf);
       }
       #endif
