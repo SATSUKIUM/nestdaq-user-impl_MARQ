@@ -20,7 +20,7 @@ namespace bpo = boost::program_options;
 #define LOG_DEBUG4 0
 #define throughput_output 0
 #define test_emulate_OnSite 1
-#define output_OutSize 1
+#define output_OutSize 0
 
 //_____________________________________________________________________________
 void addCustomOptions(bpo::options_description& options)
