@@ -67,9 +67,9 @@ void FilterTimeFrameSliceBySomething::TTFdump(TTF& tf)
             std::cout << "hbf->GetNumData() : " << numData << std::endl;
         }
         #endif
-    }
-    
+    } 
 }
+
 double FilterTimeFrameSliceBySomething::TFRange(TTF& tf)
 {
     // analyze TF(meta)
