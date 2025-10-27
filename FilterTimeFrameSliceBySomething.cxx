@@ -51,10 +51,17 @@ void FilterTimeFrameSliceBySomething::TTFdump(TTF& tf)
     }
     #endif
 
+    int STF_count = 0;
     for(auto& stf : tf){
         auto STFheader = stf->GetHeader();
         #if 0
         std::cout << "STFheader->numMessages : " << STFheader->numMessages << std::endl; // 4かと思ったけど、5なんだよな。
+        #endif
+        #if 1
+        if(STF_count == 0){
+            std::cout << "timestamp: " << STFheader->timeSec << " [sec] " << STFheader->timeUSec << " [usec]\n";
+            STF_count++;
+        }
         #endif
 
         #if 0
