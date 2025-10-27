@@ -18,7 +18,7 @@
 #define DEBUG 1
 #define DEBUG_throughput 0
 #define DEBUG_TFRange 0
-#define DEBUG_TTFdump 0
+#define DEBUG_TTFdump 1
 #define DEBUG_output_TTFdump 0
 #define DEBUG_throughput_detailed 1
 
