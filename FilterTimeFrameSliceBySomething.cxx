@@ -57,10 +57,20 @@ void FilterTimeFrameSliceBySomething::TTFdump(TTF& tf)
         #if 0
         std::cout << "STFheader->numMessages : " << STFheader->numMessages << std::endl; // 4かと思ったけど、5なんだよな。
         #endif
-        #if 1
+        #if 0 // timestamp dump
         if(STF_count == 0){
             std::cout << "timestamp: " << STFheader->timeSec << " [sec] " << STFheader->timeUSec << " [usec]\n";
             STF_count++;
+        }
+        #endif
+        #if 1 // timestamp dump to file
+        {
+        if(STF_count == 0){
+            std::ofstream of_timestamp("/home/nestdaq/kashima/run/output_timestamp.txt", std::ios::app);
+            of_timestamp << "timeSec: " << STFheader->timeSec << " [sec] " << "timeUSec: " << STFheader->timeUSec << "[usec]\n";
+            of_timestamp.close();
+            STF_count++;
+        }
         }
         #endif
 
