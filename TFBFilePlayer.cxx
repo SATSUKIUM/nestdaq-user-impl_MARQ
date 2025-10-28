@@ -19,7 +19,7 @@ namespace bpo = boost::program_options;
 #define LOG_INFO 0
 #define LOG_DEBUG4 0
 #define throughput_output 0
-#define test_emulate_OnSite 1
+#define test_emulate_OnSite 0
 #define output_OutSize 0
 
 //_____________________________________________________________________________
