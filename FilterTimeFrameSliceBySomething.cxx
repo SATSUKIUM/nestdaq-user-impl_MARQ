@@ -370,7 +370,8 @@ bool FilterTimeFrameSliceBySomething::ProcessSlice(TTF& tf)
         for (const auto& t1_avg : t1_averages) {
             for (const auto& utof_avg : utof_averages) {
                 //最小値 最大値の順番
-                if (flt->CheckAllTOFConditions(*t1_avg, *utof_avg, t1tof_r_hits, t1tof_l_hits, utof_r_hits, utof_l_hits, -130000, -125000)) {
+                // if (flt->CheckAllTOFConditions(*t1_avg, *utof_avg, t1tof_r_hits, t1tof_l_hits, utof_r_hits, utof_l_hits, -130000, -125000)) {
+                if (flt->CheckAllTOFConditions(*t1_avg, *utof_avg, t1tof_r_hits, t1tof_l_hits, utof_r_hits, utof_l_hits, -132096, -124928)) {
                     tofCondition = true;
                     //std::cout << "合格tof: " << *utof_avg - *t1_avg << std::endl;
                     //std::cout << "min: -130000" << " " << "max: -125000" << std::endl;
