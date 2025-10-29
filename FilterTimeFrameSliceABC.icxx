@@ -18,9 +18,11 @@
 #define DEBUG 1
 #define DEBUG_throughput 0
 #define DEBUG_TFRange 0
-#define DEBUG_TTFdump 1
+#define DEBUG_TTFdump 0
 #define DEBUG_output_TTFdump 0
-#define DEBUG_throughput_detailed 1
+#define DEBUG_throughput_detailed 0
+#define DEBUG_output_reduction_rate 1
+
 
 using nestdaq::FilterTimeFrameSliceABC;
 namespace bpo = boost::program_options;
@@ -176,7 +178,7 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
 
    int isSliceExist = 0; // sliceあるかどうか
    int numSlice = 0; // sliceつまりコインシデンスの数
-   double sizeSlice = 0; // inPartsではなくsliceのサイズ
+   unsigned long long sizeSlice = 0; // inPartsではなくsliceのサイズ
    auto t_start = std::chrono::high_resolution_clock::now();
    auto t_end = std::chrono::high_resolution_clock::now();
    double elapsed_ms_for_slice = 0; // 全部のsliceを処理するのにかかる時間
@@ -186,6 +188,10 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
    double last_hit = 0;
 
    int meta_count = 0;
+   #if DEBUG_output_reduction_rate
+   int passSlice = 0;
+   unsigned long long size_passSlice = 0;
+   #endif
    for (uint64_t ifrm = 0, nfrm = fTFs.size(); ifrm < nfrm; ++ifrm) {
       auto& tf = fTFs[ifrm];
       bool doKeep = false;
@@ -195,7 +201,7 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
          TTFdump(tf);
       }
       #endif
-      if (tf.GetHeader()->type == TimeFrame::META) {
+      if (tf.GetHeader()->type == TimeFrame::META) { //TF(meta)
          #if 0
          LOG(info) << " META information";
          #endif
@@ -219,16 +225,20 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
          }
          #endif
          doKeep = true;
-      } else {
-
-         // 各sliceごとにProcessSliceの時間を計測(ミリ秒だと精度出ないかも)
+      } else { //TF(slice)
          t_start = std::chrono::high_resolution_clock::now();
-         doKeep = ProcessSlice(tf);
+         doKeep = ProcessSlice(tf); //TOF判定関数
          t_end = std::chrono::high_resolution_clock::now();
          elapsed_ms_for_slice += std::chrono::duration<double, std::micro>(t_end - t_start).count();
 
 
          sizeSlice += tf.GetRealLength();
+         #if DEBUG_output_reduction_rate
+         if(doKeep){
+            passSlice++;
+            size_passSlice += tf.GetRealLength();
+         }
+         #endif
          isSliceExist = 1;
          numSlice++;
       }
@@ -236,6 +246,15 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
       tf.GetHeader()->length = tf.GetRealLength();
       tf.CopyAllTo<copyUnit>(outdata);
    }
+   #if DEBUG_output_reduction_rate
+   {
+      std::ofstream ofs("/home/nestdaq/kashima/run/reduction_rate.txt", std::ios::app);
+      ofs << "numSlice: " << numSlice << " passSlice: " << passSlice
+          << " sizeSlice(byte): " << sizeSlice << " size_passSlice(byte): " << size_passSlice
+          << std::endl;
+      ofs.close();
+   }
+   #endif
    #if DEBUG_throughput
    {
       std::ofstream outFile("/home/nestdaq/kashima/run/output.txt", std::ios::app);
