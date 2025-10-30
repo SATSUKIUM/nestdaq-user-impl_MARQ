@@ -21,7 +21,8 @@
 #define DEBUG_TTFdump 0
 #define DEBUG_output_TTFdump 0
 #define DEBUG_throughput_detailed 0
-#define DEBUG_output_reduction_rate 1
+#define DEBUG_output_reduction_rate 0
+#define DEBUG_allPass 1
 
 
 using nestdaq::FilterTimeFrameSliceABC;
@@ -228,6 +229,9 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
       } else { //TF(slice)
          t_start = std::chrono::high_resolution_clock::now();
          doKeep = ProcessSlice(tf); //TOF判定関数
+         #if DEBUG_allPass
+         doKeep = true;
+         #endif
          t_end = std::chrono::high_resolution_clock::now();
          elapsed_ms_for_slice += std::chrono::duration<double, std::micro>(t_end - t_start).count();
 
