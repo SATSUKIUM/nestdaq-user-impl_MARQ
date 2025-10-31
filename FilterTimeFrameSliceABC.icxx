@@ -21,8 +21,8 @@
 #define DEBUG_TTFdump 0
 #define DEBUG_output_TTFdump 0
 #define DEBUG_throughput_detailed 0
-#define DEBUG_output_reduction_rate 0
-#define DEBUG_allPass 1
+#define DEBUG_output_reduction_rate 1
+#define DEBUG_allPass 0
 
 
 using nestdaq::FilterTimeFrameSliceABC;
