@@ -172,7 +172,6 @@ double FilterTimeFrameSliceBySomething::TFRange(TTF& tf)
     return (last_hit - first_hit)*0.9762265*0.001;
 }
 
-
 bool FilterTimeFrameSliceBySomething::ProcessSlice(TTF& tf)
 {
     auto t_start = std::chrono::high_resolution_clock::now();
@@ -195,7 +194,6 @@ bool FilterTimeFrameSliceBySomething::ProcessSlice(TTF& tf)
     //std::cout << "関数内部" << std::endl;
 
     // std::ofstream outFile(outputFilename_, std::ios::app);
-
 
     std::vector<std::unique_ptr<int>> t1tof_r_hits;
     std::vector<std::unique_ptr<int>> t1tof_l_hits;
@@ -283,21 +281,13 @@ bool FilterTimeFrameSliceBySomething::ProcessSlice(TTF& tf)
         auto t1_averages = flt->CalculateAveragePairs_limited(t1tof_r_hits, t1tof_l_hits);
         auto utof_averages = flt->CalculateAveragePairs_limited(utof_r_hits, utof_l_hits);
 
-
         // std::ofstream outFile("/home/nestdaq/kashima/run/output.txt", std::ios::app);
-        
-
-
 
         /*
         outFile << "T1_hits L: " << std::dec <<t1tof_l_hits.size() << " R: " << std::dec<< t1tof_r_hits.size() << " avg_pair: " << std::dec << t1_averages.size() << std::endl;
         outFile << "UTOF_hits L: " << std::dec <<utof_l_hits.size() << " R: " << std::dec<< utof_r_hits.size() << "avg_pair: " << std::dec << utof_averages.size()  << std::endl;
         outFile.close();
         */
-
-
-
-
 
         /*
         auto t1_L_max = *std::max_element(t1tof_l_hits.begin(), t1tof_l_hits.end());
