@@ -383,7 +383,7 @@ bool FilterTimeFrameSliceBySomething::ProcessSlice(TTF& tf)
         }
         std::cout << "\n\nall components of vector utof_averages\n";
         for(const auto& utof_avg : utof_averages){
-            std::cout << utof_avg << std::endl;
+            std::cout << *utof_avg << std::endl;
         }
         #endif
 
