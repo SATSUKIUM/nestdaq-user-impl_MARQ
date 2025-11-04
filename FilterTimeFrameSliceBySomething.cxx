@@ -19,6 +19,7 @@
 
 #define DEBUG 0
 #define OF_DEBUG 0
+#define DEBUG_order_of_TDC 1
 
 using nestdaq::FilterTimeFrameSliceBySomething;
 namespace bpo = boost::program_options;
@@ -357,6 +358,7 @@ bool FilterTimeFrameSliceBySomething::ProcessSlice(TTF& tf)
 
         flt->CalculateAndPrintTOF(utof_averages, t1_averages);
 
+        /*
         for (const auto& t1_avg : t1_averages) {
             for (const auto& utof_avg : utof_averages) {
                 //最小値 最大値の順番
@@ -369,6 +371,33 @@ bool FilterTimeFrameSliceBySomething::ProcessSlice(TTF& tf)
                     break;
                 }
            }
+            if (tofCondition) break;
+        }
+        */
+
+
+        #if DEBUG_order_of_TDC
+        std::cout << "\n\nall components of vector t1_averages\n";
+        for(const auto& t1_avg : t1_averages){
+            std::cout << t1_avg << std::endl;
+        }
+        std::cout << "\n\nall components of vector utof_averages\n";
+        for(const auto& utof_avg : utof_averages){
+            std::cout << utof_avg << std::endl;
+        }
+        #endif
+
+
+        for (const auto& t1_avg : t1_averages) {
+            for (const auto& utof_avg : utof_averages) {
+                //最小値 最大値の順番
+                if (flt->CheckAllTOFConditions(*t1_avg, *utof_avg, t1tof_r_hits, t1tof_l_hits, utof_r_hits, utof_l_hits, -131584, -127488)) { // 124.5から128.5ns
+                    tofCondition = true;
+                    //std::cout << "合格tof: " << *utof_avg - *t1_avg << std::endl;
+                    //std::cout << "min: -130000" << " " << "max: -125000" << std::endl;
+                    break;
+                }
+            }
             if (tofCondition) break;
         }
     }
