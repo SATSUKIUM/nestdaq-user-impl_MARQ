@@ -376,7 +376,7 @@ bool FilterTimeFrameSliceBySomething::ProcessSlice(TTF& tf)
         */
 
 
-        #if DEBUG_order_of_TDC
+        #if DEBUG_order_of_TDC && 0
         std::cout << "\n\nall components of vector t1_averages\n";
         for(const auto& t1_avg : t1_averages){
             std::cout << *t1_avg << std::endl;
@@ -384,6 +384,19 @@ bool FilterTimeFrameSliceBySomething::ProcessSlice(TTF& tf)
         std::cout << "\n\nall components of vector utof_averages\n";
         for(const auto& utof_avg : utof_averages){
             std::cout << *utof_avg << std::endl;
+        }
+        #endif
+        #if DEBUG_order_of_TDC && 1
+        {
+            std::ofstream ofs("/home/nestdaq/kashima/run/output_nhits_per_slice.txt", std::ios::app);
+            ofs << "nhits_T1R: " << t1tof_r_hits.size()
+                << " nhits_T1L: " << t1tof_l_hits.size()
+                << " nhits_UTOFR: " << utof_r_hits.size()
+                << " nhits_UTOFL: " << utof_l_hits.size()
+                << " num_avg_T1: " << t1_averages.size()
+                << " num_avg_UTOF: " << utof_averages.size()
+                << std::endl;
+            ofs.close();
         }
         #endif
 
