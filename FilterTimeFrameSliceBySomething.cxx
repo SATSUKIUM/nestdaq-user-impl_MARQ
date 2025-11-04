@@ -379,7 +379,7 @@ bool FilterTimeFrameSliceBySomething::ProcessSlice(TTF& tf)
         #if DEBUG_order_of_TDC
         std::cout << "\n\nall components of vector t1_averages\n";
         for(const auto& t1_avg : t1_averages){
-            std::cout << t1_avg << std::endl;
+            std::cout << *t1_avg << std::endl;
         }
         std::cout << "\n\nall components of vector utof_averages\n";
         for(const auto& utof_avg : utof_averages){
