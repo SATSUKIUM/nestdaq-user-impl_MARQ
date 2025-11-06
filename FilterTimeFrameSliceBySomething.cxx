@@ -386,7 +386,7 @@ bool FilterTimeFrameSliceBySomething::ProcessSlice(TTF& tf)
             std::cout << *utof_avg << std::endl;
         }
         #endif
-        #if DEBUG_order_of_TDC && 1
+        #if DEBUG_order_of_TDC && 0
         {
             std::ofstream ofs("/home/nestdaq/kashima/run/output_nhits_per_slice.txt", std::ios::app);
             ofs << "nhits_T1R: " << t1tof_r_hits.size()
