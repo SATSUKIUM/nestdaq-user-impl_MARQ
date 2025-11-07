@@ -271,7 +271,7 @@ bool FilterTimeFrameSliceBySomething::ProcessSlice(TTF& tf)
     flt->PrintList(t1tof_l_hits, "t1tof_l_hits");
     flt->PrintList(utof_r_hits, "utof_r_hits");
     flt->PrintList(utof_l_hits, "utof_l_hits"); */
-    #if 1
+    #if 0
     {
         std::ofstream outFile_sub("/home/nestdaq/kashima/run/output_per_slice_hits.txt", std::ios::app);
         outFile_sub << "ProcessSlice_called ";
@@ -290,7 +290,7 @@ bool FilterTimeFrameSliceBySomething::ProcessSlice(TTF& tf)
         auto t1_averages = flt->CalculateAveragePairs_limited(t1tof_r_hits, t1tof_l_hits);
         auto utof_averages = flt->CalculateAveragePairs_limited(utof_r_hits, utof_l_hits);
 
-        #if 1
+        #if 0
          int t1_hits, utof_hits;
          t1_hits = t1_averages.size();
          utof_hits = utof_averages.size();
