@@ -432,6 +432,14 @@ bool FilterTimeFrameSliceBySomething::ProcessSlice(TTF& tf)
             }
             if (tofCondition) break;
         }
+    }else {
+        #if 1
+        {
+            std::ofstream outFile_sub("/home/nestdaq/kashima/run/output_per_slice_hits.txt", std::ios::app);
+            outFile_sub << std::endl;
+            outFile_sub.close();
+        }
+        #endif
     }
 
     auto t_end = std::chrono::high_resolution_clock::now();
