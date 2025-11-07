@@ -243,12 +243,12 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
          elapsed_ms_for_slice += std::chrono::duration<double, std::micro>(t_end - t_start).count();
          #endif
          #if DEBUG_throughput_per_slice
-         elapsed_ms_per_slice = std::chrono::duration<double, std::micro>(t_end - t_start).count();
+         elapsed_us_per_slice = std::chrono::duration<double, std::micro>(t_end - t_start).count();
          size_per_slice = tf.GetRealLength();
          {
             std::ofstream outFile("/home/nestdaq/kashima/run/output_per_slice.txt", std::ios::app);
             outFile << "slice_size(byte): " << size_per_slice
-                    << " elapsed_ms_per_slice: " << elapsed_ms_per_slice
+                    << " elapsed_us_per_slice: " << elapsed_us_per_slice
                     << std::endl;
             outFile.close();
          }

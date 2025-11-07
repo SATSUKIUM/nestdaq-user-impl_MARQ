@@ -20,6 +20,7 @@
 #define DEBUG 0
 #define OF_DEBUG 0
 #define DEBUG_order_of_TDC 1
+#define DEBUG_throughput_per_slice 1
 
 using nestdaq::FilterTimeFrameSliceBySomething;
 namespace bpo = boost::program_options;
@@ -281,6 +282,17 @@ bool FilterTimeFrameSliceBySomething::ProcessSlice(TTF& tf)
         // アルゴリズム改善
         auto t1_averages = flt->CalculateAveragePairs_limited(t1tof_r_hits, t1tof_l_hits);
         auto utof_averages = flt->CalculateAveragePairs_limited(utof_r_hits, utof_l_hits);
+
+        #if DEBUG_throughput_per_slice
+         int t1_hits, utof_hits;
+         t1_hits = t1_averages.size();
+         utof_hits = utof_averages.size();
+         { // ここに実装しちゃうと時間かかっちゃうなーーーーー
+            std::ofstream outFile("/home/nestdaq/kashima/run/output_per_slice.txt", std::ios::app);
+            outFile << "T1_avg_pair: " << t1_hits << " UTOF_avg_pair: " << utof_hits;
+            outFile.close();
+         }
+         #endif
 
         // std::ofstream outFile("/home/nestdaq/kashima/run/output.txt", std::ios::app);
 
