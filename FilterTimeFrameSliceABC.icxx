@@ -21,8 +21,9 @@
 #define DEBUG_TTFdump 0
 #define DEBUG_output_TTFdump 0
 #define DEBUG_throughput_detailed 0
-#define DEBUG_output_reduction_rate 1
+#define DEBUG_output_reduction_rate 0
 #define DEBUG_allPass 0
+#define DEBUG_throughput_per_slice 1
 
 
 using nestdaq::FilterTimeFrameSliceABC;
@@ -189,6 +190,11 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
    double last_hit = 0;
 
    int meta_count = 0;
+
+   #if DEBUG_throughput_per_slice
+   unsigned long long size_per_slice = 0;
+   double elapsed_ms_per_slice = 0;
+   #endif
    #if DEBUG_output_reduction_rate
    int passSlice = 0;
    unsigned long long size_passSlice = 0;
@@ -218,7 +224,7 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
             LOG(info) << "TF(META) id : " << tf.GetHeader()->timeFrameId;
          }
          #endif
-         #if 1
+         #if 0
          {
             std::ofstream outFile("/home/nestdaq/kashima/run/TFid_output.txt", std::ios::app);
             outFile << "TF(META) id : " << std::dec << tf.GetHeader()->timeFrameId << std::endl;
@@ -233,10 +239,25 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
          doKeep = true;
          #endif
          t_end = std::chrono::high_resolution_clock::now();
+         #if DEBUG_throughput
          elapsed_ms_for_slice += std::chrono::duration<double, std::micro>(t_end - t_start).count();
+         #endif
+         #if DEBUG_throughput_per_slice
+         elapsed_ms_per_slice = std::chrono::duration<double, std::micro>(t_end - t_start).count();
+         size_per_slice = tf.GetRealLength();
+         {
+            std::ofstream outFile("/home/nestdaq/kashima/run/output_per_slice.txt", std::ios::app);
+            outFile << "slice_size(byte): " << size_per_slice
+                    << " elapsed_ms_per_slice: " << elapsed_ms_per_slice
+                    << std::endl;
+            outFile.close();
+         }
+         #endif
 
 
+         #if DEBUG_throughput
          sizeSlice += tf.GetRealLength();
+         #endif
          #if DEBUG_output_reduction_rate
          if(doKeep){
             passSlice++;
