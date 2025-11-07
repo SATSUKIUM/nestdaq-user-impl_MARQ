@@ -183,7 +183,7 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
    unsigned long long sizeSlice = 0; // inPartsではなくsliceのサイズ
    auto t_start = std::chrono::high_resolution_clock::now();
    auto t_end = std::chrono::high_resolution_clock::now();
-   double elapsed_ms_for_slice = 0; // 全部のsliceを処理するのにかかる時間
+   double elapsed_us_for_slice = 0; // 全部のsliceを処理するのにかかる時間
 
    double time_range;
    double first_hit = -1;
@@ -193,7 +193,7 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
 
    #if DEBUG_throughput_per_slice
    unsigned long long size_per_slice = 0;
-   double elapsed_ms_per_slice = 0;
+   double elapsed_us_per_slice = 0;
    #endif
    #if DEBUG_output_reduction_rate
    int passSlice = 0;
