@@ -20,7 +20,7 @@
 #define DEBUG 0
 #define OF_DEBUG 0
 #define DEBUG_order_of_TDC 1
-#define DEBUG_throughput_per_slice 1
+// #define DEBUG_throughput_per_slice 1
 
 using nestdaq::FilterTimeFrameSliceBySomething;
 namespace bpo = boost::program_options;
@@ -271,6 +271,13 @@ bool FilterTimeFrameSliceBySomething::ProcessSlice(TTF& tf)
     flt->PrintList(t1tof_l_hits, "t1tof_l_hits");
     flt->PrintList(utof_r_hits, "utof_r_hits");
     flt->PrintList(utof_l_hits, "utof_l_hits"); */
+    #if 1
+    {
+        std::ofstream outFile_sub("/home/nestdaq/kashima/run/output_per_slice_hits.txt", std::ios::app);
+        outFile_sub << "ProcessSlice_called ";
+        outFile_sub.close();
+    }
+    #endif
 
     // 面ごとの各ペアの平均値の計算と表示
     if ((!t1tof_r_hits.empty() || !t1tof_l_hits.empty()) && (!utof_r_hits.empty() || !utof_l_hits.empty())) {
@@ -283,14 +290,14 @@ bool FilterTimeFrameSliceBySomething::ProcessSlice(TTF& tf)
         auto t1_averages = flt->CalculateAveragePairs_limited(t1tof_r_hits, t1tof_l_hits);
         auto utof_averages = flt->CalculateAveragePairs_limited(utof_r_hits, utof_l_hits);
 
-        #if DEBUG_throughput_per_slice
+        #if 1
          int t1_hits, utof_hits;
          t1_hits = t1_averages.size();
          utof_hits = utof_averages.size();
          { // ここに実装しちゃうと時間かかっちゃうなーーーーー
-            std::ofstream outFile("/home/nestdaq/kashima/run/output_per_slice.txt", std::ios::app);
-            outFile << "T1_avg_pair: " << t1_hits << " UTOF_avg_pair: " << utof_hits;
-            outFile.close();
+            std::ofstream outFile_sub("/home/nestdaq/kashima/run/output_per_slice_hits.txt", std::ios::app);
+            outFile_sub << "T1_avg_pair: " << t1_hits << " UTOF_avg_pair: " << utof_hits << std::endl;
+            outFile_sub.close();
          }
          #endif
 
