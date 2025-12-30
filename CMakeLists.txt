@@ -169,7 +169,7 @@ message(STATUS "UHBOOK_HEADER:    ${UHBOOK_HEADER}")
 #message(STATUS "UHBOOK_LIB:       ${UHBOOK_LIB}")
 
 # ---------- add channel-map dependency ---------
-find_package(channel-map CONFIG REQUIRED)
+find_package(ChannelMap CONFIG REQUIRED)
 
 #==============================================================================
 # Sampler(for Emulator), Sink, FileSink, STFBuilder, TimeFrameBuilder
