@@ -58,9 +58,6 @@ void FilterTimeFrameSliceABC::PreRun()
 
 bool FilterTimeFrameSliceABC::ConditionalRun()
 {
-   #if DEBUG_throughput_detailed
-   auto t_CondRun = std::chrono::high_resolution_clock::now();
-   #endif
    fDoCheck = fKTimer[0].Check();
    for (auto& tf : fTFs) {
       tf.Clear();
@@ -69,76 +66,8 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
    
    FairMQParts inParts;
    FairMQParts outParts;
-   #if DEBUG_throughput
-   // メッセージをTFSから受け取る直前でストップウォッチ開始
-   auto t_start_inparts = std::chrono::high_resolution_clock::now();
-   auto t_end_inparts = std::chrono::high_resolution_clock::now();
-   double elapsed_ms_inparts = 0; // 全部のsliceを処理するのにかかる時間
-   #endif
 
-   
-   #if DEBUG_throughput_detailed
-   auto t_Rec_0 = std::chrono::high_resolution_clock::now();
-   #endif
-
-   #if !DEBUG_throughput_detailed
    if (Receive(inParts, fInputChannelName,0,1) <= 0) return true;
-   #endif
-   #if DEBUG_throughput_detailed
-   int recv_status = 0;
-   recv_status = Receive(inParts, fInputChannelName,0,1);
-   #if DEBUG_throughput_detailed
-   auto t_Rec_1 = std::chrono::high_resolution_clock::now();
-   #endif
-   if(recv_status < 12864){ // header and so on, no TDC data
-      std::cout << "\n\n\nReceive return value: " << recv_status << std::endl;
-      #if 1
-      {
-      std::ofstream ofs("/home/nestdaq/kashima/run/recv_status.txt", std::ios::app);
-      ofs << "Receive return value: " << recv_status << std::endl;
-      ofs << "Time taken for Receive: " << std::chrono::duration_cast<std::chrono::microseconds>(t_Rec_1 - t_Rec_0).count() << " [us]" << std::endl;
-      ofs.close();
-      }
-      #endif
-   }
-   if(recv_status <= 0) return true;
-   #endif
-
-   
-   
-   #if DEBUG_throughput
-   unsigned long long startDataSize = 0;
-   {  // debug
-      std::ofstream outFile("/home/nestdaq/kashima/run/output.txt", std::ios::app);
-      outFile << "received_messages" << std::endl;
-      outFile <<  "parts size(number_of_split): " << inParts.Size() << std::endl; // おそらく、STFのなかにいくつHBFがあるか(T103だと4つ)
-      for(int i=0; i<inParts.Size(); ++i){
-         const auto& msg = inParts.At(i);
-	 // unsigned long long partSize = msg->GetSize();
-         unsigned long long partSize = msg->GetSize();
-         startDataSize += partSize;
-
-         outFile << "Message_index: " << i << " size: " << partSize << " [byte]" << std::endl;
-      }
-      outFile << "overall_inParts_size(=not_slice_size): " << startDataSize << " [byte]" << std::endl;
-      outFile.close();
-   } // debug
-   #endif
-   #if DEBUG_throughput_detailed
-   {
-   unsigned long long inParts_size = 0;
-   std::ofstream ofs("/home/nestdaq/kashima/run/output_detailed.txt", std::ios::app);
-   ofs << "received_messages" << std::endl;
-   for(int i=0; i<inParts.Size(); ++i){
-      const auto& msg = inParts.At(i);
-      unsigned long long partSize = msg->GetSize();
-      inParts_size += partSize;
-      // ofs << "Message_index: " << i << " size: " << partSize << " [byte]" << std::endl;
-   }
-   ofs << "inParts_size(byte): " << inParts_size << std::endl;
-   ofs.close();
-   }
-   #endif
 
    #if 0
    if (fDoCheck) {
@@ -146,77 +75,25 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
    }
    #endif
 
-   #if DEBUG_throughput_detailed
-   auto  t_before_Parse = std::chrono::high_resolution_clock::now();
-   #endif
    ParseMessages(inParts);
-   #if DEBUG_throughput_detailed
-   auto t_after_Parse = std::chrono::high_resolution_clock::now();
-   #endif
-
 
    using copyUnit = uint32_t;
 
    auto outdataptr = std::make_unique<std::vector<copyUnit>>();
    auto outdata = outdataptr.get();
-   //if (fDoCheck) {
-   // LOG(info) << "num tf = " << fTFs.size();
-//   }
-
-   #if DEBUG_output_TTFdump
-   std::ofstream ofs("/home/nestdaq/kashima/run/output_TFlength.txt", std::ios::app);
-   ofs << "ConditionalRun" << std::endl;
-   int nMETA = 0;
-   for(uint64_t iTF = 0, nTFs = fTFs.size(); iTF < nTFs; ++iTF){
-      auto& tf = fTFs[iTF];
-      if(tf.GetHeader()->type == TimeFrame::META){
-         ofs << "meta_tf_size=" << tf.GetRealLength() << std::endl;
-         nMETA++;
-      }
+   /*
+   if (fDoCheck) {
+   LOG(info) << "num tf = " << fTFs.size();
    }
-   ofs << "nSlices=" << fTFs.size()-nMETA << std::endl; // metaを除いたTFの数、つまりsliceの数
-   ofs.close();
-   #endif
+   */
 
-   int isSliceExist = 0; // sliceあるかどうか
-   int numSlice = 0; // sliceつまりコインシデンスの数
-   unsigned long long sizeSlice = 0; // inPartsではなくsliceのサイズ
-   auto t_start = std::chrono::high_resolution_clock::now();
-   auto t_end = std::chrono::high_resolution_clock::now();
-   double elapsed_us_for_slice = 0; // 全部のsliceを処理するのにかかる時間
-
-   double time_range;
-   double first_hit = -1;
-   double last_hit = 0;
-
-   int meta_count = 0;
-
-   #if DEBUG_throughput_per_slice
-   unsigned long long size_per_slice = 0;
-   double elapsed_us_per_slice = 0;
-   #endif
-   #if DEBUG_output_reduction_rate
-   int passSlice = 0;
-   unsigned long long size_passSlice = 0;
-   #endif
    for (uint64_t ifrm = 0, nfrm = fTFs.size(); ifrm < nfrm; ++ifrm) {
       auto& tf = fTFs[ifrm];
       bool doKeep = false;
-      #if DEBUG_TTFdump
-      if(meta_count == 0 && tf.GetHeader()->type == TimeFrame::META){
-         meta_count++;
-         TTFdump(tf);
-      }
-      #endif
+
       if (tf.GetHeader()->type == TimeFrame::META) { //TF(meta)
          #if 0
          LOG(info) << " META information";
-         #endif
-         #if DEBUG_TFRange
-            double duration = TFRange(tf);
-            if(duration > 0){
-            LOG(info) << "\tTF range : " << duration;
-            }
          #endif
 
          #if 0
@@ -224,46 +101,11 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
             LOG(info) << "TF(META) id : " << tf.GetHeader()->timeFrameId;
          }
          #endif
-         #if 0
-         {
-            std::ofstream outFile("/home/nestdaq/kashima/run/TFid_output.txt", std::ios::app);
-            outFile << "TF(META) id : " << std::dec << tf.GetHeader()->timeFrameId << std::endl;
-            outFile.close();
-         }
-         #endif
+
          doKeep = true;
       } else { //TF(slice)
-         t_start = std::chrono::high_resolution_clock::now();
          doKeep = ProcessSlice(tf); //TOF判定関数
-         #if DEBUG_allPass
-         doKeep = true;
-         #endif
-         t_end = std::chrono::high_resolution_clock::now();
-         #if DEBUG_throughput
-         elapsed_ms_for_slice += std::chrono::duration<double, std::micro>(t_end - t_start).count();
-         #endif
-         #if DEBUG_throughput_per_slice
-         elapsed_us_per_slice = std::chrono::duration<double, std::micro>(t_end - t_start).count();
-         size_per_slice = tf.GetRealLength();
-         {
-            std::ofstream outFile("/home/nestdaq/kashima/run/output_per_slice.txt", std::ios::app);
-            outFile << "slice_size(byte): " << size_per_slice
-                    << " elapsed_us_per_slice: " << elapsed_us_per_slice
-                    << std::endl;
-            outFile.close();
-         }
-         #endif
 
-
-         #if DEBUG_throughput
-         sizeSlice += tf.GetRealLength();
-         #endif
-         #if DEBUG_output_reduction_rate
-         if(doKeep){
-            passSlice++;
-            size_passSlice += tf.GetRealLength();
-         }
-         #endif
          isSliceExist = 1;
          numSlice++;
       }
@@ -271,50 +113,12 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
       tf.GetHeader()->length = tf.GetRealLength();
       tf.CopyAllTo<copyUnit>(outdata);
    }
-   #if DEBUG_output_reduction_rate
-   {
-      std::ofstream ofs("/home/nestdaq/kashima/run/reduction_rate.txt", std::ios::app);
-      ofs << "numSlice: " << numSlice << " passSlice: " << passSlice
-          << " sizeSlice(byte): " << sizeSlice << " size_passSlice(byte): " << size_passSlice
-          << std::endl;
-      ofs.close();
-   }
-   #endif
-   #if DEBUG_throughput
-   {
-      std::ofstream outFile("/home/nestdaq/kashima/run/output.txt", std::ios::app);
-      outFile << "isSliceExist: " << isSliceExist << std::endl;
-      outFile << "numSlice: " << numSlice << std::endl;
-      outFile << "sizeSlice: " << sizeSlice << std::endl;
-      outFile << "elapsed_ms: " << elapsed_ms_for_slice << std::endl;
-      outFile.close();
-   }
-   #endif
-   #if DEBUG_throughput_detailed
-   {
-   std::ofstream ofs("/home/nestdaq/kashima/run/output_detailed.txt", std::ios::app);
-   ofs << "isSliceExist: " << isSliceExist << std::endl;
-   ofs << "numSlice: " << numSlice << std::endl;
-   ofs << "sizeSlices: " << sizeSlice << std::endl;
-   ofs << "elapsed_TOF_calc: " << elapsed_ms_for_slice << std::endl;
-   ofs.close();
-   }
-   #endif
    
-   //↓これなに
    // LOG(info) << outdata->size() ;
    FairMQMessagePtr msgall(MessageUtil::NewMessage(*this,std::move(outdataptr)));
    outParts.AddPart(std::move(msgall));
    
-   #if 0
-   if (fDoCheck) {
-      LOG(info) << "num timeframes (including meta) : " << fTFs.size();
-   }
-   #endif
 
-   #if DEBUG_throughput_detailed
-   auto t_before_Send = std::chrono::high_resolution_clock::now();
-   #endif
    ////////////////////////////////////////////////////
    // Transfer the data to all of output channel
    ////////////////////////////////////////////////////
@@ -335,48 +139,8 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
          #if 0
          std::cout << "\nSleep 1ms\n";
          #endif
-         #if 0
-         {
-         std::ofstream ofs("/home/nestdaq/kashima/run/sleep_log.txt", std::ios::app);
-         ofs << "Sleep 1ms in ConditionalRun\n";
-         ofs.close();
-         }
-         #endif
       }
    }
-   #if DEBUG_throughput_detailed
-   auto t_after_Send = std::chrono::high_resolution_clock::now();
-   #endif
-   
-   // メッセージを送った後でストップウォッチ停止
-   // auto t_end = std::chrono::high_resolution_clock::now();
-   // 経過時間をミリ秒単位で取得
-   // double elapsed_ms = std::chrono::duration<double, std::milli>(t_end - t_start).count();
-   #if DEBUG_throughput
-   {
-      std::ofstream outFile("/home/nestdaq/kashima/run/output.txt", std::ios::app);
-      t_end_inparts = std::chrono::high_resolution_clock::now();
-      elapsed_ms_inparts = std::chrono::duration<double, std::milli>(t_end_inparts - t_start_inparts).count();
-      outFile << "process_time_per_conditionalRun: " << elapsed_ms_inparts << " [ms]" << std::endl;
-      outFile.close();
-   }
-   #endif
-   #if DEBUG_throughput_detailed
-   {
-   std::ofstream ofs("/home/nestdaq/kashima/run/output_detailed.txt", std::ios::app);
-   double elapsed_us_before_Recv = std::chrono::duration<double, std::micro>(t_Rec_0 - t_CondRun).count();
-   double elapsed_us_Recv = std::chrono::duration<double, std::micro>(t_Rec_1 - t_Rec_0).count();
-   double elapsed_us_Parse = std::chrono::duration<double, std::micro>(t_after_Parse - t_before_Parse).count();
-   double elapsed_us_Send = std::chrono::duration<double, std::micro>(t_after_Send - t_before_Send).count();
-   double total_elapsed_us = std::chrono::duration<double, std::micro>(t_after_Send - t_CondRun).count();
-   ofs << "elapsed_us_before_Recv: " << elapsed_us_before_Recv << std::endl;
-   ofs << "elapsed_us_Recv: " << elapsed_us_Recv << std::endl;
-   ofs << "elapsed_us_Parse: " << elapsed_us_Parse << std::endl;
-   ofs << "elapsed_us_Send: " << elapsed_us_Send << std::endl;
-   ofs << "total_elapsed_us: " << total_elapsed_us << std::endl;
-   ofs.close();
-   }
-   #endif
 
    return true;
 }
