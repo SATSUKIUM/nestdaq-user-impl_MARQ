@@ -21,6 +21,10 @@
 #include "FrameContainer.h"
 #include "Flt.cxx"
 
+namespace chmap{
+   class ChannelMap; // forward declaration
+}
+
 namespace nestdaq {
    class FilterTimeFrameSliceABC;
 }
@@ -80,10 +84,6 @@ protected:
    
 
 };
-
-namespace chmap{
-   class ChannelMap; // forward declaration
-}
 
 
 #endif  // NESTDAQ_FILTERTIMEFRAMESLICEABC_H
