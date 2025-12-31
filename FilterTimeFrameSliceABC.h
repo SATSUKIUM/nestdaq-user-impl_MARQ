@@ -83,8 +83,7 @@ protected:
    int fSplitMethod    {0};
 
 private:
-   chmap::ChannelMap* fChannelMap {nullptr};
-
+   chmap::ChannelMap* fChannelMap {nullptr}; // FilterTimeFrameSliceABCのコンストラクタでは初期化されていないため、参照ではなくポインタで保持するとよい(と恩師が言っていました。)
 };
 
 
