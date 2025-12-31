@@ -81,5 +81,9 @@ protected:
 
 };
 
+namespace chmap{
+   class ChannelMap; // forward declaration
+}
+
 
 #endif  // NESTDAQ_FILTERTIMEFRAMESLICEABC_H
