@@ -42,6 +42,14 @@ void FilterTimeFrameSliceABC::InitTask()
 
     fNumDestination = GetNumSubChannels(fOutputChannelName);
     fPollTimeoutMS  = std::stoi(fConfig->GetProperty<std::string>(opt::PollTimeout.data()));
+
+    //==============================
+    // channel-map initialization
+    auto& chmapInstance = chmap::ChannelMap::GetInstance();
+    std::string chmapFile = "./mapdata.csv"; // currently hard-coded
+    chmapInstance.initialize(chmapFile);
+    fChannelMap = &chmapInstance;
+   //==============================
     
 }
 

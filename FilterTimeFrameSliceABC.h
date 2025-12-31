@@ -81,7 +81,9 @@ protected:
    uint32_t fDirection {0};
    int fPollTimeoutMS  {0};
    int fSplitMethod    {0};
-   
+
+private:
+   chmap::ChannelMap* fChannelMap {nullptr};
 
 };
 
