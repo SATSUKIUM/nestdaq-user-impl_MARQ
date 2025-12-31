@@ -16,15 +16,6 @@
 #include <chrono> //処理時間計測用
 
 #define DEBUG 1
-#define DEBUG_throughput 0
-#define DEBUG_TFRange 0
-#define DEBUG_TTFdump 0
-#define DEBUG_output_TTFdump 0
-#define DEBUG_throughput_detailed 0
-#define DEBUG_output_reduction_rate 0
-#define DEBUG_allPass 0
-#define DEBUG_throughput_per_slice 1
-
 
 using nestdaq::FilterTimeFrameSliceABC;
 namespace bpo = boost::program_options;
