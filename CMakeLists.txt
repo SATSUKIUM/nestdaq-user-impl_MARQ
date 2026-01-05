@@ -183,7 +183,7 @@ foreach(lvar IN ITEMS
 # onlinedisplay;
   FilterTimeFrameSliceABC;
   FilterTimeFrameSliceBySomething;
-  FilterTImeFrameSliceByTOF;
+  FilterTimeFrameSliceByTOF;
   InputRegister;
 #  AmQStrTdcDqm;
   Scaler;
