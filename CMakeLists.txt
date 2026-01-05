@@ -170,6 +170,11 @@ message(STATUS "UHBOOK_HEADER:    ${UHBOOK_HEADER}")
 
 # ---------- add channel-map dependency ---------
 find_package(ChannelMap CONFIG REQUIRED)
+if(TARGET ChannelMap::channel-map)
+  message(STATUS "ChannelMap target exists")
+else()
+  message(STATUS "ChannelMap target does NOT exist")
+endif()
 
 #==============================================================================
 # Sampler(for Emulator), Sink, FileSink, STFBuilder, TimeFrameBuilder
