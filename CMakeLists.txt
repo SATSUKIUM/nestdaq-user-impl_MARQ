@@ -229,7 +229,7 @@ foreach(lvar IN ITEMS
       stdc++fs;
       AmQTdcModule;
       sqlite3;
-      ChannelMap::channel-map;
+      ChannelMap::ChannelMap;
     )
   elseif (((FairMQ_VERSION VERSION_GREATER_EQUAL 1.4.55)
     AND (FairMQ_VERSION VERSION_LESS_EQUAL 1.4.56))
