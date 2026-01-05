@@ -211,6 +211,21 @@ bool FilterTimeFrameSliceBySomething::ProcessSlice(TTF& tf)
     auto tfHeader = tf.GetHeader();
     //std::cout << "TimeFrameヘッダーサイズ: " << sizeof(*tfHeader) << " bytes" << std::endl;
 
+    // ================ chmapからT1とUTOFのfemId, channelを調べる ===================
+    uint32_t t1_r_femId, t1_l_femId, utof_r_femId, utof_l_femId;
+    int t1_r_channel, t1_l_channel, utof_r_channel, utof_l_channel;
+    // fe.id,fe.channel,fe.data,detector.id,detector.plane,detector.segment,detector.channel,detector.data
+    chmap::ChannelTuple t1_r_det("t1", 0, 0, "right", 0);
+    chmap::ChannelTuple t1_l_det("t1", 0, 0, "left", 0);
+    chmap::ChannelTuple utof_r_det("utof", 0, 0, "right", 0);
+    chmap::ChannelTuple utof_l_det("utof", 0, 0, "left", 0);
+    chmap::ChannelTuple t1_r_fe = fChannelMap->get("fe", t1_r_det);
+    chmap::ChannelTuple t1_l_fe = fChannelMap->get("fe", t1_l_det);
+    chmap::ChannelTuple utof_r_fe = fChannelMap->get("fe", utof_r_det);
+    chmap::ChannelTuple utof_l_fe = fChannelMap->get("fe", utof_l_det);
+
+    // =============== chmapおわり ===================
+
     for (auto& SubTimeFrame : tf) {
         //std::cout << "SubTimeFrame内" << std::endl;
         auto header = SubTimeFrame->GetHeader();
