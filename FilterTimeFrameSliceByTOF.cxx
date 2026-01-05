@@ -224,6 +224,14 @@ bool FilterTimeFrameSliceBySomething::ProcessSlice(TTF& tf)
     chmap::ChannelTuple utof_r_fe = fChannelMap->get("fe", utof_r_det);
     chmap::ChannelTuple utof_l_fe = fChannelMap->get("fe", utof_l_det);
 
+    #if 1
+    std::cout << "T1 R element: ";
+    for(const auto& element : t1_r_fe){
+        std::cout << element << " ";
+    }
+    std::cout << std::endl;
+    #endif
+
     // =============== chmapおわり ===================
 
     for (auto& SubTimeFrame : tf) {
