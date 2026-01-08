@@ -246,7 +246,7 @@ foreach(lvar IN ITEMS
       stdc++fs;
       AmQTdcModule;
       sqlite3;
-      ChannelMap::channel-map;
+      ChannelMap::ChannelMap;
     )
   else()
     message(FATAL_ERROR "Unsupported FairMQ version ${FairMQ_VERSION}")
