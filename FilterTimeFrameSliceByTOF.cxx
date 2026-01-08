@@ -226,10 +226,21 @@ bool FilterTimeFrameSliceBySomething::ProcessSlice(TTF& tf)
 
     #if 1
     uint32_t t1_r_femId_tmp = std::get<chmap::number_t>(t1_r_fe["id"]); // assuming ip address maximum FFFFFFFF
+    uint8_t femId_1st_block = (t1_r_femId_tmp >> 24) & 0xFF;
+    uint8_t femId_2nd_block = (t1_r_femId_tmp >> 16) & 0xFF;
+    uint8_t femId_3rd_block = (t1_r_femId_tmp >> 8) & 0xFF;
+    uint8_t femId_4th_block = (t1_r_femId_tmp) & 0xFF;
     uint32_t t1_r_channel_tmp = std::get<chmap::number_t>(t1_r_fe["channel"]);
     uint32_t t1_r_data_tmp = std::get<chmap::number_t>(t1_r_fe["data"]);
 
-    std::cout << "T1 R femId: " << std::hex << (t1_r_femId_tmp >> 24) & 0xFF << " " << (t1_r_femId_tmp >> 16) & 0xFF << " " << (t1_r_femId_tmp >> 8) & 0xFF << " " << (t1_r_femId_tmp) & 0xFF << std::dec << std::endl;
+    std::cout << "T1 R femId: "
+              << std::hex
+              << "0x" << std::setw(2) << std::setfill('0') << static_cast<int>(femId_1st_block) << "."
+              << std::setw(2) << std::setfill('0') << static_cast<int>(femId_2nd_block) << "."
+              << std::setw(2) << std::setfill('0') << static_cast<int>(femId_3rd_block) << "."
+              << std::setw(2) << std::setfill('0') << static_cast<int>(femId_4th_block)
+              << std::dec
+              << std::endl;
     std::cout << "T1 R channel: " << t1_r_channel_tmp << std::endl;
     std::cout << "T1 R data: " << t1_r_data_tmp << std::endl;
     #endif
