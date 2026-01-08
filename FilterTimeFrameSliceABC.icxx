@@ -107,8 +107,8 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
       } else { //TF(slice)
          doKeep = ProcessSlice(tf); //TOF判定関数
 
-         isSliceExist = 1;
-         numSlice++;
+         // isSliceExist = 1;
+         // numSlice++;
       }
       if (!doKeep) continue;
       tf.GetHeader()->length = tf.GetRealLength();
