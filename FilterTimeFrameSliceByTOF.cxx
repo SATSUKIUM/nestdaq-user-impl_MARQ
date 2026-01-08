@@ -225,11 +225,13 @@ bool FilterTimeFrameSliceBySomething::ProcessSlice(TTF& tf)
     chmap::ChannelTuple utof_l_fe = fChannelMap->get("fe", utof_l_det);
 
     #if 1
-    std::cout << "T1 R element: ";
-    for(const auto& element : t1_r_fe){
-        std::cout << element << " ";
-    }
-    std::cout << std::endl;
+    uint32_t t1_r_femId_tmp = std::get<chmap::number_t>(t1_r_fe["id"]); // assuming ip address maximum FFFFFFFF
+    uint32_t t1_r_channel_tmp = std::get<chmap::number_t>(t1_r_fe["channel"]);
+    uint32_t t1_r_data_tmp = std::get<chmap::number_t>(t1_r_fe["data"]);
+
+    std::cout << "T1 R femId: " << std::hex << (t1_r_femId_tmp >> 24) & 0xFF << " " << (t1_r_femId_tmp >> 16) & 0xFF << " " << (t1_r_femId_tmp >> 8) & 0xFF << " " << (t1_r_femId_tmp) & 0xFF << std::dec << std::endl;
+    std::cout << "T1 R channel: " << t1_r_channel_tmp << std::endl;
+    std::cout << "T1 R data: " << t1_r_data_tmp << std::endl;
     #endif
 
     // =============== chmapおわり ===================
