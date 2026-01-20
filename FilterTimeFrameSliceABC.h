@@ -62,6 +62,7 @@ protected:
    std::string fOutputChannelName;
    std::string fName;
    uint32_t fID;
+   std::string fChMapDataFilePath;
 
 
    // control

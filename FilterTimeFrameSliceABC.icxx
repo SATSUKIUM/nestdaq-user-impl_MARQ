@@ -45,10 +45,12 @@ void FilterTimeFrameSliceABC::InitTask()
 
     //==============================
     // channel-map initialization
-    auto& chmapInstance = chmap::ChannelMap::get_instance();
-    std::string chmapFile = "/home/nestdaq/kashima/run/mapdata.csv"; // currently hard-coded
-    chmapInstance.initialize(chmapFile);
-    fChannelMap = &chmapInstance;
+   fChMapDataFilePath = fConfig->GetValue<std::string>(opt::ChMapFilePath.data());
+
+   auto& chmapInstance = chmap::ChannelMap::get_instance();
+   std::string chmapFile = fChMapDataFilePath; // use the configured file path
+   chmapInstance.initialize(chmapFile);
+   fChannelMap = &chmapInstance;
    //==============================
     
 }
