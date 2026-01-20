@@ -47,6 +47,7 @@ public:
       static constexpr std::string_view DQMChannelName {"out-chan-name"};
       static constexpr std::string_view PollTimeout        {"poll-timeout"};
       static constexpr std::string_view SplitMethod        {"split"};
+      static constexpr std::string_view ChMapFilePath {"chmap-file-path"};
    };
 
 protected:
