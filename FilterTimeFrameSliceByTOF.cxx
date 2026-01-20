@@ -367,12 +367,11 @@ bool FilterTimeFrameSliceBySomething::ProcessSlice(TTF& tf)
     auto t4 = std::chrono::high_resolution_clock::now();
     #if chmap_speedtest
     {
-        double elapsed_before_definition_of_chmap std::chrono::duration<double, std::micro>(t1 - t0).count();
-        double elapsed_chmap_definition std::chrono::duration<double, std::micro>(t2 - t1).count();
-        double elapsed_collecting_hits_of_interest std::chrono::duration<double, std::micro>(t3 - t2).count();
-        double elapsed_tof_calculation std::chrono::duration<double, std::micro>(t4 - t3).count();
-        double elapsed_total std::chrono::duration<double, std::micro>(t4 - t0).count();
-
+        double elapsed_before_definition_of_chmap = std::chrono::duration<double, std::micro>(t1 - t0).count();
+        double elapsed_chmap_definition = std::chrono::duration<double, std::micro>(t2 - t1).count();
+        double elapsed_collecting_hits_of_interest = std::chrono::duration<double, std::micro>(t3 - t2).count();
+        double elapsed_tof_calculation = std::chrono::duration<double, std::micro>(t4 - t3).count();
+        double elapsed_total = std::chrono::duration<double, std::micro>(t4 - t0).count();
         std::ofstream ofs("/home/nestdaq/kashima/run/chmap_speedtest_output.txt", std::ios::app);
         ofs << "numTDCwords: " << numTDCwords
             << " elapsed_before_definition_of_chmap(us): " << elapsed_before_definition_of_chmap
