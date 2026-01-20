@@ -69,7 +69,7 @@ void FilterTimeFrameSliceBySomething::TTFdump(TTF& tf)
             STF_count++;
         }
         #endif
-        #if 1 // timestamp dump to file
+        #if 0 // timestamp dump to file
         {
         if(STF_count == 0){
             std::ofstream of_timestamp("/home/nestdaq/kashima/run/output_timestamp.txt", std::ios::app);
