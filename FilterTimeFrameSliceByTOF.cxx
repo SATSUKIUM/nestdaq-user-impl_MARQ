@@ -223,6 +223,7 @@ bool FilterTimeFrameSliceBySomething::ProcessSlice(TTF& tf)
     chmap::ChannelTuple t1_l_fe = fChannelMap->get("fe", t1_l_det);
     chmap::ChannelTuple utof_r_fe = fChannelMap->get("fe", utof_r_det);
     chmap::ChannelTuple utof_l_fe = fChannelMap->get("fe", utof_l_det);
+    // ================ chmapからT1とUTOFのfemId, channelを調べる(終わり) ===================
 
     #if 1
     uint32_t t1_r_femId_tmp = std::get<chmap::number_t>(t1_r_fe["id"]); // assuming ip address maximum FFFFFFFF
