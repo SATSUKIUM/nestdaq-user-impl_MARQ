@@ -18,6 +18,7 @@
 #include <channel_map.hpp>
 
 #define DEBUG 1
+#define chmap_speedtest 1
 
 using nestdaq::FilterTimeFrameSliceABC;
 namespace bpo = boost::program_options;
@@ -61,6 +62,9 @@ void FilterTimeFrameSliceABC::PreRun()
 
 bool FilterTimeFrameSliceABC::ConditionalRun()
 {
+   #if chmap_speedtest
+   auto t0 = std::chrono::high_resolution_clock::now();
+   #endif
    fDoCheck = fKTimer[0].Check();
    for (auto& tf : fTFs) {
       tf.Clear();
@@ -145,6 +149,14 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
       }
    }
 
+   #if chmap_speedtest
+   auto t1 = std::chrono::high_resolution_clock::now();
+   std::chrono::duration<double, std::micro> elapsed = t1 - t0;
+   std::
+   ofstream ofs("/home/nestdaq/kashima/run/chmap_speedtest_output.txt", std::ios::app);
+   ofs << "icxx_ConditionalRun()_called\n";
+   ofs.close();
+   #endif
    return true;
 }
 
