@@ -224,6 +224,15 @@ bool FilterTimeFrameSliceBySomething::ProcessSlice(TTF& tf)
     chmap::ChannelTuple t1_l_fe = fChannelMap->get("fe", t1_l_det);
     chmap::ChannelTuple utof_r_fe = fChannelMap->get("fe", utof_r_det);
     chmap::ChannelTuple utof_l_fe = fChannelMap->get("fe", utof_l_det);
+
+    t1_r_femId = std::get<chmap::number_t>(t1_r_fe["id"]);
+    t1_r_channel = std::get<chmap::number_t>(t1_r_fe["channel"]);
+    t1_l_femId = std::get<chmap::number_t>(t1_l_fe["id"]);
+    t1_l_channel = std::get<chmap::number_t>(t1_l_fe["channel"]);
+    utof_r_femId = std::get<chmap::number_t>(utof_r_fe["id"]);
+    utof_r_channel = std::get<chmap::number_t>(utof_r_fe["channel"]);
+    utof_l_femId = std::get<chmap::number_t>(utof_l_fe["id"]);
+    utof_l_channel = std::get<chmap::number_t>(utof_l_fe["channel"]);
     // ================ chmapからT1とUTOFのfemId, channelを調べる(終わり) ===================
     auto t2 = std::chrono::high_resolution_clock::now();
 
@@ -281,19 +290,19 @@ bool FilterTimeFrameSliceBySomething::ProcessSlice(TTF& tf)
                 TDC64H_V3::tdc64 tdc;
                 TDC64H_V3::Unpack(hbf->UncheckedAt(i), &tdc);
                 
-                if (header->femId == 0xc0a802aa) {// T1を読み出すAMANEQ
-                    if (tdc.ch == 12) {
+                if (header->femId == t1_r_femId) {// T1を読み出すAMANEQ
+                    if (tdc.ch == t1_r_channel) {
                         // TOF
                         t1tof_r_hits.push_back(std::make_unique<int>(tdc.tdc));
-                    } else if (tdc.ch == 10) {
+                    } else if (tdc.ch == t1_l_channel) {
                         // TOF
                         t1tof_l_hits.push_back(std::make_unique<int>(tdc.tdc));
                     }
-                } else if (header->femId == 0xc0a802a9) {// UTOFを読み出すAMANEQ
-                    if (tdc.ch == 10) {
+                } else if (header->femId == utof_r_femId) {// UTOFを読み出すAMANEQ
+                    if (tdc.ch == utof_r_channel) {
                         // TOF
                         utof_r_hits.push_back(std::make_unique<int>(tdc.tdc));
-                    } else if (tdc.ch == 8) {
+                    } else if (tdc.ch == utof_l_channel) {
                         // TOF
                         utof_l_hits.push_back(std::make_unique<int>(tdc.tdc));
                     }
