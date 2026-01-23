@@ -155,7 +155,7 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
       std::chrono::duration<double, std::micro> elapsed = t1 - t0;
       std::
       ofstream ofs("/home/nestdaq/kashima/run/chmap_speedtest_output.txt", std::ios::app);
-      ofs << "elapsed_CondRun: "  << elapsed.count() << " end_of_ConditionalRun()\n " <<  << std::endl;
+      ofs << "elapsed_CondRun: "  << elapsed.count() << " end_of_ConditionalRun()\n " << std::endl;
       ofs.close();
    }
    #endif
