@@ -225,7 +225,7 @@ bool FilterTimeFrameSliceBySomething::ProcessSlice(TTF& tf)
     chmap::ChannelTuple utof_r_fe = fChannelMap->get("fe", utof_r_det);
     chmap::ChannelTuple utof_l_fe = fChannelMap->get("fe", utof_l_det);
 
-    t1_r_femId = std::get<chmap::number_t>(t1_r_fe["id"]);
+    t1_r_femId = std::get<chmap::number_t>(t1_r_fe["id"]); // chmap::number_tってなんだっけ。使い方あってる...?
     t1_r_channel = std::get<chmap::number_t>(t1_r_fe["channel"]);
     t1_l_femId = std::get<chmap::number_t>(t1_l_fe["id"]);
     t1_l_channel = std::get<chmap::number_t>(t1_l_fe["channel"]);
@@ -289,31 +289,35 @@ bool FilterTimeFrameSliceBySomething::ProcessSlice(TTF& tf)
                 #endif
                 TDC64H_V3::tdc64 tdc;
                 TDC64H_V3::Unpack(hbf->UncheckedAt(i), &tdc);
-                
-                if (header->femId == t1_r_femId) {// T1を読み出すAMANEQ
-                    if (tdc.ch == t1_r_channel) {
-                        // TOF
+                uint64_t femId = header->femId;
+                int input_channel = tdc.ch;
+                chmap::ChannelTuple TDC_word_fe(femId, input_channel, 0);
+                chmap::ChannelTuple TDC_word_det = fChannelMap->get("det", TDC_word_fe);
+                std::string detname_buf = std::get<chmap::number_t>(TDC_word_det["id"]);
+                if(detname_buf == "t1"){
+                    if(std::get<chmap::number_t>(TDC_word_det["segment"]) == "right"){
                         t1tof_r_hits.push_back(std::make_unique<int>(tdc.tdc));
-                    } else if (tdc.ch == t1_l_channel) {
-                        // TOF
+                    }
+                    else if(std::get<chmap::number_t>(TDC_word_det["segment"]) == "left"){
                         t1tof_l_hits.push_back(std::make_unique<int>(tdc.tdc));
                     }
-                } else if (header->femId == utof_r_femId) {// UTOFを読み出すAMANEQ
-                    if (tdc.ch == utof_r_channel) {
-                        // TOF
+                } // endif detname_buf == "t1"
+                else if(detname_buf == "utof"){
+                    if(std::get<chmap::number_t>(TDC_word_det["segment"]) == "right"){
                         utof_r_hits.push_back(std::make_unique<int>(tdc.tdc));
-                    } else if (tdc.ch == utof_l_channel) {
-                        // TOF
+                    }
+                    else if(std::get<chmap::number_t>(TDC_word_det["segment"]) == "left"){
                         utof_l_hits.push_back(std::make_unique<int>(tdc.tdc));
                     }
-                }
-            } else if (header->femType == SubTimeFrame::TDC64L_V3) {
+                } // endif detname_buf == "utof"
+            } // endif header->femType == SubTimeFrame::TDC64H_V3
+            else if (header->femType == SubTimeFrame::TDC64L_V3) {
                 TDC64L_V3::tdc64 tdc;
                 TDC64L_V3::Unpack(hbf->UncheckedAt(i), &tdc);
                 // Add processing for TDC64L_V3 if needed
             }
-        }
-    }
+        } // end of for (int i = 0; i < nData; ++i)
+    } // end of for (auto& SubTimeFrame : tf)
     auto t3 = std::chrono::high_resolution_clock::now();
 
     // デバッグ用
