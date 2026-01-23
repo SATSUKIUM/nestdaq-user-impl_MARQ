@@ -94,6 +94,7 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
    }
    */
 
+   int numSlice = 0;
    for (uint64_t ifrm = 0, nfrm = fTFs.size(); ifrm < nfrm; ++ifrm) {
       auto& tf = fTFs[ifrm];
       bool doKeep = false;
@@ -114,7 +115,7 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
          doKeep = ProcessSlice(tf); //TOF判定関数
 
          // isSliceExist = 1;
-         // numSlice++;
+         numSlice++;
       }
       if (!doKeep) continue;
       tf.GetHeader()->length = tf.GetRealLength();
@@ -155,7 +156,7 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
       std::chrono::duration<double, std::micro> elapsed = t1 - t0;
       std::
       ofstream ofs("/home/nestdaq/kashima/run/chmap_speedtest_output.txt", std::ios::app);
-      ofs << "elapsed_CondRun: "  << elapsed.count() << " end_of_ConditionalRun()\n " << std::endl;
+      ofs << "numSlice: " << numSlice << " elapsed_CondRun: "  << elapsed.count() << " end_of_ConditionalRun()\n ";
       ofs.close();
    }
    #endif
