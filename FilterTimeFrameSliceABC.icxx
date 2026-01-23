@@ -150,12 +150,14 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
    }
 
    #if chmap_speedtest
-   auto t1 = std::chrono::high_resolution_clock::now();
-   std::chrono::duration<double, std::micro> elapsed = t1 - t0;
-   std::
-   ofstream ofs("/home/nestdaq/kashima/run/chmap_speedtest_output.txt", std::ios::app);
-   ofs << "icxx_ConditionalRun()_called\n";
-   ofs.close();
+   {
+      auto t1 = std::chrono::high_resolution_clock::now();
+      std::chrono::duration<double, std::micro> elapsed = t1 - t0;
+      std::
+      ofstream ofs("/home/nestdaq/kashima/run/chmap_speedtest_output.txt", std::ios::app);
+      ofs << "elapsed_CondRun: "  << elapsed.count() << " end_of_ConditionalRun()\n " <<  << std::endl;
+      ofs.close();
+   }
    #endif
    return true;
 }
