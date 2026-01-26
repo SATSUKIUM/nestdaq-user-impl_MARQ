@@ -293,20 +293,20 @@ bool FilterTimeFrameSliceBySomething::ProcessSlice(TTF& tf)
                 int input_channel = tdc.ch;
                 chmap::ChannelTuple TDC_word_fe(femId, input_channel, 0);
                 chmap::ChannelTuple TDC_word_det = fChannelMap->get("det", TDC_word_fe);
-                std::string detname_buf = std::get<chmap::number_t>(TDC_word_det["id"]);
+                std::string detname_buf = std::get<std::string>(TDC_word_det["id"]);
                 if(detname_buf == "t1"){
-                    if(std::get<chmap::number_t>(TDC_word_det["segment"]) == "right"){
+                    if(std::get<std::string>(TDC_word_det["segment"]) == "right"){
                         t1tof_r_hits.push_back(std::make_unique<int>(tdc.tdc));
                     }
-                    else if(std::get<chmap::number_t>(TDC_word_det["segment"]) == "left"){
+                    else if(std::get<std::string>(TDC_word_det["segment"]) == "left"){
                         t1tof_l_hits.push_back(std::make_unique<int>(tdc.tdc));
                     }
                 } // endif detname_buf == "t1"
                 else if(detname_buf == "utof"){
-                    if(std::get<chmap::number_t>(TDC_word_det["segment"]) == "right"){
+                    if(std::get<std::string>(TDC_word_det["segment"]) == "right"){
                         utof_r_hits.push_back(std::make_unique<int>(tdc.tdc));
                     }
-                    else if(std::get<chmap::number_t>(TDC_word_det["segment"]) == "left"){
+                    else if(std::get<std::string>(TDC_word_det["segment"]) == "left"){
                         utof_l_hits.push_back(std::make_unique<int>(tdc.tdc));
                     }
                 } // endif detname_buf == "utof"
