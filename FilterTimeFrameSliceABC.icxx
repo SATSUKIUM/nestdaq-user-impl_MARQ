@@ -31,6 +31,13 @@ FilterTimeFrameSliceABC::FilterTimeFrameSliceABC()
 
 void FilterTimeFrameSliceABC::InitTask()
 {
+   LOG(INFO) << "
+ ███╗   ██╗███████╗███████╗████████╗██████╗  █████╗  ██████╗ \n
+ ████╗  ██║██╔════╝██╔════╝╚══██╔══╝██╔══██╗██╔══██╗██╔═══██╗\n
+ ██╔██╗ ██║█████╗  ███████╗   ██║   ██║  ██║███████║██║   ██║\n
+ ██║╚██╗██║██╔══╝  ╚════██║   ██║   ██║  ██║██╔══██║██║   ██║\n
+ ██║ ╚████║███████╗███████║   ██║   ██████╔╝██║  ██║╚██████╔╝\n
+ ╚═╝  ╚═══╝╚══════╝╚══════╝   ╚═╝   ╚═════╝ ╚═╝  ╚═╝ ╚═════╝ \n";
     using opt = OptionKey;
 
     fInputChannelName  = fConfig->GetValue<std::string>(opt::InputChannelName.data());
