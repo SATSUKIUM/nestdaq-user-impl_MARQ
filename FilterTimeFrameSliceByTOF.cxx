@@ -260,7 +260,7 @@ bool FilterTimeFrameSliceBySomething::ProcessSlice(TTF& tf)
 
     #if DEBUG_chmap_speedtest
     chmap::ChannelTuple test(0xc0a802aa, 16, 0);
-    chmap::ChannelTuple result = fChannelMap->get("det", test);
+    chmap::ChannelTuple result = fChannelMap->get("detector", test);
     std::cout << "test contents: " << std::hex << std::get<chmap::number_t>(test[0]) << ", " << std::dec << std::get<chmap::number_t>(test[1]) << ", " << std::get<chmap::number_t>(test[2]) << std::endl;
     std::cout << "result contents: " << std::get<std::string>(result["id"]) << ", " << std::get<std::string>(result["channel"]) << std::endl;
     #endif
@@ -303,7 +303,7 @@ bool FilterTimeFrameSliceBySomething::ProcessSlice(TTF& tf)
                 std::cout << "header->femId: " << std::hex << femId << std::dec << " tdc.ch: " << input_channel << std::endl;
                 #endif
                 chmap::ChannelTuple TDC_word_fe(femId, input_channel, 0);
-                chmap::ChannelTuple TDC_word_det = fChannelMap->get("det", TDC_word_fe);
+                chmap::ChannelTuple TDC_word_det = fChannelMap->get("detector", TDC_word_fe);
                 #if DEBUG_chmap_speedtest
                 // std::cout << "TDC_word_fe contents: " << std::hex << std::get<chmap::number_t>(TDC_word_fe["id"]) << ", " << std::dec << std::get<chmap::number_t>(TDC_word_fe["channel"]) << ", " << std::get<chmap::number_t>(TDC_word_fe["data"]) << std::endl;
                 std::cout << "TDC_word_fe contents: " << std::hex << std::get<chmap::number_t>(TDC_word_fe[0]) << ", " << std::dec << std::get<chmap::number_t>(TDC_word_fe[1]) << ", " << std::get<chmap::number_t>(TDC_word_fe[2]) << std::endl;
