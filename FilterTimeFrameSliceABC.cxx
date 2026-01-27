@@ -39,6 +39,9 @@ void addCustomOptions(bpo::options_description& options)
       (opt::ChMapFilePath.data(),
        bpo::value<std::string>()->default_value("$NESTDAQUSERIMPL/mapdata.csv"),
        "Path to channel-map file")
+      (opt::LogLevel.data(),
+       bpo::value<std::string>()->default_value("WARNING"),
+       "Log level for channel-map (DEBUG, INFO, WARNING, ERROR)")
       ;
    
 }
