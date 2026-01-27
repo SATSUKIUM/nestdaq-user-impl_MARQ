@@ -262,7 +262,12 @@ bool FilterTimeFrameSliceBySomething::ProcessSlice(TTF& tf)
     chmap::ChannelTuple test(0xc0a802aa, 16, 0);
     chmap::ChannelTuple result = fChannelMap->get("detector", test);
     std::cout << "test contents: " << std::hex << std::get<chmap::number_t>(test[0]) << ", " << std::dec << std::get<chmap::number_t>(test[1]) << ", " << std::get<chmap::number_t>(test[2]) << std::endl;
-    std::cout << "result contents: " << std::get<std::string>(result["id"]) << ", " << std::get<std::string>(result["channel"]) << std::endl;
+    if(result.empty()){
+        std::cout << "result is empty" << std::endl;
+        return false;
+    }else{
+     std::cout << "result contents: " << std::get<std::string>(result[0]) << ", " << std::get<std::string>(result[3]) << std::endl;
+    }
     #endif
 
     // =============== chmapおわり ===================
