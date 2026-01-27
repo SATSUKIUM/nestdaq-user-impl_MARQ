@@ -85,6 +85,7 @@ protected:
    int fSplitMethod    {0};
 
    chmap::ChannelMap* fChannelMap {nullptr}; // FilterTimeFrameSliceABCのコンストラクタでは初期化されていないため、参照ではなくポインタで保持するとよい(と恩師が言っていました。)
+   std::string fLogLevelStr;
    chmap::LogLevel fLogLevel; // kDEBUG, kINFO, kWARNING, kERROR
 };
 

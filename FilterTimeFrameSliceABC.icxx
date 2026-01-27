@@ -50,6 +50,19 @@ void FilterTimeFrameSliceABC::InitTask()
    auto& chmapInstance = chmap::ChannelMap::get_instance();
    std::string chmapFile = fChMapDataFilePath; // use the configured file path
    chmapInstance.initialize(chmapFile);
+
+   fLogLevelStr = fConfig->GetValue<std::string>(opt::LogLevel.data());
+   if (fLogLevelStr == "DEBUG") {
+       fLogLevel = chmap::LogLevel::kDEBUG;
+   } else if (fLogLevelStr == "INFO") {
+       fLogLevel = chmap::LogLevel::kINFO;
+   } else if (fLogLevelStr == "WARNING") {
+       fLogLevel = chmap::LogLevel::kWARNING;
+   } else if (fLogLevelStr == "ERROR") {
+       fLogLevel = chmap::LogLevel::kERROR;
+   }
+   chmapInstance.SetLogLevel_thr(fLogLevel);
+
    fChannelMap = &chmapInstance;
    //==============================
     
