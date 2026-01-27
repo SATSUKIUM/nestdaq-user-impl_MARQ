@@ -258,6 +258,13 @@ bool FilterTimeFrameSliceBySomething::ProcessSlice(TTF& tf)
     std::cout << "T1 R data: " << t1_r_data_tmp << std::endl;
     #endif
 
+    #if DEBUG_chmap_speedtest
+    chmap::ChannelTuple test(0xc0a802aa, 16, 0);
+    chmap::ChannelTuple result = fChannelMap->get("det", test);
+    std::cout << "test contents: " << std::hex << std::get<chmap::number_t>(test[0]) << ", " << std::dec << std::get<chmap::number_t>(test[1]) << ", " << std::get<chmap::number_t>(test[2]) << std::endl;
+    std::cout << "result contents: " << std::get<std::string>(result["id"]) << ", " << std::get<std::string>(result["channel"]) << std::endl;
+    #endif
+
     // =============== chmapおわり ===================
     #if chmap_speedtest
     uint64_t numTDCwords = 0;
