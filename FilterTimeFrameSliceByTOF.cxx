@@ -327,18 +327,30 @@ bool FilterTimeFrameSliceBySomething::ProcessSlice(TTF& tf)
                 // std::cout << "std::get<std::string>(TDC_word_det[\"id\"]): " << detname_buf << std::endl;
                 #endif
                 if(detname_buf == "t1"){
-                    if(std::get<std::string>(TDC_word_det["segment"]) == "right"){
+                    if(std::get<std::string>(TDC_word_det["channel"]) == "right"){
+                        #if DEBUG_chmap_speedtest
+                        std::cout << "\t\tt1 right hit found: " << tdc.tdc << std::endl;
+                        #endif
                         t1tof_r_hits.push_back(std::make_unique<int>(tdc.tdc));
                     }
-                    else if(std::get<std::string>(TDC_word_det["segment"]) == "left"){
+                    else if(std::get<std::string>(TDC_word_det["channel"]) == "left"){
+                        #if DEBUG_chmap_speedtest
+                        std::cout << "\t\tt1 left hit found: " << tdc.tdc << std::endl;
+                        #endif
                         t1tof_l_hits.push_back(std::make_unique<int>(tdc.tdc));
                     }
                 } // endif detname_buf == "t1"
                 else if(detname_buf == "utof"){
-                    if(std::get<std::string>(TDC_word_det["segment"]) == "right"){
+                    if(std::get<std::string>(TDC_word_det["channel"]) == "right"){
+                        #if DEBUG_chmap_speedtest
+                        std::cout << "\t\tutof right hit found: " << tdc.tdc << std::endl;
+                        #endif
                         utof_r_hits.push_back(std::make_unique<int>(tdc.tdc));
                     }
-                    else if(std::get<std::string>(TDC_word_det["segment"]) == "left"){
+                    else if(std::get<std::string>(TDC_word_det["channel"]) == "left"){
+                        #if DEBUG_chmap_speedtest
+                        std::cout << "\t\tutof left hit found: " << tdc.tdc << std::endl;
+                        #endif
                         utof_l_hits.push_back(std::make_unique<int>(tdc.tdc));
                     }
                 } // endif detname_buf == "utof"
