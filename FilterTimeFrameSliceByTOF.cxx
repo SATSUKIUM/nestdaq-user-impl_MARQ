@@ -285,7 +285,7 @@ bool FilterTimeFrameSliceBySomething::ProcessSlice(TTF& tf)
                 }
             } else if (header->femType == SubTimeFrame::TDC64H_V3) {
                 #if chmap_speedtest
-                numTDCwords += nData;
+                numTDCwords += 1;
                 #endif
                 TDC64H_V3::tdc64 tdc;
                 TDC64H_V3::Unpack(hbf->UncheckedAt(i), &tdc);
