@@ -62,7 +62,7 @@ protected:
    std::string fOutputChannelName;
    std::string fName;
    uint32_t fID;
-   std::string fChMapDataFilePath;
+   std::string fChMapDataFilePath; // channel-map file path
 
 
    // control
@@ -85,6 +85,7 @@ protected:
    int fSplitMethod    {0};
 
    chmap::ChannelMap* fChannelMap {nullptr}; // FilterTimeFrameSliceABCのコンストラクタでは初期化されていないため、参照ではなくポインタで保持するとよい(と恩師が言っていました。)
+   chmap::LogLevel fLogLevel; // kDEBUG, kINFO, kWARNING, kERROR
 };
 
 
