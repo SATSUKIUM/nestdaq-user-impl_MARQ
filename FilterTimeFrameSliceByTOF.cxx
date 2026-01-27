@@ -308,17 +308,17 @@ bool FilterTimeFrameSliceBySomething::ProcessSlice(TTF& tf)
                 uint64_t femId = header->femId;
                 int input_channel = tdc.ch;
                 #if DEBUG_chmap_speedtest
-                std::cout << "header->femId: " << std::hex << femId << std::dec << " tdc.ch: " << input_channel << std::endl;
+                std::cout << "\t\theader->femId: " << std::hex << femId << std::dec << " tdc.ch: " << input_channel << std::endl;
                 #endif
                 chmap::ChannelTuple TDC_word_fe(femId, input_channel, 0);
                 chmap::ChannelTuple TDC_word_det = fChannelMap->get("detector", TDC_word_fe);
                 #if DEBUG_chmap_speedtest
                 // std::cout << "TDC_word_fe contents: " << std::hex << std::get<chmap::number_t>(TDC_word_fe[0]) << ", " << std::dec << std::get<chmap::number_t>(TDC_word_fe[1]) << ", " << std::get<chmap::number_t>(TDC_word_fe[2]) << std::endl;
-                std::cout << "TDC_word_det contents: " << TDC_word_det << std::endl;
+                std::cout << "\t\tTDC_word_det contents: " << TDC_word_det << std::endl;
                 #endif
                 #if DEBUG_chmap_speedtest
                 if(TDC_word_det.empty()){
-                    std::cout << "TDC_word_det is empty" << std::endl;
+                    std::cout << "\t\tTDC_word_det is empty" << std::endl;
                     continue;
                 }
                 #endif
