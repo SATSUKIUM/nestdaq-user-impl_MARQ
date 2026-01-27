@@ -25,7 +25,7 @@ channel-mapを使って今までのTOFフィルターを動かすテスト
 #define OF_DEBUG 0
 #define DEBUG_order_of_TDC 0
 #define chmap_speedtest 1
-#define DEBUG_chmap_speedtest 1
+#define DEBUG_chmap_speedtest 0
 // #define DEBUG_throughput_per_slice 1
 
 using nestdaq::FilterTimeFrameSliceBySomething;
@@ -320,10 +320,10 @@ bool FilterTimeFrameSliceBySomething::ProcessSlice(TTF& tf)
                     std::cout << "\t\tTDC_word_det contents: " << TDC_word_det << std::endl;
                 }
                 #endif
+                if(TDC_word_det.empty()){
+                    continue;
+                }
                 auto detname_buf = std::get<std::string>(TDC_word_det["id"]);
-                #if DEBUG_chmap_speedtest
-                // std::cout << "std::get<std::string>(TDC_word_det[\"id\"]): " << detname_buf << std::endl;
-                #endif
                 if(detname_buf == "t1"){
                     if(std::get<std::string>(TDC_word_det["channel"]) == "right"){
                         #if DEBUG_chmap_speedtest
