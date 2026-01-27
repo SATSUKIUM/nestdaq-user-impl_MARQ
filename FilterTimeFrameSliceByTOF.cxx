@@ -297,7 +297,10 @@ bool FilterTimeFrameSliceBySomething::ProcessSlice(TTF& tf)
                 #endif
                 chmap::ChannelTuple TDC_word_fe(femId, input_channel, 0);
                 chmap::ChannelTuple TDC_word_det = fChannelMap->get("det", TDC_word_fe);
-                std::string detname_buf = std::get<std::string>(TDC_word_det["id"]);
+                #if DEBUG_chmap_speedtest
+                std::cout << "TDC_word_det contents: " << TDC_word_det << std::endl;
+                #endif
+                auto detname_buf = std::get<std::string>(TDC_word_det["id"]);
                 #if DEBUG_chmap_speedtest
                 std::cout << "std::get<std::string>(TDC_word_det[\"id\"]): " << detname_buf << std::endl;
                 #endif
