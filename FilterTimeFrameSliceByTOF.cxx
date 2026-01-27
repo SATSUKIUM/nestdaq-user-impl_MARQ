@@ -25,6 +25,7 @@ channel-mapを使って今までのTOFフィルターを動かすテスト
 #define OF_DEBUG 0
 #define DEBUG_order_of_TDC 0
 #define chmap_speedtest 1
+#define DEBUG_chmap_speedtest 1
 // #define DEBUG_throughput_per_slice 1
 
 using nestdaq::FilterTimeFrameSliceBySomething;
@@ -291,9 +292,15 @@ bool FilterTimeFrameSliceBySomething::ProcessSlice(TTF& tf)
                 TDC64H_V3::Unpack(hbf->UncheckedAt(i), &tdc);
                 uint64_t femId = header->femId;
                 int input_channel = tdc.ch;
+                #if DEBUG_chmap_speedtest
+                std::cout << "header->femId: " << std::hex << femId << std::dec << " tdc.ch: " << input_channel << std::endl;
+                #endif
                 chmap::ChannelTuple TDC_word_fe(femId, input_channel, 0);
                 chmap::ChannelTuple TDC_word_det = fChannelMap->get("det", TDC_word_fe);
                 std::string detname_buf = std::get<std::string>(TDC_word_det["id"]);
+                #if DEBUG_chmap_speedtest
+                std::cout << "std::get<std::string>(TDC_word_det[\"id\"]): " << detname_buf << std::endl;
+                #endif
                 if(detname_buf == "t1"){
                     if(std::get<std::string>(TDC_word_det["segment"]) == "right"){
                         t1tof_r_hits.push_back(std::make_unique<int>(tdc.tdc));
