@@ -279,6 +279,9 @@ bool FilterTimeFrameSliceBySomething::ProcessSlice(TTF& tf)
         auto header = SubTimeFrame->GetHeader();
         auto& hbf = SubTimeFrame->at(0);
         uint64_t nData = hbf->GetNumData();
+        #if DEBUG_chmap_speedtest
+        std::cout << "in SubTimeFrame loop:\n\theader->femId: " << std::hex << header->femId << std::dec << "\n\tnData: " << nData << std::endl;
+        #endif
 
         for (int i = 0; i < nData; ++i) {
             if (header->femType == SubTimeFrame::TDC64H) {
@@ -310,13 +313,18 @@ bool FilterTimeFrameSliceBySomething::ProcessSlice(TTF& tf)
                 chmap::ChannelTuple TDC_word_fe(femId, input_channel, 0);
                 chmap::ChannelTuple TDC_word_det = fChannelMap->get("detector", TDC_word_fe);
                 #if DEBUG_chmap_speedtest
-                // std::cout << "TDC_word_fe contents: " << std::hex << std::get<chmap::number_t>(TDC_word_fe["id"]) << ", " << std::dec << std::get<chmap::number_t>(TDC_word_fe["channel"]) << ", " << std::get<chmap::number_t>(TDC_word_fe["data"]) << std::endl;
-                std::cout << "TDC_word_fe contents: " << std::hex << std::get<chmap::number_t>(TDC_word_fe[0]) << ", " << std::dec << std::get<chmap::number_t>(TDC_word_fe[1]) << ", " << std::get<chmap::number_t>(TDC_word_fe[2]) << std::endl;
+                // std::cout << "TDC_word_fe contents: " << std::hex << std::get<chmap::number_t>(TDC_word_fe[0]) << ", " << std::dec << std::get<chmap::number_t>(TDC_word_fe[1]) << ", " << std::get<chmap::number_t>(TDC_word_fe[2]) << std::endl;
                 std::cout << "TDC_word_det contents: " << TDC_word_det << std::endl;
+                #endif
+                #if DEBUG_chmap_speedtest
+                if(TDC_word_det.empty()){
+                    std::cout << "TDC_word_det is empty" << std::endl;
+                    continue;
+                }
                 #endif
                 auto detname_buf = std::get<std::string>(TDC_word_det["id"]);
                 #if DEBUG_chmap_speedtest
-                std::cout << "std::get<std::string>(TDC_word_det[\"id\"]): " << detname_buf << std::endl;
+                // std::cout << "std::get<std::string>(TDC_word_det[\"id\"]): " << detname_buf << std::endl;
                 #endif
                 if(detname_buf == "t1"){
                     if(std::get<std::string>(TDC_word_det["segment"]) == "right"){
