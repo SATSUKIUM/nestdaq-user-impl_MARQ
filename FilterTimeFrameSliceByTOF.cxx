@@ -211,29 +211,29 @@ bool FilterTimeFrameSliceBySomething::ProcessSlice(TTF& tf)
 
     auto t1 = std::chrono::high_resolution_clock::now();
     // ================ chmapからT1とUTOFのfemId, channelを調べる ===================
-    uint32_t t1_r_femId, t1_l_femId, utof_r_femId, utof_l_femId;
-    int t1_r_channel, t1_l_channel, utof_r_channel, utof_l_channel;
-    /*
-    below mapdata format
-    fe.id,fe.channel,fe.data,detector.id,detector.plane,detector.segment,detector.channel,detector.data
-    */
-    chmap::ChannelTuple t1_r_det("t1", 0, 0, "right", 0);
-    chmap::ChannelTuple t1_l_det("t1", 0, 0, "left", 0);
-    chmap::ChannelTuple utof_r_det("utof", 0, 0, "right", 0);
-    chmap::ChannelTuple utof_l_det("utof", 0, 0, "left", 0);
-    chmap::ChannelTuple t1_r_fe = fChannelMap->get("fe", t1_r_det);
-    chmap::ChannelTuple t1_l_fe = fChannelMap->get("fe", t1_l_det);
-    chmap::ChannelTuple utof_r_fe = fChannelMap->get("fe", utof_r_det);
-    chmap::ChannelTuple utof_l_fe = fChannelMap->get("fe", utof_l_det);
+    // uint32_t t1_r_femId, t1_l_femId, utof_r_femId, utof_l_femId;
+    // int t1_r_channel, t1_l_channel, utof_r_channel, utof_l_channel;
+    // /*
+    // below mapdata format
+    // fe.id,fe.channel,fe.data,detector.id,detector.plane,detector.segment,detector.channel,detector.data
+    // */
+    // chmap::ChannelTuple t1_r_det("t1", 0, 0, "right", 0);
+    // chmap::ChannelTuple t1_l_det("t1", 0, 0, "left", 0);
+    // chmap::ChannelTuple utof_r_det("utof", 0, 0, "right", 0);
+    // chmap::ChannelTuple utof_l_det("utof", 0, 0, "left", 0);
+    // chmap::ChannelTuple t1_r_fe = fChannelMap->get("fe", t1_r_det);
+    // chmap::ChannelTuple t1_l_fe = fChannelMap->get("fe", t1_l_det);
+    // chmap::ChannelTuple utof_r_fe = fChannelMap->get("fe", utof_r_det);
+    // chmap::ChannelTuple utof_l_fe = fChannelMap->get("fe", utof_l_det);
 
-    t1_r_femId = std::get<chmap::number_t>(t1_r_fe["id"]); // chmap::number_tってなんだっけ。使い方あってる...?
-    t1_r_channel = std::get<chmap::number_t>(t1_r_fe["channel"]);
-    t1_l_femId = std::get<chmap::number_t>(t1_l_fe["id"]);
-    t1_l_channel = std::get<chmap::number_t>(t1_l_fe["channel"]);
-    utof_r_femId = std::get<chmap::number_t>(utof_r_fe["id"]);
-    utof_r_channel = std::get<chmap::number_t>(utof_r_fe["channel"]);
-    utof_l_femId = std::get<chmap::number_t>(utof_l_fe["id"]);
-    utof_l_channel = std::get<chmap::number_t>(utof_l_fe["channel"]);
+    // t1_r_femId = std::get<chmap::number_t>(t1_r_fe["id"]); // chmap::number_tってなんだっけ。使い方あってる...?
+    // t1_r_channel = std::get<chmap::number_t>(t1_r_fe["channel"]);
+    // t1_l_femId = std::get<chmap::number_t>(t1_l_fe["id"]);
+    // t1_l_channel = std::get<chmap::number_t>(t1_l_fe["channel"]);
+    // utof_r_femId = std::get<chmap::number_t>(utof_r_fe["id"]);
+    // utof_r_channel = std::get<chmap::number_t>(utof_r_fe["channel"]);
+    // utof_l_femId = std::get<chmap::number_t>(utof_l_fe["id"]);
+    // utof_l_channel = std::get<chmap::number_t>(utof_l_fe["channel"]);
     // ================ chmapからT1とUTOFのfemId, channelを調べる(終わり) ===================
     auto t2 = std::chrono::high_resolution_clock::now();
 
