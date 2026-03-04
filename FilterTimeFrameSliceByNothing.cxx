@@ -48,9 +48,6 @@ void FilterTimeFrameSliceABC::PreRun()
 
 bool FilterTimeFrameSliceABC::ConditionalRun()
 {
-   #if chmap_speedtest
-   auto t0 = std::chrono::high_resolution_clock::now();
-   #endif
    fDoCheck = fKTimer[0].Check();
    for (auto& tf : fTFs) {
       tf.Clear();
@@ -59,14 +56,6 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
    
    FairMQParts inParts;
    FairMQParts outParts;
-
-   #if chmap_speedtest
-   auto t1 = std::chrono::high_resolution_clock::now();
-   #endif
-   if (Receive(inParts, fInputChannelName,0,1) <= 0) return true;
-   #if chmap_speedtest
-   auto t2 = std::chrono::high_resolution_clock::now();
-   #endif
 
    #if 0
    if (fDoCheck) {
@@ -104,7 +93,7 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
 
          doKeep = true;
       } else { //TF(slice)
-         doKeep = ProcessSlice(tf); //TOF判定関数
+         doKeep = true; // 全部通す。
 
          // isSliceExist = 1;
          numSlice++;
@@ -141,17 +130,6 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
          #endif
       }
    }
-
-   #if chmap_speedtest
-   {
-      auto t3 = std::chrono::high_resolution_clock::now();
-      std::chrono::duration<double, std::micro> elapsed = t3 - t0;
-      std::chrono::duration<double, std::micro> elapsed_recv = t2 - t1;
-      std::ofstream ofs("/home/nestdaq/kashima/run/chmap_speedtest_output.txt", std::ios::app);
-      ofs << "numSlice: " << numSlice << " elapsed_Recv: " << elapsed_recv.count() << " elapsed_CondRun: "  << elapsed.count() << " end_of_ConditionalRun()\n ";
-      ofs.close();
-   }
-   #endif
    return true;
 }
 
