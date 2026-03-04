@@ -1,16 +1,16 @@
 /**
- * @file FilterTimeFrameSliceBySomething.h
+ * @file FilterTimeFrameSliceABC.h
  * @brief Abstract base class for filtering time frame slice
  * @date Created : 2024-05-04 12:27:57 JST
- *       Last Modified : 2024-05-23 07:16:28 JST
+ *       Last Modified : 2024-05-23 07:19:25 JST
  *
  * @author Shinsuke OTA <ota@rcnp.osaka-u.ac.jp>
  *
  */
 
 
-#ifndef NESTDAQ_TIMEFRAMESLICERBYLOGICTIMING_H
-#define NESTDAQ_TIMEFRAMESLICERBYLOGICTIMING_H
+#ifndef NESTDAQ_FILTERTIMEFRAMESLICEBYNOTHING_H
+#define NESTDAQ_FILTERTIMEFRAMESLICEBYNOTHING_H
 
 #include "fairmq/Device.h"
 #include "KTimer.cxx"
@@ -19,20 +19,67 @@
 #include "FilterHeader.h"
 #include "HeartbeatFrameHeader.h"
 #include "FrameContainer.h"
-#include "FilterTimeFrameSliceABC.h"
+#include "Flt.cxx"
+
 
 namespace nestdaq {
    class FilterTimeFrameSliceByNothing;
 }
 
 
-class nestdaq::FilterTimeFrameSliceByNothing : public nestdaq::FilterTimeFrameSliceABC {
+class nestdaq::FilterTimeFrameSliceByNothing : public fair::mq::Device {
 public:
    FilterTimeFrameSliceByNothing();
    virtual ~FilterTimeFrameSliceByNothing() override = default;
 
-   virtual bool ProcessSlice(TTF& ) override;
+   virtual void PreRun() override;
+   virtual void InitTask() override;
+   virtual bool ConditionalRun() override;
+   virtual void PostRun() override;
+
+
+   struct OptionKey {
+      static constexpr std::string_view InputChannelName {"in-chan-name"};
+      static constexpr std::string_view OutputChannelName {"out-chan-name"};
+      static constexpr std::string_view DQMChannelName {"out-chan-name"};
+      static constexpr std::string_view PollTimeout        {"poll-timeout"};
+      static constexpr std::string_view SplitMethod        {"split"};
+      static constexpr std::string_view ChMapFilePath {"chmap-file-path"};
+   };
+
+protected:
+
+   virtual bool ParseMessages(FairMQParts& inParts);
+
+   virtual bool ProcessSlice(TTF& ) { return true; }
+   
+   std::string fInputChannelName;
+   std::string fOutputChannelName;
+   std::string fName;
+   uint32_t fID;
+   std::string fChMapDataFilePath;
+
+
+   // control
+   uint32_t fNextIdx;
+
+   std::vector<KTimer> fKTimer;
+   bool fDoCheck;
+
+   std::vector<TTF> fTFs; // time frame
+//   std::vector<TLF> fLFs; // logic filter
+   std::unique_ptr<Flt> flt = std::make_unique<Flt>();
+   std::map<uint64_t, Flt::Wire_map> wireMap; 
+
+
+
+   // output
+   int fNumDestination {0};
+   uint32_t fDirection {0};
+   int fPollTimeoutMS  {0};
+   int fSplitMethod    {0};
+
 };
 
 
-#endif  // NESTDAQ_TIMEFRAMESLICERBYLOGICTIMING_H
+#endif  // NESTDAQ_FILTERTIMEFRAMESLICEBYNOTHING_H
