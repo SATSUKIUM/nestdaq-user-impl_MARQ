@@ -9,7 +9,7 @@
  * @author Shinsuke OTA <ota@rcnp.osaka-u.ac.jp>
  *
  */
-#include "FilterTimeFrameSliceABC.h"
+#include "FilterTimeFrameSliceByNothing.h"
 #include "utility/MessageUtil.h"
 #include "UnpackTdc.h"
 
@@ -17,17 +17,17 @@
 
 #define DEBUG 0
 
-using nestdaq::FilterTimeFrameSliceABC;
+using nestdaq::FilterTimeFrameSliceByNothing;
 namespace bpo = boost::program_options;
 
 
-FilterTimeFrameSliceABC::FilterTimeFrameSliceABC()
+FilterTimeFrameSliceByNothing::FilterTimeFrameSliceByNothing()
    : fKTimer(1,KTimer(1000))
 {
 }
 
 
-void FilterTimeFrameSliceABC::InitTask()
+void FilterTimeFrameSliceByNothing::InitTask()
 {
     using opt = OptionKey;
 
@@ -42,11 +42,11 @@ void FilterTimeFrameSliceABC::InitTask()
     fPollTimeoutMS  = std::stoi(fConfig->GetProperty<std::string>(opt::PollTimeout.data()));    
 }
 
-void FilterTimeFrameSliceABC::PreRun()
+void FilterTimeFrameSliceByNothing::PreRun()
 {
 }
 
-bool FilterTimeFrameSliceABC::ConditionalRun()
+bool FilterTimeFrameSliceByNothing::ConditionalRun()
 {
    fDoCheck = fKTimer[0].Check();
    for (auto& tf : fTFs) {
@@ -133,12 +133,12 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
    return true;
 }
 
-void FilterTimeFrameSliceABC::PostRun()
+void FilterTimeFrameSliceByNothing::PostRun()
 {
 }
 
 
-bool FilterTimeFrameSliceABC::ParseMessages(FairMQParts& inParts)
+bool FilterTimeFrameSliceByNothing::ParseMessages(FairMQParts& inParts)
 {
 
    // parse all the messages 
