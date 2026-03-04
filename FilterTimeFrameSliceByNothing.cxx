@@ -1,242 +1,244 @@
-/*
-channel-mapを使って今までのTOFフィルターを動かすテスト
-*/
+// original filename : FilterTimeFrameSliceABC.icxx
 
-#include <fstream>
-#include <iostream>
-#include <vector>
-#include <memory>
-#include "FilterTimeFrameSliceByNothing.h"
-#include "FilterTimeFrameSliceABC.icxx"
-#include "fairmq/runDevice.h"
+/*
+ * @file FilterTimeFrameSliceABC
+ * @brief Slice Timeframe by Logic timing for NestDAQ
+ * @date Created : 2024-05-04 12:31:55 JST
+ *       Last Modified : 2024-06-01 23:21:56 JST
+ *
+ * @author Shinsuke OTA <ota@rcnp.osaka-u.ac.jp>
+ *
+ */
+#include "FilterTimeFrameSliceABC.h"
 #include "utility/MessageUtil.h"
 #include "UnpackTdc.h"
-#include "SubTimeFrameHeader.h"
-#include "TimeFrameHeader.h"
-#include "FrameContainer.h"
 
-// 書き出しファイル名用
-#include <chrono>
-#include <ctime>
-#include <iomanip>
-#include <sstream>
+#include <chrono> //処理時間計測用
 
 #define DEBUG 0
-#define OF_DEBUG 0
-#define DEBUG_order_of_TDC 0
-#define chmap_speedtest 1
-#define DEBUG_chmap_speedtest 0
-// #define DEBUG_throughput_per_slice 1
 
-using nestdaq::FilterTimeFrameSliceByNothing;
+using nestdaq::FilterTimeFrameSliceABC;
 namespace bpo = boost::program_options;
 
-FilterTimeFrameSliceByNothing::FilterTimeFrameSliceByNothing()
+
+FilterTimeFrameSliceABC::FilterTimeFrameSliceABC()
+   : fKTimer(1,KTimer(1000))
 {
 }
 
-bool FilterTimeFrameSliceByNothing::ProcessSlice(TTF& tf)
+
+void FilterTimeFrameSliceABC::InitTask()
 {
-    auto t0 = std::chrono::high_resolution_clock::now();
+    using opt = OptionKey;
 
-    bool tofCondition = false;
+    fInputChannelName  = fConfig->GetValue<std::string>(opt::InputChannelName.data());
+    fOutputChannelName = fConfig->GetValue<std::string>(opt::OutputChannelName.data());
+    fName = fConfig->GetProperty<std::string>("id");
+    std::istringstream ss(fName.substr(fName.rfind("-") + 1));
+    ss >> fId;
 
-    auto tfHeader = tf.GetHeader();
 
-    auto t1 = std::chrono::high_resolution_clock::now();
-    // ================ chmapからT1とUTOFのfemId, channelを調べる ===================
-    // uint32_t t1_r_femId, t1_l_femId, utof_r_femId, utof_l_femId;
-    // int t1_r_channel, t1_l_channel, utof_r_channel, utof_l_channel;
-    // /*
-    // below mapdata format
-    // fe.id,fe.channel,fe.data,detector.id,detector.plane,detector.segment,detector.channel,detector.data
-    // */
-    // chmap::ChannelTuple t1_r_det("t1", 0, 0, "right", 0);
-    // chmap::ChannelTuple t1_l_det("t1", 0, 0, "left", 0);
-    // chmap::ChannelTuple utof_r_det("utof", 0, 0, "right", 0);
-    // chmap::ChannelTuple utof_l_det("utof", 0, 0, "left", 0);
-    // chmap::ChannelTuple t1_r_fe = fChannelMap->get("fe", t1_r_det);
-    // chmap::ChannelTuple t1_l_fe = fChannelMap->get("fe", t1_l_det);
-    // chmap::ChannelTuple utof_r_fe = fChannelMap->get("fe", utof_r_det);
-    // chmap::ChannelTuple utof_l_fe = fChannelMap->get("fe", utof_l_det);
+    fNumDestination = GetNumSubChannels(fOutputChannelName);
+    fPollTimeoutMS  = std::stoi(fConfig->GetProperty<std::string>(opt::PollTimeout.data()));    
+}
 
-    // t1_r_femId = std::get<chmap::number_t>(t1_r_fe["id"]); // chmap::number_tってなんだっけ。使い方あってる...?
-    // t1_r_channel = std::get<chmap::number_t>(t1_r_fe["channel"]);
-    // t1_l_femId = std::get<chmap::number_t>(t1_l_fe["id"]);
-    // t1_l_channel = std::get<chmap::number_t>(t1_l_fe["channel"]);
-    // utof_r_femId = std::get<chmap::number_t>(utof_r_fe["id"]);
-    // utof_r_channel = std::get<chmap::number_t>(utof_r_fe["channel"]);
-    // utof_l_femId = std::get<chmap::number_t>(utof_l_fe["id"]);
-    // utof_l_channel = std::get<chmap::number_t>(utof_l_fe["channel"]);
-    // ================ chmapからT1とUTOFのfemId, channelを調べる(終わり) ===================
-    auto t2 = std::chrono::high_resolution_clock::now();
+void FilterTimeFrameSliceABC::PreRun()
+{
+}
 
-    #if 0
-    uint32_t t1_r_femId_tmp = std::get<chmap::number_t>(t1_r_fe["id"]); // assuming ip address maximum FFFFFFFF
-    uint8_t femId_1st_block = (t1_r_femId_tmp >> 24) & 0xFF;
-    uint8_t femId_2nd_block = (t1_r_femId_tmp >> 16) & 0xFF;
-    uint8_t femId_3rd_block = (t1_r_femId_tmp >> 8) & 0xFF;
-    uint8_t femId_4th_block = (t1_r_femId_tmp) & 0xFF;
-    uint32_t t1_r_channel_tmp = std::get<chmap::number_t>(t1_r_fe["channel"]);
-    uint32_t t1_r_data_tmp = std::get<chmap::number_t>(t1_r_fe["data"]);
+bool FilterTimeFrameSliceABC::ConditionalRun()
+{
+   #if chmap_speedtest
+   auto t0 = std::chrono::high_resolution_clock::now();
+   #endif
+   fDoCheck = fKTimer[0].Check();
+   for (auto& tf : fTFs) {
+      tf.Clear();
+   }                
+   fTFs.clear();
+   
+   FairMQParts inParts;
+   FairMQParts outParts;
 
-    std::cout << "T1 R femId: "
-              << std::hex
-              << "0x" << std::setw(2) << std::setfill('0') << static_cast<int>(femId_1st_block) << "."
-              << std::setw(2) << std::setfill('0') << static_cast<int>(femId_2nd_block) << "."
-              << std::setw(2) << std::setfill('0') << static_cast<int>(femId_3rd_block) << "."
-              << std::setw(2) << std::setfill('0') << static_cast<int>(femId_4th_block)
-              << std::dec
-              << std::endl;
-    std::cout << "T1 R channel: " << t1_r_channel_tmp << std::endl;
-    std::cout << "T1 R data: " << t1_r_data_tmp << std::endl;
-    #endif
+   #if chmap_speedtest
+   auto t1 = std::chrono::high_resolution_clock::now();
+   #endif
+   if (Receive(inParts, fInputChannelName,0,1) <= 0) return true;
+   #if chmap_speedtest
+   auto t2 = std::chrono::high_resolution_clock::now();
+   #endif
 
-    #if DEBUG_chmap_speedtest
-    chmap::ChannelTuple test(0xc0a802aa, 16, 0);
-    chmap::ChannelTuple result = fChannelMap->get("detector", test);
-    std::cout << "test contents: " << std::hex << std::get<chmap::number_t>(test[0]) << ", " << std::dec << std::get<chmap::number_t>(test[1]) << ", " << std::get<chmap::number_t>(test[2]) << std::endl;
-    if(result.empty()){
-        std::cout << "result is empty" << std::endl;
-        return false;
-    }else{
-     std::cout << "result contents: " << std::get<std::string>(result[0]) << ", " << std::get<std::string>(result[3]) << std::endl;
-    }
-    #endif
+   #if 0
+   if (fDoCheck) {
+      LOG(info) << "ConditionalRun";
+   }
+   #endif
 
-    // =============== chmapおわり ===================
-    #if chmap_speedtest
-    uint64_t numTDCwords = 0;
-    #endif
+   ParseMessages(inParts);
 
-    for (auto& SubTimeFrame : tf) {
-        auto header = SubTimeFrame->GetHeader();
-        auto& hbf = SubTimeFrame->at(0);
-        uint64_t nData = hbf->GetNumData();
-        #if DEBUG_chmap_speedtest
-        std::cout << "in SubTimeFrame loop:\n\theader->femId: " << std::hex << header->femId << std::dec << "\n\tnData: " << nData << std::endl;
-        #endif
+   using copyUnit = uint32_t;
 
-        for (int i = 0; i < nData; ++i) {
-            if (header->femType == SubTimeFrame::TDC64H) {
-                TDC64H::tdc64 tdc;
-                TDC64H::Unpack(hbf->UncheckedAt(i), &tdc);
-                }
-            } else if (header->femType == SubTimeFrame::TDC64L) {
-                TDC64L::tdc64 tdc;
-                TDC64L::Unpack(hbf->UncheckedAt(i), &tdc);
-            } else if (header->femType == SubTimeFrame::TDC64H_V3) {
-                #if chmap_speedtest
-                numTDCwords += 1;
-                #endif
-                TDC64H_V3::tdc64 tdc;
-                TDC64H_V3::Unpack(hbf->UncheckedAt(i), &tdc);
+   auto outdataptr = std::make_unique<std::vector<copyUnit>>();
+   auto outdata = outdataptr.get();
+   /*
+   if (fDoCheck) {
+   LOG(info) << "num tf = " << fTFs.size();
+   }
+   */
 
-                uint64_t femId = header->femId;
-                int input_channel = tdc.ch;
-                chmap::ChannelTuple TDC_word_fe(femId, input_channel, 0);
-                chmap::ChannelTuple TDC_word_det = fChannelMap->get("detector", TDC_word_fe);
+   int numSlice = 0;
+   for (uint64_t ifrm = 0, nfrm = fTFs.size(); ifrm < nfrm; ++ifrm) {
+      auto& tf = fTFs[ifrm];
+      bool doKeep = false;
 
-                if(TDC_word_det.empty()){
-                    continue;
-                }
-                auto detname_buf = std::get<std::string>(TDC_word_det["id"]);
-                if(detname_buf == "t1"){
-                    if(std::get<std::string>(TDC_word_det["channel"]) == "right"){
-                        t1tof_r_hits.push_back(std::make_unique<int>(tdc.tdc));
-                    }
-                    else if(std::get<std::string>(TDC_word_det["channel"]) == "left"){
-                        t1tof_l_hits.push_back(std::make_unique<int>(tdc.tdc));
-                    }
-                } // endif detname_buf == "t1"
-                else if(detname_buf == "utof"){
-                    if(std::get<std::string>(TDC_word_det["channel"]) == "right"){
-                        utof_r_hits.push_back(std::make_unique<int>(tdc.tdc));
-                    }
-                    else if(std::get<std::string>(TDC_word_det["channel"]) == "left"){
-                        utof_l_hits.push_back(std::make_unique<int>(tdc.tdc));
-                    }
-                } // endif detname_buf == "utof"
-            } // endif header->femType == SubTimeFrame::TDC64H_V3
-            else if (header->femType == SubTimeFrame::TDC64L_V3) {
-                TDC64L_V3::tdc64 tdc;
-                TDC64L_V3::Unpack(hbf->UncheckedAt(i), &tdc);
-                // Add processing for TDC64L_V3 if needed
+      if (tf.GetHeader()->type == TimeFrame::META) { //TF(meta)
+         #if 0
+         LOG(info) << " META information";
+         #endif
+
+         #if 0
+         {
+            LOG(info) << "TF(META) id : " << tf.GetHeader()->timeFrameId;
+         }
+         #endif
+
+         doKeep = true;
+      } else { //TF(slice)
+         doKeep = ProcessSlice(tf); //TOF判定関数
+
+         // isSliceExist = 1;
+         numSlice++;
+      }
+      if (!doKeep) continue;
+      tf.GetHeader()->length = tf.GetRealLength();
+      tf.CopyAllTo<copyUnit>(outdata);
+   }
+   
+   // LOG(info) << outdata->size() ;
+   FairMQMessagePtr msgall(MessageUtil::NewMessage(*this,std::move(outdataptr)));
+   outParts.AddPart(std::move(msgall));
+   
+
+   ////////////////////////////////////////////////////
+   // Transfer the data to all of output channel
+   ////////////////////////////////////////////////////
+   auto poller = NewPoller(fOutputChannelName);
+   while (!NewStatePending()) {
+      auto direction = (fDirection++) % fNumDestination;
+      poller->Poll(fPollTimeoutMS);
+      if (poller->CheckOutput(fOutputChannelName, direction)) {
+         if (Send(outParts, fOutputChannelName, direction) > 0) {
+            // successfully sent
+            break;
+         } else {
+            LOG(error) << "Failed to queue output-channel";
+         }
+      }
+      if (fNumDestination==1) {
+         std::this_thread::sleep_for(std::chrono::milliseconds(1));
+         #if 0
+         std::cout << "\nSleep 1ms\n";
+         #endif
+      }
+   }
+
+   #if chmap_speedtest
+   {
+      auto t3 = std::chrono::high_resolution_clock::now();
+      std::chrono::duration<double, std::micro> elapsed = t3 - t0;
+      std::chrono::duration<double, std::micro> elapsed_recv = t2 - t1;
+      std::ofstream ofs("/home/nestdaq/kashima/run/chmap_speedtest_output.txt", std::ios::app);
+      ofs << "numSlice: " << numSlice << " elapsed_Recv: " << elapsed_recv.count() << " elapsed_CondRun: "  << elapsed.count() << " end_of_ConditionalRun()\n ";
+      ofs.close();
+   }
+   #endif
+   return true;
+}
+
+void FilterTimeFrameSliceABC::PostRun()
+{
+}
+
+
+bool FilterTimeFrameSliceABC::ParseMessages(FairMQParts& inParts)
+{
+
+   // parse all the messages 
+   int stfIdx = 0; // array index for stf
+   int hbfIdx = 0; // array index for hbf
+   int fltIdx = 0; // array index for flt
+   TTF *timeFrame = nullptr;
+   Header<struct TimeFrame::Header> tfh;
+   Header<struct Filter::Header> lfh;
+   Header<struct Filter::TrgTimeHeader> tth;
+   for (uint32_t i = 0, n = inParts.Size(); i < n; ++i) {
+      auto& part = inParts[i];
+      char* dataptr = reinterpret_cast<char*>(part.GetData());
+      uint64_t nw = part.GetSize();
+      char* dataend = dataptr + nw;
+      
+      while (dataptr < dataend) {
+         auto magic = *reinterpret_cast<uint64_t*>(dataptr);
+         if (magic == TimeFrame::MAGIC) {
+            // add new timeframe
+            fTFs.resize(fTFs.size()+1);
+            timeFrame = &(fTFs[fTFs.size() -1]);
+            timeFrame->SetHeader(dataptr);
+            stfIdx = -1; // reset stf index
+            auto ns = timeFrame->GetHeader()->numSource;
+            if (timeFrame->size() < ns) {
+               timeFrame->resize(ns);
+               for (decltype(ns) is = 0; is < ns; ++is) {
+                  if ((*timeFrame)[is] == nullptr) {
+                     (*timeFrame)[is] = new TSTF;
+                  }
+               }
             }
-        } // end of for (int i = 0; i < nData; ++i)
-    } // end of for (auto& SubTimeFrame : tf)
-    auto t3 = std::chrono::high_resolution_clock::now();
-
-    if ((!t1tof_r_hits.empty() || !t1tof_l_hits.empty()) && (!utof_r_hits.empty() || !utof_l_hits.empty())) {
-        auto t1_averages = flt->CalculateAveragePairs_limited(t1tof_r_hits, t1tof_l_hits);
-        auto utof_averages = flt->CalculateAveragePairs_limited(utof_r_hits, utof_l_hits);
-
-        flt->CalculateAndPrintTOF(utof_averages, t1_averages);
-
-        for (const auto& t1_avg : t1_averages) {
-            for (const auto& utof_avg : utof_averages) {
-                //最小値 最大値の順番
-                if (flt->CheckAllTOFConditions(*t1_avg, *utof_avg, t1tof_r_hits, t1tof_l_hits, utof_r_hits, utof_l_hits, -131584, -127488)) { // 124.5から128.5ns
-                    tofCondition = true;
-                    //std::cout << "合格tof: " << *utof_avg - *t1_avg << std::endl;
-                    //std::cout << "min: -130000" << " " << "max: -125000" << std::endl;
-                    break;
-                }
+            dataptr += timeFrame->GetHeader()->hLength;
+         } else if (magic == Filter::MAGIC) {
+            // do nothing
+            lfh.SetHeader(dataptr);
+            dataptr += lfh.GetHeader()->hLength;
+#if 0         
+            fLF.SetHeader(part.GetData());
+            auto nm = fLF.GetHeader()->numMessages - 1;
+            if (fLF.size() < nm) {
+               fLF.resize(nm);
+               for (decltype(nm) im = 0; im < nm; ++im) {
+                  if (fLF[im] == nullptr) fLF[im] = new TTT;
+               }
             }
-            if (tofCondition) break;
-        }
-    }
-
-    auto t4 = std::chrono::high_resolution_clock::now();
-    #if chmap_speedtest
-    {
-        double elapsed_before_definition_of_chmap = std::chrono::duration<double, std::micro>(t1 - t0).count();
-        double elapsed_chmap_definition = std::chrono::duration<double, std::micro>(t2 - t1).count();
-        double elapsed_collecting_hits_of_interest = std::chrono::duration<double, std::micro>(t3 - t2).count();
-        double elapsed_tof_calculation = std::chrono::duration<double, std::micro>(t4 - t3).count();
-        double elapsed_total = std::chrono::duration<double, std::micro>(t4 - t0).count();
-        std::ofstream ofs("/home/nestdaq/kashima/run/chmap_speedtest_output.txt", std::ios::app);
-        ofs << "numTDCwords: " << numTDCwords
-            << " elapsed_before_definition_of_chmap(us): " << elapsed_before_definition_of_chmap
-            << " elapsed_chmap_definition(us): " << elapsed_chmap_definition
-            << " elapsed_collecting_hits_of_interest(us): " << elapsed_collecting_hits_of_interest
-            << " elapsed_tof_calculation(us): " << elapsed_tof_calculation
-            << " elapsed_total(us): " << elapsed_total
-            << std::endl;
-        ofs.close();
-    }
-    #endif
-
-    if (tofCondition) {
-        return true;
-    }
-
-    return false;
+#endif            
+         } else if (magic == Filter::TDC_MAGIC) {
+            // to nothing
+            tth.SetHeader(dataptr);
+            dataptr += tth.GetHeader()->length;
+#if 0               
+            auto& tdcf = *(fLF[fltIdx]);
+            tdcf.Set(part.GetData());
+            fltIdx++;
+#endif         
+         } else if (magic == SubTimeFrame::MAGIC) {
+            hbfIdx = 0; // reset hbf index
+            stfIdx ++;
+            auto& stf = *((*timeFrame)[stfIdx]);
+            stf.SetHeader(dataptr);
+            dataptr += stf.GetHeader()->hLength;
+         } else if (magic == HeartbeatFrame::MAGIC) {
+            auto& stf = *((*timeFrame)[stfIdx]);
+            if (stf.size() < hbfIdx+1) {
+               stf.push_back(new THBF);
+            }
+            auto& hbf = *((*timeFrame)[stfIdx]->at(hbfIdx));
+            hbf.Set(dataptr);
+            hbfIdx++;
+            dataptr += hbf.GetHeader()->length;
+         } else {
+            //LOG(info) << "Error with magic" << std::hex << magic;
+            return false;
+         }
+      }
+   }
+   return true;
 }
-
-void addCustomOptions(bpo::options_description& options)
-{
-    using opt = FilterTimeFrameSliceByNothing::OptionKey;
-
-    options.add_options()
-        (opt::InputChannelName.data(),
-         bpo::value<std::string>()->default_value("in"),
-         "Name of the input channel")
-        (opt::OutputChannelName.data(),
-         bpo::value<std::string>()->default_value("out"),
-         "Name of the output channel")
-        (opt::DQMChannelName.data(),
-         bpo::value<std::string>()->default_value("dqm"),
-         "Name of the data quality monitoring channel")
-        (opt::PollTimeout.data(),
-         bpo::value<std::string>()->default_value("1"),
-         "Timeout of polling (in msec)")
-        (opt::SplitMethod.data(),
-         bpo::value<std::string>()->default_value("1"),
-         "STF split method");
-}
-
-std::unique_ptr<fair::mq::Device> getDevice(fair::mq::ProgOptions& /*config*/)
-{
-    return std::make_unique<FilterTimeFrameSliceByNothing>();
-}
+   
