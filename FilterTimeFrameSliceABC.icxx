@@ -236,6 +236,7 @@ bool FilterTimeFrameSliceABC::ParseMessages(FairMQParts& inParts)
             #if 1
             std::cout << "lfh->numMessages = " << lfh.GetHeader()->numMessages << std::endl;
             std::cout << "lfh->numTrigs = " << lfh.GetHeader()->numTrigs << std::endl;
+            std::cout << "fltIdx = " << fltIdx << std::endl;
             #endif
             fltIdx = -1; // reset flt index
             // auto nTrgTime = lfh.GetHeader()->numTrigs;
