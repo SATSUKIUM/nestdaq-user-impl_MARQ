@@ -236,14 +236,14 @@ bool FilterTimeFrameSliceABC::ParseMessages(FairMQParts& inParts)
             fltIdx = -1; // reset flt index
             // auto nTrgTime = lfh.GetHeader()->numTrigs;
             auto nTrgTime = lfh.GetHeader()->numMessages; // 意図はよくわからないが、LogicFilter.cxxのparserを踏襲
-            if(fLF.size() < nTrigTime - 1) { // resize logic filter vector if necessary
-               fLF.resize(nTrigTime);
-               for(decltype(nTrigTime) it = 0; it < nTrigTime; ++it) {
+            if(fLF.size() < nTrgTime - 1) { // resize logic filter vector if necessary
+               fLF.resize(nTrgTime);
+               for(decltype(nTrgTime) it = 0; it < nTrgTime; ++it) {
                   if(fLF[it] == nullptr) {
                      fLF[it] = new TTT;
                   }
                }
-            } // if(fLF.size() < nTrigTime)
+            } // if(fLF.size() < nTrgTime)
             dataptr += lfh.GetHeader()->hLength;
 #if 0         
             fLF.SetHeader(part.GetData());
