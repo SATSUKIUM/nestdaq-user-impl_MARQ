@@ -262,6 +262,9 @@ bool FilterTimeFrameSliceABC::ParseMessages(FairMQParts& inParts)
             }
 #endif            
          } else if (magic == Filter::TDC_MAGIC) {
+            #if 1
+            std::cout << "TDC_MAGIC found at fltIdx = " << fltIdx << std::endl;
+            #endif
             tth.SetHeader(dataptr);
             fltIdx++; // found new TDC data, move to next index
             auto& tdcf = *(fLF[fltIdx]);
