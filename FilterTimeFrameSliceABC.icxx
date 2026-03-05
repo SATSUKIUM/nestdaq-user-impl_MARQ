@@ -247,8 +247,10 @@ bool FilterTimeFrameSliceABC::ParseMessages(FairMQParts& inParts)
             }
 #endif            
          } else if (magic == Filter::TDC_MAGIC) {
-            // to nothing
             tth.SetHeader(dataptr);
+            fltIdx++; // found new TDC data, move to next index
+            auto& tdcf = *(fLF[fltIdx]);
+            tdcf.Set(dataptr);
             dataptr += tth.GetHeader()->length;
 #if 0               
             auto& tdcf = *(fLF[fltIdx]);
