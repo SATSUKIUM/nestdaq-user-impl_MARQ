@@ -23,7 +23,9 @@ channel-mapを使って今までのTOFフィルターを動かすテスト
 
 #define DEBUG 0
 #define OF_DEBUG 0
-#define DEBUG_order_of_TDC 1
+#define DEBUG_order_of_TDC 0
+#define chmap_speedtest 1
+#define DEBUG_chmap_speedtest 0
 // #define DEBUG_throughput_per_slice 1
 
 using nestdaq::FilterTimeFrameSliceBySomething;
@@ -180,8 +182,7 @@ double FilterTimeFrameSliceBySomething::TFRange(TTF& tf)
 
 bool FilterTimeFrameSliceBySomething::ProcessSlice(TTF& tf)
 {
-    auto t_start = std::chrono::high_resolution_clock::now();
-    double elapsed_ms = 0; // このsliceの処理にかかった時間[ms]
+    auto t0 = std::chrono::high_resolution_clock::now();
     // elapsed_ms += std::chrono::duration<double, std::milli>(t_end - t_start).count();
     #if 0
 
@@ -197,9 +198,6 @@ bool FilterTimeFrameSliceBySomething::ProcessSlice(TTF& tf)
                   << std::endl;
     }
     #endif
-    //std::cout << "関数内部" << std::endl;
-
-    // std::ofstream outFile(outputFilename_, std::ios::app);
 
     std::vector<std::unique_ptr<int>> t1tof_r_hits;
     std::vector<std::unique_ptr<int>> t1tof_l_hits;
@@ -211,21 +209,35 @@ bool FilterTimeFrameSliceBySomething::ProcessSlice(TTF& tf)
     auto tfHeader = tf.GetHeader();
     //std::cout << "TimeFrameヘッダーサイズ: " << sizeof(*tfHeader) << " bytes" << std::endl;
 
+    auto t1 = std::chrono::high_resolution_clock::now();
     // ================ chmapからT1とUTOFのfemId, channelを調べる ===================
-    uint32_t t1_r_femId, t1_l_femId, utof_r_femId, utof_l_femId;
-    int t1_r_channel, t1_l_channel, utof_r_channel, utof_l_channel;
+    // uint32_t t1_r_femId, t1_l_femId, utof_r_femId, utof_l_femId;
+    // int t1_r_channel, t1_l_channel, utof_r_channel, utof_l_channel;
+    // /*
+    // below mapdata format
     // fe.id,fe.channel,fe.data,detector.id,detector.plane,detector.segment,detector.channel,detector.data
-    chmap::ChannelTuple t1_r_det("t1", 0, 0, "right", 0);
-    chmap::ChannelTuple t1_l_det("t1", 0, 0, "left", 0);
-    chmap::ChannelTuple utof_r_det("utof", 0, 0, "right", 0);
-    chmap::ChannelTuple utof_l_det("utof", 0, 0, "left", 0);
-    chmap::ChannelTuple t1_r_fe = fChannelMap->get("fe", t1_r_det);
-    chmap::ChannelTuple t1_l_fe = fChannelMap->get("fe", t1_l_det);
-    chmap::ChannelTuple utof_r_fe = fChannelMap->get("fe", utof_r_det);
-    chmap::ChannelTuple utof_l_fe = fChannelMap->get("fe", utof_l_det);
-    // ================ chmapからT1とUTOFのfemId, channelを調べる(終わり) ===================
+    // */
+    // chmap::ChannelTuple t1_r_det("t1", 0, 0, "right", 0);
+    // chmap::ChannelTuple t1_l_det("t1", 0, 0, "left", 0);
+    // chmap::ChannelTuple utof_r_det("utof", 0, 0, "right", 0);
+    // chmap::ChannelTuple utof_l_det("utof", 0, 0, "left", 0);
+    // chmap::ChannelTuple t1_r_fe = fChannelMap->get("fe", t1_r_det);
+    // chmap::ChannelTuple t1_l_fe = fChannelMap->get("fe", t1_l_det);
+    // chmap::ChannelTuple utof_r_fe = fChannelMap->get("fe", utof_r_det);
+    // chmap::ChannelTuple utof_l_fe = fChannelMap->get("fe", utof_l_det);
 
-    #if 1
+    // t1_r_femId = std::get<chmap::number_t>(t1_r_fe["id"]); // chmap::number_tってなんだっけ。使い方あってる...?
+    // t1_r_channel = std::get<chmap::number_t>(t1_r_fe["channel"]);
+    // t1_l_femId = std::get<chmap::number_t>(t1_l_fe["id"]);
+    // t1_l_channel = std::get<chmap::number_t>(t1_l_fe["channel"]);
+    // utof_r_femId = std::get<chmap::number_t>(utof_r_fe["id"]);
+    // utof_r_channel = std::get<chmap::number_t>(utof_r_fe["channel"]);
+    // utof_l_femId = std::get<chmap::number_t>(utof_l_fe["id"]);
+    // utof_l_channel = std::get<chmap::number_t>(utof_l_fe["channel"]);
+    // ================ chmapからT1とUTOFのfemId, channelを調べる(終わり) ===================
+    auto t2 = std::chrono::high_resolution_clock::now();
+
+    #if 0
     uint32_t t1_r_femId_tmp = std::get<chmap::number_t>(t1_r_fe["id"]); // assuming ip address maximum FFFFFFFF
     uint8_t femId_1st_block = (t1_r_femId_tmp >> 24) & 0xFF;
     uint8_t femId_2nd_block = (t1_r_femId_tmp >> 16) & 0xFF;
@@ -246,15 +258,30 @@ bool FilterTimeFrameSliceBySomething::ProcessSlice(TTF& tf)
     std::cout << "T1 R data: " << t1_r_data_tmp << std::endl;
     #endif
 
+    #if DEBUG_chmap_speedtest
+    chmap::ChannelTuple test(0xc0a802aa, 16, 0);
+    chmap::ChannelTuple result = fChannelMap->get("detector", test);
+    std::cout << "test contents: " << std::hex << std::get<chmap::number_t>(test[0]) << ", " << std::dec << std::get<chmap::number_t>(test[1]) << ", " << std::get<chmap::number_t>(test[2]) << std::endl;
+    if(result.empty()){
+        std::cout << "result is empty" << std::endl;
+        return false;
+    }else{
+     std::cout << "result contents: " << std::get<std::string>(result[0]) << ", " << std::get<std::string>(result[3]) << std::endl;
+    }
+    #endif
+
     // =============== chmapおわり ===================
+    #if chmap_speedtest
+    uint64_t numTDCwords = 0;
+    #endif
 
     for (auto& SubTimeFrame : tf) {
-        //std::cout << "SubTimeFrame内" << std::endl;
         auto header = SubTimeFrame->GetHeader();
-        auto& hbf = SubTimeFrame->at(0); // SubTimeFrameの上から１つ目のHB
-
-        //std::cout << "SubTimeFrameヘッダーサイズ: " << sizeof(*header) << " bytes" << std::endl;
+        auto& hbf = SubTimeFrame->at(0);
         uint64_t nData = hbf->GetNumData();
+        #if DEBUG_chmap_speedtest
+        std::cout << "in SubTimeFrame loop:\n\theader->femId: " << std::hex << header->femId << std::dec << "\n\tnData: " << nData << std::endl;
+        #endif
 
         for (int i = 0; i < nData; ++i) {
             if (header->femType == SubTimeFrame::TDC64H) {
@@ -273,56 +300,76 @@ bool FilterTimeFrameSliceBySomething::ProcessSlice(TTF& tf)
                     //std::cout << "64L_t1: " << tdc.tdc << std::endl;
                 }
             } else if (header->femType == SubTimeFrame::TDC64H_V3) {
+                #if chmap_speedtest
+                numTDCwords += 1;
+                #endif
                 TDC64H_V3::tdc64 tdc;
                 TDC64H_V3::Unpack(hbf->UncheckedAt(i), &tdc);
-                if (header->femId == 0xc0a802aa) {// T1を読み出すAMANEQ
-                    if (tdc.ch == 12) {
-                        // TOF
+                uint64_t femId = header->femId;
+                int input_channel = tdc.ch;
+                #if DEBUG_chmap_speedtest
+                std::cout << "\t\theader->femId: " << std::hex << femId << std::dec << " tdc.ch: " << input_channel << std::endl;
+                #endif
+                chmap::ChannelTuple TDC_word_fe(femId, input_channel, 0);
+                chmap::ChannelTuple TDC_word_det = fChannelMap->get("detector", TDC_word_fe);
+                #if DEBUG_chmap_speedtest
+                if(TDC_word_det.empty()){
+                    std::cout << "\t\tTDC_word_det is empty" << std::endl;
+                    continue;
+                }else{
+                    std::cout << "\t\tTDC_word_det contents: " << TDC_word_det << std::endl;
+                }
+                #endif
+                if(TDC_word_det.empty()){
+                    continue;
+                }
+                auto detname_buf = std::get<std::string>(TDC_word_det["id"]);
+                if(detname_buf == "t1"){
+                    if(std::get<std::string>(TDC_word_det["channel"]) == "right"){
+                        #if DEBUG_chmap_speedtest
+                        std::cout << "\t\tt1 right hit found: " << tdc.tdc << std::endl;
+                        #endif
                         t1tof_r_hits.push_back(std::make_unique<int>(tdc.tdc));
-                    } else if (tdc.ch == 10) {
-                        // TOF
+                    }
+                    else if(std::get<std::string>(TDC_word_det["channel"]) == "left"){
+                        #if DEBUG_chmap_speedtest
+                        std::cout << "\t\tt1 left hit found: " << tdc.tdc << std::endl;
+                        #endif
                         t1tof_l_hits.push_back(std::make_unique<int>(tdc.tdc));
                     }
-                } else if (header->femId == 0xc0a802a9) {// UTOFを読み出すAMANEQ
-                    if (tdc.ch == 10) {
-                        // TOF
+                } // endif detname_buf == "t1"
+                else if(detname_buf == "utof"){
+                    if(std::get<std::string>(TDC_word_det["channel"]) == "right"){
+                        #if DEBUG_chmap_speedtest
+                        std::cout << "\t\tutof right hit found: " << tdc.tdc << std::endl;
+                        #endif
                         utof_r_hits.push_back(std::make_unique<int>(tdc.tdc));
-                    } else if (tdc.ch == 8) {
-                        // TOF
+                    }
+                    else if(std::get<std::string>(TDC_word_det["channel"]) == "left"){
+                        #if DEBUG_chmap_speedtest
+                        std::cout << "\t\tutof left hit found: " << tdc.tdc << std::endl;
+                        #endif
                         utof_l_hits.push_back(std::make_unique<int>(tdc.tdc));
                     }
-                }
-            } else if (header->femType == SubTimeFrame::TDC64L_V3) {
+                } // endif detname_buf == "utof"
+            } // endif header->femType == SubTimeFrame::TDC64H_V3
+            else if (header->femType == SubTimeFrame::TDC64L_V3) {
                 TDC64L_V3::tdc64 tdc;
                 TDC64L_V3::Unpack(hbf->UncheckedAt(i), &tdc);
                 // Add processing for TDC64L_V3 if needed
             }
-
-            /* マルチプリシティ前段処理
-            if (wireMap.find(header->femId) != wireMap.end()) {
-                Flt::Wire_map& wireMapEntry = wireMap[header->femId];
-                GeoIDs[header->femId].push_back(wireMapEntry.geo);
-                std::cout << "Wire ID: " << wireMapEntry.id << std::endl;
-            } */
-        }
-    }
+        } // end of for (int i = 0; i < nData; ++i)
+    } // end of for (auto& SubTimeFrame : tf)
+    auto t3 = std::chrono::high_resolution_clock::now();
 
     // デバッグ用
 /*     flt->PrintList(t1tof_r_hits, "t1tof_r_hits");
     flt->PrintList(t1tof_l_hits, "t1tof_l_hits");
     flt->PrintList(utof_r_hits, "utof_r_hits");
     flt->PrintList(utof_l_hits, "utof_l_hits"); */
-    #if 0
-    {
-        std::ofstream outFile_sub("/home/nestdaq/kashima/run/output_per_slice_hits.txt", std::ios::app);
-        outFile_sub << "ProcessSlice_called ";
-        outFile_sub.close();
-    }
-    #endif
 
     // 面ごとの各ペアの平均値の計算と表示
     if ((!t1tof_r_hits.empty() || !t1tof_l_hits.empty()) && (!utof_r_hits.empty() || !utof_l_hits.empty())) {
-
 
         //auto t1_averages = flt->CalculateAveragePairs(t1tof_r_hits, t1tof_l_hits);
         //auto utof_averages = flt->CalculateAveragePairs(utof_r_hits, utof_l_hits);
@@ -331,110 +378,7 @@ bool FilterTimeFrameSliceBySomething::ProcessSlice(TTF& tf)
         auto t1_averages = flt->CalculateAveragePairs_limited(t1tof_r_hits, t1tof_l_hits);
         auto utof_averages = flt->CalculateAveragePairs_limited(utof_r_hits, utof_l_hits);
 
-        #if 0
-         int t1_hits, utof_hits;
-         t1_hits = t1_averages.size();
-         utof_hits = utof_averages.size();
-         { // ここに実装しちゃうと時間かかっちゃうなーーーーー
-            std::ofstream outFile_sub("/home/nestdaq/kashima/run/output_per_slice_hits.txt", std::ios::app);
-            outFile_sub << "T1_avg_pair: " << t1_hits << " UTOF_avg_pair: " << utof_hits << std::endl;
-            outFile_sub.close();
-         }
-         #endif
-
-        // std::ofstream outFile("/home/nestdaq/kashima/run/output.txt", std::ios::app);
-
-        /*
-        outFile << "T1_hits L: " << std::dec <<t1tof_l_hits.size() << " R: " << std::dec<< t1tof_r_hits.size() << " avg_pair: " << std::dec << t1_averages.size() << std::endl;
-        outFile << "UTOF_hits L: " << std::dec <<utof_l_hits.size() << " R: " << std::dec<< utof_r_hits.size() << "avg_pair: " << std::dec << utof_averages.size()  << std::endl;
-        outFile.close();
-        */
-
-        /*
-        auto t1_L_max = *std::max_element(t1tof_l_hits.begin(), t1tof_l_hits.end());
-        auto t1_L_min = *std::min_element(t1tof_l_hits.begin(), t1tof_l_hits.end());
-
-        outFile << "T1_hits L: " << t1tof_l_hits.size()
-                << " R: " << t1tof_r_hits.size()
-                << " avg_pair: " << t1_averages.size()
-                << " maxtdc-mintdc(means_range): " << (t1_L_max - t1_L_min)
-                << std::endl;
-
-        auto utof_L_max = *std::max_element(utof_l_hits.begin(), utof_l_hits.end());
-        auto utof_L_min = *std::min_element(utof_l_hits.begin(), utof_l_hits.end());
-
-        outFile << "UTOF_hits L: " << utof_l_hits.size()
-                << " R: " << utof_r_hits.size()
-                << " avg_pair: " << utof_averages.size()
-                << " maxtdc-mintdc(means_range): " << (utof_L_max - utof_L_min)
-                << std::endl;
-        */
-
-
-        // TDC幅の出力用
-        /*
-        if (!t1tof_l_hits.empty()) {
-            auto it_max = std::max_element(t1tof_l_hits.begin(), t1tof_l_hits.end(),
-                [](const std::unique_ptr<int>& a, const std::unique_ptr<int>& b){
-                    return *a < *b;
-                });
-            auto it_min = std::min_element(t1tof_l_hits.begin(), t1tof_l_hits.end(),
-                [](const std::unique_ptr<int>& a, const std::unique_ptr<int>& b){
-                    return *a < *b;
-                });
-
-            int t1_L_max = **it_max;
-            int t1_L_min = **it_min;
-
-            outFile << "T1_hits L: " << t1tof_l_hits.size()
-                    << " R: " << t1tof_r_hits.size()
-                    << " avg_pair: " << t1_averages.size()
-                    << " maxtdc-mintdc(means_range): " << (t1_L_max - t1_L_min)
-                    << std::endl;
-        }
-
-        if (!utof_l_hits.empty()) {
-            auto it_max = std::max_element(utof_l_hits.begin(), utof_l_hits.end(),
-                [](const std::unique_ptr<int>& a, const std::unique_ptr<int>& b){
-                    return *a < *b;
-                });
-            auto it_min = std::min_element(utof_l_hits.begin(), utof_l_hits.end(),
-                [](const std::unique_ptr<int>& a, const std::unique_ptr<int>& b){
-                    return *a < *b;
-                });
-
-            int utof_L_max = **it_max;
-            int utof_L_min = **it_min;
-
-            outFile << "UTOF_hits L: " << utof_l_hits.size()
-                    << " R: " << utof_r_hits.size()
-                    << " avg_pair: " << utof_averages.size()
-                    << " maxtdc-mintdc(means_range): " << (utof_L_max - utof_L_min)
-                    << std::endl;
-        }
-        outFile.close();
-        */
-        
-
         flt->CalculateAndPrintTOF(utof_averages, t1_averages);
-
-        /*
-        for (const auto& t1_avg : t1_averages) {
-            for (const auto& utof_avg : utof_averages) {
-                //最小値 最大値の順番
-                // if (flt->CheckAllTOFConditions(*t1_avg, *utof_avg, t1tof_r_hits, t1tof_l_hits, utof_r_hits, utof_l_hits, -130000, -125000)) {
-                // if (flt->CheckAllTOFConditions(*t1_avg, *utof_avg, t1tof_r_hits, t1tof_l_hits, utof_r_hits, utof_l_hits, -132096, -124928)) { // 122から129ns
-                if (flt->CheckAllTOFConditions(*t1_avg, *utof_avg, t1tof_r_hits, t1tof_l_hits, utof_r_hits, utof_l_hits, -131584, -127488)) { // 124.5から128.5ns
-                    tofCondition = true;
-                    //std::cout << "合格tof: " << *utof_avg - *t1_avg << std::endl;
-                    //std::cout << "min: -130000" << " " << "max: -125000" << std::endl;
-                    break;
-                }
-           }
-            if (tofCondition) break;
-        }
-        */
-
 
         #if DEBUG_order_of_TDC && 0
         std::cout << "\n\nall components of vector t1_averages\n";
@@ -473,18 +417,27 @@ bool FilterTimeFrameSliceBySomething::ProcessSlice(TTF& tf)
             }
             if (tofCondition) break;
         }
-    }else {
-        #if 1
-        {
-            std::ofstream outFile_sub("/home/nestdaq/kashima/run/output_per_slice_hits.txt", std::ios::app);
-            outFile_sub << std::endl;
-            outFile_sub.close();
-        }
-        #endif
     }
 
-    auto t_end = std::chrono::high_resolution_clock::now();
-    elapsed_ms = std::chrono::duration<double, std::milli>(t_end - t_start).count();
+    auto t4 = std::chrono::high_resolution_clock::now();
+    #if chmap_speedtest
+    {
+        double elapsed_before_definition_of_chmap = std::chrono::duration<double, std::micro>(t1 - t0).count();
+        double elapsed_chmap_definition = std::chrono::duration<double, std::micro>(t2 - t1).count();
+        double elapsed_collecting_hits_of_interest = std::chrono::duration<double, std::micro>(t3 - t2).count();
+        double elapsed_tof_calculation = std::chrono::duration<double, std::micro>(t4 - t3).count();
+        double elapsed_total = std::chrono::duration<double, std::micro>(t4 - t0).count();
+        std::ofstream ofs("/home/nestdaq/kashima/run/chmap_speedtest_output.txt", std::ios::app);
+        ofs << "numTDCwords: " << numTDCwords
+            << " elapsed_before_definition_of_chmap(us): " << elapsed_before_definition_of_chmap
+            << " elapsed_chmap_definition(us): " << elapsed_chmap_definition
+            << " elapsed_collecting_hits_of_interest(us): " << elapsed_collecting_hits_of_interest
+            << " elapsed_tof_calculation(us): " << elapsed_tof_calculation
+            << " elapsed_total(us): " << elapsed_total
+            << std::endl;
+        ofs.close();
+    }
+    #endif
     #if 0
     std::ofstream outFile("/home/nestdaq/kashima/run/output.txt", std::ios::app);
     outFile << "this_slice_size: " << tf.GetRealLength()

@@ -385,7 +385,7 @@ bool TimeFrameSlicerByLogicTiming::ConditionalRun()
       if (fNumDestination==1) {
          std::this_thread::sleep_for(std::chrono::milliseconds(1));
          #if 1
-         std::cout << "\n\n\nSleep 1ms\n\n\n" ;
+         std::cout << "\nSleep 1ms\n" ;
          #endif
       }
    }
