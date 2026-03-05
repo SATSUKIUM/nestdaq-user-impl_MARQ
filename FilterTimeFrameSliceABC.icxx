@@ -17,8 +17,8 @@
 
 #include <channel_map.hpp>
 
-#define DEBUG 1
-#define chmap_speedtest 1
+#define DEBUG 0
+#define chmap_speedtest 0
 
 using nestdaq::FilterTimeFrameSliceABC;
 namespace bpo = boost::program_options;
