@@ -233,6 +233,10 @@ bool FilterTimeFrameSliceABC::ParseMessages(FairMQParts& inParts)
          } else if (magic == Filter::MAGIC) {
             // find logic filter header
             lfh.SetHeader(dataptr);
+            #if 1
+            std::cout << "lfh->numMessages = " << lfh.GetHeader()->numMessages << std::endl;
+            std::cout << "lfh->numTrigs = " << lfh.GetHeader()->numTrigs << std::endl;
+            #endif
             fltIdx = -1; // reset flt index
             // auto nTrgTime = lfh.GetHeader()->numTrigs;
             auto nTrgTime = lfh.GetHeader()->numMessages; // 意図はよくわからないが、LogicFilter.cxxのparserを踏襲
