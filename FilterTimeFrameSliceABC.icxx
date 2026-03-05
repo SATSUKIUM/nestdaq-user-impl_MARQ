@@ -244,7 +244,7 @@ bool FilterTimeFrameSliceABC::ParseMessages(FairMQParts& inParts)
                   }
                }
             } // if(fLF.size() < nTrgTime)
-            fLF->SetHeader(dataptr);
+            fLF.SetHeader(dataptr);
             dataptr += lfh.GetHeader()->hLength;
 #if 0         
             fLF.SetHeader(part.GetData());
