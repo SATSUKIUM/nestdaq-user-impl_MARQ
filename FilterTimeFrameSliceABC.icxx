@@ -144,11 +144,21 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
    */
 
    int numSlice = 0;
+   int idx_TFMETA = 0; // for synchronization of TF and LF
+   uint64_t idx_TFSLICE = 0; // for synchronization of TF and LF
+   TLF& lf = fLFs[idx_TFMETA]; // TLF (ref: FrameContainer.h, LF header and LF TDC blocks)
+   TTT& lf_tdc_block;
+   auto nTrig = lf.GetHeader()->numTrigs;
+
    for (uint64_t ifrm = 0, nfrm = fTFs.size(); ifrm < nfrm; ++ifrm) {
       auto& tf = fTFs[ifrm];
       bool doKeep = false;
 
       if (tf.GetHeader()->type == TimeFrame::META) { //TF(meta)
+         lf = fLFs[idx_TFMETA];
+         idx_TFMETA++;
+         idx_TFSLICE = 0; // reset slice index for the next meta frame
+
          #if 0
          LOG(info) << " META information";
          #endif
@@ -162,6 +172,8 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
          doKeep = true;
       } else { //TF(slice)
          doKeep = ProcessSlice(tf); //TOF判定関数
+         lf_tdc_block = lf.UncheckedAt(idx_TFSLICE);
+         idx_TFSLICE++;
 
          // isSliceExist = 1;
          numSlice++;
