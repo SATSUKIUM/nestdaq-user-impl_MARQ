@@ -114,11 +114,14 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
       auto trigs = lf.GetHeader()->numTrigs;
       nTrig += trigs;
    }
-   std::cout << "\n Parse finish."
-             << "\n num TFs: " << fTFs.size()
-             << "\n num LFs: " << fLFs.size()
-             << "\n num Trigs: " << nTrig
-             << std::endl;
+   // std::cout << "\n Parse finish."
+   //           << "\n num TFs: " << fTFs.size()
+   //           << "\n num LFs: " << fLFs.size()
+   //           << "\n num Trigs: " << nTrig
+   //           << std::endl;
+   if(fTFs.size() - nTrig != 4){
+      std::cout << "\n\nnooo" << std::endl;
+   }
    #endif
 
    using copyUnit = uint32_t;
