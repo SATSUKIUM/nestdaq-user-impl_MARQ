@@ -146,7 +146,7 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
    int numSlice = 0;
    int idx_TFMETA = 0; // for synchronization of TF and LF
    uint64_t idx_TFSLICE = 0; // for synchronization of TF and LF
-   TLF& lf = fLFs[idx_TFMETA]; // TLF (ref: FrameContainer.h, LF header and LF TDC blocks)
+   auto& lf = fLFs[idx_TFMETA]; // TLF (ref: FrameContainer.h, LF header and LF TDC blocks)
    // init lf tdc block
    TTT& lf_tdc_block = lf.at(0);
    auto nTrig = lf.GetHeader()->numTrigs;
