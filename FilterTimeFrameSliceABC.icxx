@@ -173,7 +173,7 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
          doKeep = true;
       } else { //TF(slice)
          doKeep = ProcessSlice(tf); //TOF判定関数
-         lf_tdc_block = lf.UncheckedAt(idx_TFSLICE);
+         lf_tdc_block = lf.at(idx_TFSLICE);
          idx_TFSLICE++;
 
          // isSliceExist = 1;
