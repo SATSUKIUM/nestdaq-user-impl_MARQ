@@ -197,6 +197,9 @@ void FilterTimeFrameSliceABC::PostRun()
 
 bool FilterTimeFrameSliceABC::ParseMessages(FairMQParts& inParts)
 {
+   #if dev_LF_parse
+   std::cout << "\nParseMessages start" << std::endl;
+   #endif
 
    // parse all the messages 
    int stfIdx = 0; // array index for stf
@@ -216,7 +219,7 @@ bool FilterTimeFrameSliceABC::ParseMessages(FairMQParts& inParts)
          auto magic = *reinterpret_cast<uint64_t*>(dataptr);
          if (magic == TimeFrame::MAGIC) {
             #if dev_LF_parse
-            std::cout << "TimeFrame::MAGIC found" << std::endl;
+            std::cout << "\tTimeFrame::MAGIC found" << std::endl;
             #endif
             // add new timeframe
             fTFs.resize(fTFs.size()+1);
@@ -235,7 +238,7 @@ bool FilterTimeFrameSliceABC::ParseMessages(FairMQParts& inParts)
             dataptr += timeFrame->GetHeader()->hLength;
          } else if (magic == Filter::MAGIC) {
             #if dev_LF_parse
-            std::cout << "Filter::MAGIC found" << std::endl;
+            std::cout << "\tFilter::MAGIC found" << std::endl;
             #endif
             // find logic filter header
             lfh.SetHeader(dataptr);
@@ -269,7 +272,7 @@ bool FilterTimeFrameSliceABC::ParseMessages(FairMQParts& inParts)
 #endif            
          } else if (magic == Filter::TDC_MAGIC) {
             #if dev_LF_parse
-            std::cout << "Filter::TDC_MAGIC found" << std::endl;
+            std::cout << "\tFilter::TDC_MAGIC found" << std::endl;
             #endif
             tth.SetHeader(dataptr);
             fltIdx++; // found new TDC data, move to next index
@@ -283,7 +286,7 @@ bool FilterTimeFrameSliceABC::ParseMessages(FairMQParts& inParts)
 #endif         
          } else if (magic == SubTimeFrame::MAGIC) {
             #if dev_LF_parse
-            std::cout << "SubTimeFrame::MAGIC found" << std::endl;
+            std::cout << "\tSubTimeFrame::MAGIC found" << std::endl;
             #endif
             hbfIdx = 0; // reset hbf index
             stfIdx ++;
@@ -292,7 +295,7 @@ bool FilterTimeFrameSliceABC::ParseMessages(FairMQParts& inParts)
             dataptr += stf.GetHeader()->hLength;
          } else if (magic == HeartbeatFrame::MAGIC) {
             #if dev_LF_parse
-            std::cout << "HeartbeatFrame::MAGIC found" << std::endl;
+            std::cout << "\tHeartbeatFrame::MAGIC found" << std::endl;
             #endif
             auto& stf = *((*timeFrame)[stfIdx]);
             if (stf.size() < hbfIdx+1) {
