@@ -108,6 +108,7 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
 
    ParseMessages(inParts);
    #if 1
+   std::cout << "\nParsed" << std::endl;
    // check number of parsed data
    int nTrig = 0;
    for(auto& lf : fLFs){// TLF from std::vector<TLF> fLFs; // logic filter
@@ -115,17 +116,14 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
       nTrig += trigs;
    }
    for(auto& lf : fLFs){
-      // auto nTrig = lf.GetHeader()->numTrigs;
-      // auto LFTDC_block = lf.at(0); // TDC block of logic filter
-      // for(uint32_t iTrig = 0; iTrig < nTrig; ++iTrig) {
-      //    auto trig = LFTDC_block.UncheckdAt(iTrig).time; // LowRes timestamp of trigger(要検証)
-      //    std::cout << "LFTDC_block.UncheckdAt(" << iTrig << ").time: " << trig << std::endl;
-      // }
+      std::cout << "\nLF" << std::endl;
+      std::cout << "LFTDC_block->UncheckedAt(iTrig).time: " << std::endl;
       for(auto& lftdc_block : lf){
          for(uint32_t iTrig=0; iTrig<lf.GetHeader()->numTrigs; ++iTrig){
             auto trig = lftdc_block->UncheckedAt(iTrig).time; // LowRes timestamp of trigger(要検証)
-            std::cout << "LFTDC_block.UncheckedAt(" << iTrig << ").time: " << trig << std::endl;
+            std::cout << "\t " << trig;
          }
+         std::cout << std::endl;
       }
    }
    // std::cout << "\n Parse finish."
