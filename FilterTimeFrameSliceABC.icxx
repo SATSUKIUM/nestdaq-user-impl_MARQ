@@ -19,7 +19,7 @@
 
 #define DEBUG 0
 #define chmap_speedtest 0
-#define dev_LF_parse 1
+#define dev_LF_parse 0
 
 using nestdaq::FilterTimeFrameSliceABC;
 namespace bpo = boost::program_options;
@@ -107,7 +107,7 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
    // check number of parsed data
    std::cout << "\n Parse finish."
              << "\n num TFs: " << fTFs.size()
-            //  << "\n num LF TrgTime: " << fLF.GetHeader()->numMessages
+             << "\n num LFs: " << fLFs.size()
              << std::endl;
    #endif
 
@@ -262,24 +262,6 @@ bool FilterTimeFrameSliceABC::ParseMessages(FairMQParts& inParts)
             std::cout << "\t\tnumMessages: " << logicFilter->GetHeader()->numMessages << std::endl;
             #endif
             
-            // if(logicFilter->size() < 1){
-            //    logicFilter->resize(1);
-            //    if(logicFilter->at(0) == nullptr){
-            //       logicFilter->at(0) = new TTT;
-            //    }
-            // }
-
-
-
-            // if(fLF.size() < nTrgTime - 1) { // resize logic filter vector if necessary
-            //    fLF.resize(nTrgTime);
-            //    for(decltype(nTrgTime) it = 0; it < nTrgTime; ++it) {
-            //       if(fLF[it] == nullptr) {
-            //          fLF[it] = new TTT;
-            //       }
-            //    }
-            // } // if(fLF.size() < nTrgTime)
-            // fLF.SetHeader(dataptr);
 #if 0         
             fLF.SetHeader(part.GetData());
             auto nm = fLF.GetHeader()->numMessages - 1;
