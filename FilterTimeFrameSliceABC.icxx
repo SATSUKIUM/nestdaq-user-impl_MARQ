@@ -271,15 +271,15 @@ bool FilterTimeFrameSliceABC::ParseMessages(FairMQParts& inParts)
 
 
 
-            if(fLF.size() < nTrgTime - 1) { // resize logic filter vector if necessary
-               fLF.resize(nTrgTime);
-               for(decltype(nTrgTime) it = 0; it < nTrgTime; ++it) {
-                  if(fLF[it] == nullptr) {
-                     fLF[it] = new TTT;
-                  }
-               }
-            } // if(fLF.size() < nTrgTime)
-            fLF.SetHeader(dataptr);
+            // if(fLF.size() < nTrgTime - 1) { // resize logic filter vector if necessary
+            //    fLF.resize(nTrgTime);
+            //    for(decltype(nTrgTime) it = 0; it < nTrgTime; ++it) {
+            //       if(fLF[it] == nullptr) {
+            //          fLF[it] = new TTT;
+            //       }
+            //    }
+            // } // if(fLF.size() < nTrgTime)
+            // fLF.SetHeader(dataptr);
 #if 0         
             fLF.SetHeader(part.GetData());
             auto nm = fLF.GetHeader()->numMessages - 1;
