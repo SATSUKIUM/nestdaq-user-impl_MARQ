@@ -219,7 +219,7 @@ bool FilterTimeFrameSliceABC::ParseMessages(FairMQParts& inParts)
          auto magic = *reinterpret_cast<uint64_t*>(dataptr);
          if (magic == TimeFrame::MAGIC) {
             #if dev_LF_parse
-            std::cout << "\tTimeFrame::MAGIC found" << std::endl;
+            std::cout << "\n\tTimeFrame::MAGIC found" << std::endl;
             #endif
             // add new timeframe
             fTFs.resize(fTFs.size()+1);
@@ -238,7 +238,7 @@ bool FilterTimeFrameSliceABC::ParseMessages(FairMQParts& inParts)
             dataptr += timeFrame->GetHeader()->hLength;
          } else if (magic == Filter::MAGIC) {
             #if dev_LF_parse
-            std::cout << "\tFilter::MAGIC found" << std::endl;
+            std::cout << "\n\tFilter::MAGIC found" << std::endl;
             #endif
             // find logic filter header
             lfh.SetHeader(dataptr);
@@ -272,7 +272,7 @@ bool FilterTimeFrameSliceABC::ParseMessages(FairMQParts& inParts)
 #endif            
          } else if (magic == Filter::TDC_MAGIC) {
             #if dev_LF_parse
-            std::cout << "\tFilter::TDC_MAGIC found" << std::endl;
+            std::cout << "\n\tFilter::TDC_MAGIC found" << std::endl;
             #endif
             tth.SetHeader(dataptr);
             fltIdx++; // found new TDC data, move to next index
