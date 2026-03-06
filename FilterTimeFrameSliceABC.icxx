@@ -110,18 +110,22 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
    #if 1
    // check number of parsed data
    int nTrig = 0;
-   for(auto& lf : fLFs){
+   for(auto& lf : fLFs){// TLF from std::vector<TLF> fLFs; // logic filter
       auto trigs = lf.GetHeader()->numTrigs;
       nTrig += trigs;
+   }
+   for(auto& lf : fLFs){
+      auto nTrig = lf.GetHeader()->numTrigs;
+      for(uint32_t iTrig = 0; iTrig < nTrig; ++iTrig) {
+         auto trig = lf.UncheckdAt(iTrig).time; // LowRes timestamp of trigger(要検証)
+         std::cout << "lf.UncheckdAt(" << iTrig << ").time: " << trig << std::endl;
+      }
    }
    // std::cout << "\n Parse finish."
    //           << "\n num TFs: " << fTFs.size()
    //           << "\n num LFs: " << fLFs.size()
    //           << "\n num Trigs: " << nTrig
    //           << std::endl;
-   if(fTFs.size() - nTrig != 4){
-      std::cout << "\n\nnooo" << std::endl;
-   }
    #endif
 
    using copyUnit = uint32_t;
