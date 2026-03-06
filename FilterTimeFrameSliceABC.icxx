@@ -107,8 +107,8 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
    // check number of parsed data
    int nTrig = 0;
    for(const auto& lf : fLFs){
-      auto trigs = lf.GetHeader()->numTrigs;
-      nTrig += trigs;
+      // auto trigs = lf.GetHeader()->numTrigs;
+      // nTrig += trigs;
    }
    std::cout << "\n Parse finish."
              << "\n num TFs: " << fTFs.size()
