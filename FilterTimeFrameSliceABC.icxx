@@ -225,6 +225,14 @@ bool FilterTimeFrameSliceABC::ParseMessages(FairMQParts& inParts)
             fTFs.resize(fTFs.size()+1);
             timeFrame = &(fTFs[fTFs.size() -1]);
             timeFrame->SetHeader(dataptr);
+            #if dev_LF_parse
+            if(timeFrame->GetHeader()->type == TimeFrame::META) {
+               std::cout << "\t\tTimeFrame type: META" << std::endl;
+            }else if(timeFrame->GetHeader()->type == TimeFrame::SLICE) {
+               std::cout << "\t\tTimeFrame type: SLICE" << std::endl;
+            }
+            #endif
+             // resize stf vector if necessary
             stfIdx = -1; // reset stf index
             auto ns = timeFrame->GetHeader()->numSource;
             if (timeFrame->size() < ns) {
