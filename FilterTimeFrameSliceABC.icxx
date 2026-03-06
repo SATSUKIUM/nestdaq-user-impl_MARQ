@@ -250,19 +250,27 @@ bool FilterTimeFrameSliceABC::ParseMessages(FairMQParts& inParts)
             std::cout << "\n\tFilter::MAGIC found" << std::endl;
             #endif
             // find logic filter header
+            fltIdx = -1; // reset flt index
             fLFs.resize(fLFs.size()+1);
             logicFilter = &(fLFs[fLFs.size() -1]); // push backみたいな感じか
             logicFilter->SetHeader(dataptr);
+            dataptr += logicFilter->GetHeader()->hLength;
             #if dev_LF_parse
             std::cout << "\t\tlength: " << logicFilter->GetHeader()->length << std::endl;
             std::cout << "\t\thLength: " << logicFilter->GetHeader()->hLength << std::endl;
             std::cout << "\t\tnumTrigs: " << logicFilter->GetHeader()->numTrigs << std::endl;
             std::cout << "\t\tnumMessages: " << logicFilter->GetHeader()->numMessages << std::endl;
             #endif
+            
+            // if(logicFilter->size() < 1){
+            //    logicFilter->resize(1);
+            //    if(logicFilter->at(0) == nullptr){
+            //       logicFilter->at(0) = new TTT;
+            //    }
+            // }
 
-            fltIdx = -1; // reset flt index
-            // auto nTrgTime = lfh.GetHeader()->numTrigs;
-            auto nTrgTime = lfh.GetHeader()->numMessages; // 意図はよくわからないが、LogicFilter.cxxのparserを踏襲
+
+
             if(fLF.size() < nTrgTime - 1) { // resize logic filter vector if necessary
                fLF.resize(nTrgTime);
                for(decltype(nTrgTime) it = 0; it < nTrgTime; ++it) {
@@ -272,7 +280,6 @@ bool FilterTimeFrameSliceABC::ParseMessages(FairMQParts& inParts)
                }
             } // if(fLF.size() < nTrgTime)
             fLF.SetHeader(dataptr);
-            dataptr += lfh.GetHeader()->hLength;
 #if 0         
             fLF.SetHeader(part.GetData());
             auto nm = fLF.GetHeader()->numMessages - 1;
@@ -287,16 +294,22 @@ bool FilterTimeFrameSliceABC::ParseMessages(FairMQParts& inParts)
             #if dev_LF_parse
             std::cout << "\n\tFilter::TDC_MAGIC found" << std::endl;
             #endif
-            tth.SetHeader(dataptr);
+            // find LF TDC block
+            fltIdx++;
+            if(logicFilter->size() < fltIdx + 1){
+               logicFilter->resize(fltIdx + 1);
+               if(logicFilter->at(fltIdx) == nullptr){
+                  logicFilter->at(fltIdx) = new TTT;
+               }
+            }
+            logicFilter->at(fltIdx)->Set(dataptr);
+            dataptr += logicFilter->at(fltIdx)->GetHeader()->length;
+
             #if dev_LF_parse
-            std::cout << "\t\tlength: " << tth.GetHeader()->length << std::endl;
-            std::cout << "\t\thLength: " << tth.GetHeader()->hLength << std::endl;
+            std::cout << "\t\tlength: " << logicFilter->at(fltIdx)->GetHeader()->length << std::endl;
+            std::cout << "\t\thLength: " << logicFilter->at(fltIdx)->GetHeader()->hLength << std::endl;
             #endif
 
-            fltIdx++; // found new TDC data, move to next index
-            auto& tdcf = *(fLF[fltIdx]);
-            tdcf.Set(dataptr);
-            dataptr += tth.GetHeader()->length;
 #if 0               
             auto& tdcf = *(fLF[fltIdx]);
             tdcf.Set(part.GetData());
