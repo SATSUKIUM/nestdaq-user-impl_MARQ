@@ -250,11 +250,13 @@ bool FilterTimeFrameSliceABC::ParseMessages(FairMQParts& inParts)
             #endif
             // find logic filter header
             lfh.SetHeader(dataptr);
-            #if 0
-            std::cout << "lfh->numMessages = " << lfh.GetHeader()->numMessages << std::endl;
-            std::cout << "lfh->numTrigs = " << lfh.GetHeader()->numTrigs << std::endl;
-            std::cout << "fltIdx = " << fltIdx << std::endl;
+            #if dev_LF_parse
+            std::cout << "\t\tlength: " << lfh.GetHeader()->length << std::endl;
+            std::cout << "\t\thLength: " << lfh.GetHeader()->hLength << std::endl;
+            std::cout << "\t\numTrigs: " << lfh.GetHeader()->numTrigs << std::endl;
+            std::cout << "\t\numMessages: " << lfh.GetHeader()->numMessages << std::endl;
             #endif
+
             fltIdx = -1; // reset flt index
             // auto nTrgTime = lfh.GetHeader()->numTrigs;
             auto nTrgTime = lfh.GetHeader()->numMessages; // 意図はよくわからないが、LogicFilter.cxxのparserを踏襲
@@ -283,6 +285,11 @@ bool FilterTimeFrameSliceABC::ParseMessages(FairMQParts& inParts)
             std::cout << "\n\tFilter::TDC_MAGIC found" << std::endl;
             #endif
             tth.SetHeader(dataptr);
+            #if dev_LF_parse
+            std::cout << "\t\tlength: " << tth.GetHeader()->length << std::endl;
+            std::cout << "\t\thLength: " << tth.GetHeader()->hLength << std::endl;
+            #endif
+
             fltIdx++; // found new TDC data, move to next index
             auto& tdcf = *(fLF[fltIdx]);
             tdcf.Set(dataptr);
