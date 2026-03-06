@@ -123,8 +123,8 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
       // }
       for(auto& lftdc_block : lf){
          for(uint32_t iTrig=0; iTrig<lf.GetHeader()->numTrigs; ++iTrig){
-            auto trig = lftdc_block->at(iTrig).time; // LowRes timestamp of trigger(要検証)
-            std::cout << "LFTDC_block.at(" << iTrig << ").time: " << trig << std::endl;
+            auto trig = lftdc_block->UncheckedAt(iTrig).time; // LowRes timestamp of trigger(要検証)
+            std::cout << "LFTDC_block.UncheckedAt(" << iTrig << ").time: " << trig << std::endl;
          }
       }
    }
