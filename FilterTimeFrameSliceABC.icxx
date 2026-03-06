@@ -250,12 +250,14 @@ bool FilterTimeFrameSliceABC::ParseMessages(FairMQParts& inParts)
             std::cout << "\n\tFilter::MAGIC found" << std::endl;
             #endif
             // find logic filter header
-            lfh.SetHeader(dataptr);
+            fLFs.resize(fLFs.size()+1);
+            logicFilter = &(fLFs[fLFs.size() -1]); // push backみたいな感じか
+            logicFilter->SetHeader(dataptr);
             #if dev_LF_parse
-            std::cout << "\t\tlength: " << lfh.GetHeader()->length << std::endl;
-            std::cout << "\t\thLength: " << lfh.GetHeader()->hLength << std::endl;
-            std::cout << "\t\tnumTrigs: " << lfh.GetHeader()->numTrigs << std::endl;
-            std::cout << "\t\tnumMessages: " << lfh.GetHeader()->numMessages << std::endl;
+            std::cout << "\t\tlength: " << logicFilter->GetHeader()->length << std::endl;
+            std::cout << "\t\thLength: " << logicFilter->GetHeader()->hLength << std::endl;
+            std::cout << "\t\tnumTrigs: " << logicFilter->GetHeader()->numTrigs << std::endl;
+            std::cout << "\t\tnumMessages: " << logicFilter->GetHeader()->numMessages << std::endl;
             #endif
 
             fltIdx = -1; // reset flt index
