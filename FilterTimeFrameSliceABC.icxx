@@ -19,7 +19,7 @@
 
 #define DEBUG 0
 #define chmap_speedtest 0
-#define dev_LF_parse;
+#define dev_LF_parse 1
 
 using nestdaq::FilterTimeFrameSliceABC;
 namespace bpo = boost::program_options;
@@ -215,6 +215,9 @@ bool FilterTimeFrameSliceABC::ParseMessages(FairMQParts& inParts)
       while (dataptr < dataend) {
          auto magic = *reinterpret_cast<uint64_t*>(dataptr);
          if (magic == TimeFrame::MAGIC) {
+            #if dev_LF_parse
+            std::cout << "TimeFrame::MAGIC found" << std::endl;
+            #endif
             // add new timeframe
             fTFs.resize(fTFs.size()+1);
             timeFrame = &(fTFs[fTFs.size() -1]);
@@ -231,9 +234,12 @@ bool FilterTimeFrameSliceABC::ParseMessages(FairMQParts& inParts)
             }
             dataptr += timeFrame->GetHeader()->hLength;
          } else if (magic == Filter::MAGIC) {
+            #if dev_LF_parse
+            std::cout << "Filter::MAGIC found" << std::endl;
+            #endif
             // find logic filter header
             lfh.SetHeader(dataptr);
-            #if 1
+            #if 0
             std::cout << "lfh->numMessages = " << lfh.GetHeader()->numMessages << std::endl;
             std::cout << "lfh->numTrigs = " << lfh.GetHeader()->numTrigs << std::endl;
             std::cout << "fltIdx = " << fltIdx << std::endl;
@@ -262,8 +268,8 @@ bool FilterTimeFrameSliceABC::ParseMessages(FairMQParts& inParts)
             }
 #endif            
          } else if (magic == Filter::TDC_MAGIC) {
-            #if 1
-            std::cout << "TDC_MAGIC found at fltIdx = " << fltIdx << std::endl;
+            #if dev_LF_parse
+            std::cout << "Filter::TDC_MAGIC found" << std::endl;
             #endif
             tth.SetHeader(dataptr);
             fltIdx++; // found new TDC data, move to next index
@@ -276,12 +282,18 @@ bool FilterTimeFrameSliceABC::ParseMessages(FairMQParts& inParts)
             fltIdx++;
 #endif         
          } else if (magic == SubTimeFrame::MAGIC) {
+            #if dev_LF_parse
+            std::cout << "SubTimeFrame::MAGIC found" << std::endl;
+            #endif
             hbfIdx = 0; // reset hbf index
             stfIdx ++;
             auto& stf = *((*timeFrame)[stfIdx]);
             stf.SetHeader(dataptr);
             dataptr += stf.GetHeader()->hLength;
          } else if (magic == HeartbeatFrame::MAGIC) {
+            #if dev_LF_parse
+            std::cout << "HeartbeatFrame::MAGIC found" << std::endl;
+            #endif
             auto& stf = *((*timeFrame)[stfIdx]);
             if (stf.size() < hbfIdx+1) {
                stf.push_back(new THBF);
