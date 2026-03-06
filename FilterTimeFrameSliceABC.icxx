@@ -286,7 +286,7 @@ bool FilterTimeFrameSliceABC::ParseMessages(FairMQParts& inParts)
 #endif         
          } else if (magic == SubTimeFrame::MAGIC) {
             #if dev_LF_parse
-            std::cout << "\tSubTimeFrame::MAGIC found" << std::endl;
+            std::cout << "\t SubTimeFrame::MAGIC found";
             #endif
             hbfIdx = 0; // reset hbf index
             stfIdx ++;
@@ -295,7 +295,7 @@ bool FilterTimeFrameSliceABC::ParseMessages(FairMQParts& inParts)
             dataptr += stf.GetHeader()->hLength;
          } else if (magic == HeartbeatFrame::MAGIC) {
             #if dev_LF_parse
-            std::cout << "\tHeartbeatFrame::MAGIC found" << std::endl;
+            std::cout << "\t HeartbeatFrame::MAGIC found";
             #endif
             auto& stf = *((*timeFrame)[stfIdx]);
             if (stf.size() < hbfIdx+1) {
