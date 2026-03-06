@@ -253,8 +253,8 @@ bool FilterTimeFrameSliceABC::ParseMessages(FairMQParts& inParts)
             #if dev_LF_parse
             std::cout << "\t\tlength: " << lfh.GetHeader()->length << std::endl;
             std::cout << "\t\thLength: " << lfh.GetHeader()->hLength << std::endl;
-            std::cout << "\t\numTrigs: " << lfh.GetHeader()->numTrigs << std::endl;
-            std::cout << "\t\numMessages: " << lfh.GetHeader()->numMessages << std::endl;
+            std::cout << "\t\tnumTrigs: " << lfh.GetHeader()->numTrigs << std::endl;
+            std::cout << "\t\tnumMessages: " << lfh.GetHeader()->numMessages << std::endl;
             #endif
 
             fltIdx = -1; // reset flt index
