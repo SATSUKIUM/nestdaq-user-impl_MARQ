@@ -148,7 +148,7 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
    uint64_t idx_TFSLICE = 0; // for synchronization of TF and LF
    TLF& lf = fLFs[idx_TFMETA]; // TLF (ref: FrameContainer.h, LF header and LF TDC blocks)
    // init lf tdc block
-   TTT& lf_tdc_block = nullptr; // TLFのTDCブロック(要検証)
+   TTT& lf_tdc_block = lf.UncheckedAt(0);
    auto nTrig = lf.GetHeader()->numTrigs;
 
    for (uint64_t ifrm = 0, nfrm = fTFs.size(); ifrm < nfrm; ++ifrm) {
