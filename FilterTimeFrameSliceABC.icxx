@@ -116,9 +116,10 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
    }
    for(auto& lf : fLFs){
       auto nTrig = lf.GetHeader()->numTrigs;
+      auto LFTDC_block = lf.at(0); // TDC block of logic filter
       for(uint32_t iTrig = 0; iTrig < nTrig; ++iTrig) {
-         auto trig = lf.UncheckdAt(iTrig).time; // LowRes timestamp of trigger(要検証)
-         std::cout << "lf.UncheckdAt(" << iTrig << ").time: " << trig << std::endl;
+         auto trig = LFTDC_block.UncheckdAt(iTrig).time; // LowRes timestamp of trigger(要検証)
+         std::cout << "LFTDC_block.UncheckdAt(" << iTrig << ").time: " << trig << std::endl;
       }
    }
    // std::cout << "\n Parse finish."
