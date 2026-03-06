@@ -206,6 +206,7 @@ bool FilterTimeFrameSliceABC::ParseMessages(FairMQParts& inParts)
    int hbfIdx = 0; // array index for hbf
    int fltIdx = 0; // array index for flt
    TTF *timeFrame = nullptr;
+   TLF *logicFilter = nullptr; // ポインタで宣言しておいて、あとで実体を割り当てる
    Header<struct TimeFrame::Header> tfh;
    Header<struct Filter::Header> lfh;
    Header<struct Filter::TrgTimeHeader> tth;
