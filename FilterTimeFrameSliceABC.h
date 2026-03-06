@@ -71,8 +71,28 @@ protected:
    std::vector<KTimer> fKTimer;
    bool fDoCheck;
 
+   /***********************************************************************
+    * Structure of inParts from TimeFrameSlicerByLogicTiming
+    * TFH (meta info)
+    * LF block(= LF header + LF TDC block(=LF TDC header + LF TDC data)))
+    * STF block(= STF header + HBF block(= HBF header + HBF data))
+    * STF block(= STF header + HBF block(= HBF header + HBF data))
+    * ...
+    * TFH (sliced data)(if any)
+    * STF block(= STF header + HBF block(= HBF header + HBF data))
+    * STF block(= STF header + HBF block(= HBF header + HBF data))
+    * ...
+    * TFH (sliced data)(if any)
+    * ...
+    * TFH (meta info)
+    * LF block
+    * STF block
+    * ...
+    * ...(four times in total)
+    ***********************************************************************/
    std::vector<TTF> fTFs; // time frame
    TLF fLF; // logic filter
+   std::vector<TLF> fLFs; // logic filter
    std::unique_ptr<Flt> flt = std::make_unique<Flt>();
    std::map<uint64_t, Flt::Wire_map> wireMap; 
 
