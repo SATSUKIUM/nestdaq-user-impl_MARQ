@@ -107,7 +107,7 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
    #endif
 
    ParseMessages(inParts);
-   #if 1
+   #if 0
    std::cout << "\nParsed" << std::endl;
    // check number of parsed data
    int nTrig = 0;
