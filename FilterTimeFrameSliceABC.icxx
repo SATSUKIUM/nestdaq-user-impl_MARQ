@@ -107,7 +107,7 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
    // check number of parsed data
    std::cout << "\n Parse finish."
              << "\n num TFs: " << fTFs.size()
-             << "\n num LF TrgTime: " << fLF.GetHeader()->numMessages
+            //  << "\n num LF TrgTime: " << fLF.GetHeader()->numMessages
              << std::endl;
    #endif
 
