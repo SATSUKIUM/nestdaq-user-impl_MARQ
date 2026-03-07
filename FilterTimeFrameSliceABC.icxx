@@ -19,7 +19,7 @@
 
 #define DEBUG 0
 #define chmap_speedtest 0
-#define dev_LF_parse 0
+#define dev_LF_parse 1
 
 using nestdaq::FilterTimeFrameSliceABC;
 namespace bpo = boost::program_options;
