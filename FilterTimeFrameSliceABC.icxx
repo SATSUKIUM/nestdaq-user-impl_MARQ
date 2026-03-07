@@ -107,7 +107,7 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
    #endif
 
    ParseMessages(inParts);
-   #if 0
+   #if 1
    std::cout << "\nParsed" << std::endl;
    // check number of parsed data
    int nTrig_tmp = 0;
@@ -116,17 +116,25 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
       nTrig_tmp += trigs;
    }
    for(auto& lf : fLFs){
+      #if dev_LF_parse
       std::cout << "\nLF" << std::endl;
       std::cout << "LFTDC_block->UncheckedAt(iTrig).time: " << std::endl;
+      #endif
       int i_lftdc_block = 0;
       for(auto& lftdc_block : lf){
+         #if dev_LF_parse
          std::cout << "\tLFTDC_block " << i_lftdc_block++ << std::endl;
+         #endif
          i_lftdc_block++;
          for(uint32_t iTrig=0; iTrig<lf.GetHeader()->numTrigs; ++iTrig){
             auto trig = lftdc_block->UncheckedAt(iTrig).time; // LowRes timestamp of trigger(要検証)
+            #if dev_LF_parse
             std::cout << "\t " << trig;
+            #endif
          }
+         #if dev_LF_parse
          std::cout << std::endl;
+         #endif
       }
    }
    // std::cout << "\n Parse finish."
