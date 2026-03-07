@@ -185,9 +185,9 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
 
       if (tf.GetHeader()->type == TimeFrame::META) { //TF(meta)
          lf = fLFs[idx_TFMETA];
-         lf_tdc_block = lf.at(0); // TLFにはLF TDC blockが一つだけ入っている
+         lf_tdc_block = lf.at(0); // ContainerFrame TLFにはLF TDC block(DataFrame TTT)が一つだけ入っている
          lf_tdc_header = lf_tdc_block->GetHeader();
-         nTrig = lf_tdc_header->numTrigs;
+         nTrig = lf_tdc_block->numTrigs;
          idx_TFMETA++;
          idx_TFSLICE = 0; // reset slice index for the next meta frame
 
