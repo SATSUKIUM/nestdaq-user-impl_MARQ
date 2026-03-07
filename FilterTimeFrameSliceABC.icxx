@@ -199,9 +199,15 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
 
       if (tf.GetHeader()->type == TimeFrame::META) { //TF(meta)
          lf = fLFs[idx_TFMETA];
+         #if dev_LF_parse
+         std::cout << "\t" << idx_TFMETA << "th TLF is assigned to lf" << std::endl;
+         #endif
          lf_tdc_block = lf.at(0); // ContainerFrame TLFにはLF TDC block(DataFrame TTT)が一つだけ入っている
          lf_tdc_header = lf_tdc_block->GetHeader();
          nTrig = lf.GetHeader()->numTrigs;
+         #if dev_LF_parse
+         std::cout << "\t" << nTrig << " triggers are found in lf" << std::endl;
+         #endif
          idx_TFMETA++;
          idx_TFSLICE = 0; // reset slice index for the next meta frame
 
@@ -219,7 +225,7 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
       } else { //TF(slice)
          doKeep = ProcessSlice(tf); //TOF判定関数
          lftdc4n = lf_tdc_block->UncheckedAt(idx_TFSLICE).time;
-         #if 1
+         #if dev_LF_parse
          std::cout << "\tlftdc4n: " << lftdc4n << std::endl;
          #endif
          
@@ -255,7 +261,7 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
       }
       if (fNumDestination==1) {
          std::this_thread::sleep_for(std::chrono::milliseconds(1));
-         #if 0
+         #if dev_LF_parse
          std::cout << "\nSleep 1ms\n";
          #endif
       }
