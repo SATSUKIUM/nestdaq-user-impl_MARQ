@@ -150,9 +150,11 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
    int idx_TFMETA = 0; // for synchronization of TF and LF
    uint64_t idx_TFSLICE = 0; // for synchronization of TF and LF
    TLF& lf = fLFs[idx_TFMETA]; // TLF (ref: FrameContainer.h, LF header and LF TDC blocks)
-   TTT* lf_tdc_block = nullptr; // lf.at(0)で初期化しても問題はないと思っている
-   Filter::TrgTimeHeader* lf_tdc_header;
    auto nTrig = lf.GetHeader()->numTrigs;
+   TTT* lf_tdc_block = nullptr; // 実はlf.at(0)で初期化しても問題はないと思っているが...
+   Filter::TrgTimeHeader* lf_tdc_header;
+   uint32_t lftdc4n;
+   
    /*
    以下のようなデータ構造でTFSから送られてくる。そのため、inPartsにはTF(meta)が4つある。それぞれにTLFが1つ存在している。それらはstd::vector<TLF> fLFsに格納されている。
    4つのうち、i個目のTF(meta)を見つけたら、i個目のTLFをfLFsから取り出して、lfに割り当てる。ContainerFrameであるTLF& lfには1つのLF TDC blockが入っており、その中に0個以上のトリガーTDCが入っている。
@@ -184,6 +186,8 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
       if (tf.GetHeader()->type == TimeFrame::META) { //TF(meta)
          lf = fLFs[idx_TFMETA];
          lf_tdc_block = lf.at(0); // TLFにはLF TDC blockが一つだけ入っている
+         lf_tdc_header = lf_tdc_block->GetHeader();
+         nTrig = lf_tdc_header->numTrigs;
          idx_TFMETA++;
          idx_TFSLICE = 0; // reset slice index for the next meta frame
 
@@ -200,6 +204,10 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
          doKeep = true;
       } else { //TF(slice)
          doKeep = ProcessSlice(tf); //TOF判定関数
+         lftdc4n = lf_tdc_block->UncheckedAt(idx_TFSLICE).time;
+         #if 1
+         std::cout << "\tlftdc4n: " << lftdc4n << std::endl;
+         #endif
          
          idx_TFSLICE++;
 
