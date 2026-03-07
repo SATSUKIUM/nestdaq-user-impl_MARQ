@@ -151,7 +151,7 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
    uint64_t idx_TFSLICE = 0; // for synchronization of TF and LF
    TLF& lf = fLFs[idx_TFMETA]; // TLF (ref: FrameContainer.h, LF header and LF TDC blocks)
    TTT* lf_tdc_block = nullptr; // lf.at(0)で初期化しても問題はないと思っている
-   auto* lf_tdc_header = lf_tdc_block->GetHeader();
+   Filter::TrgTimeHeader* lf_tdc_header;
    auto nTrig = lf.GetHeader()->numTrigs;
    /*
    以下のようなデータ構造でTFSから送られてくる。そのため、inPartsにはTF(meta)が4つある。それぞれにTLFが1つ存在している。それらはstd::vector<TLF> fLFsに格納されている。
