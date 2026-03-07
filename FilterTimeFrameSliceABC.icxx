@@ -110,10 +110,10 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
    #if 1
    std::cout << "\nParsed" << std::endl;
    // check number of parsed data
-   int nTrig = 0;
+   int nTrig_tmp = 0;
    for(auto& lf : fLFs){// TLF from std::vector<TLF> fLFs; // logic filter
       auto trigs = lf.GetHeader()->numTrigs;
-      nTrig += trigs;
+      nTrig_tmp += trigs;
    }
    for(auto& lf : fLFs){
       std::cout << "\nLF" << std::endl;
