@@ -66,11 +66,11 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                 std::cout << "\t[FilterTimeFrameSliceByMultiplicity::ProcessSlice] femId: " << std::hex << femId << std::dec << " ch: " << static_cast<int>(ch) << std::endl;
                 #endif
                 #if dev_ip_ch
-                std::cout << "\t[FilterTimeFrameSliceByMultiplicity::ProcessSlice] ip3rd: " << std::hex << ((femId>>16) & 0xFF) << std::dec << " ip4th: " << std::hex << (femId & 0xFF) << std::dec << std::endl;
+                std::cout << "\t[FilterTimeFrameSliceByMultiplicity::ProcessSlice] ip3rd: " << std::hex << ((femId>>8) & 0xFF) << std::dec << " ip4th: " << std::hex << (femId & 0xFF) << std::dec << std::endl;
                 std::cout << "\t[FilterTimeFrameSliceByMultiplicity::ProcessSlice] ch: " << static_cast<int>(ch) << std::endl;
 
                 #endif
-                detinfo = fChannelMapSimple->getDETItem( (femId >> 16) & 0xFF, (femId & 0xFF), ch);
+                detinfo = fChannelMapSimple->getDETItem( (femId >> 8) & 0xFF, (femId & 0xFF), ch);
                 if(detinfo != nullptr){
                     fChannelMapSimple->printDETinfo(*detinfo);
                 }
