@@ -319,7 +319,7 @@ bool FilterTimeFrameSliceABC::ParseMessages(FairMQParts& inParts)
          auto magic = *reinterpret_cast<uint64_t*>(dataptr);
          if (magic == TimeFrame::MAGIC) {
             #if dev_LF_parse
-            std::cout << "\n\tTimeFrame::MAGIC found" << std::endl;
+            // std::cout << "\n\tTimeFrame::MAGIC found" << std::endl;
             #endif
             // add new timeframe
             fTFs.resize(fTFs.size()+1);
@@ -327,9 +327,9 @@ bool FilterTimeFrameSliceABC::ParseMessages(FairMQParts& inParts)
             timeFrame->SetHeader(dataptr);
             #if dev_LF_parse
             if(timeFrame->GetHeader()->type == TimeFrame::META) {
-               std::cout << "\t\tTimeFrame type: META" << std::endl;
+               // std::cout << "\t\tTimeFrame type: META" << std::endl;
             }else if(timeFrame->GetHeader()->type == TimeFrame::SLICE) {
-               std::cout << "\t\tTimeFrame type: SLICE" << std::endl;
+               // std::cout << "\t\tTimeFrame type: SLICE" << std::endl;
             }
             #endif
              // resize stf vector if necessary
@@ -346,7 +346,7 @@ bool FilterTimeFrameSliceABC::ParseMessages(FairMQParts& inParts)
             dataptr += timeFrame->GetHeader()->hLength;
          } else if (magic == Filter::MAGIC) {
             #if dev_LF_parse
-            std::cout << "\n\tFilter::MAGIC found" << std::endl;
+            // std::cout << "\n\tFilter::MAGIC found" << std::endl;
             #endif
             // find logic filter header
             fltIdx = -1; // reset flt index
@@ -355,10 +355,10 @@ bool FilterTimeFrameSliceABC::ParseMessages(FairMQParts& inParts)
             logicFilter->SetHeader(dataptr);
             dataptr += logicFilter->GetHeader()->hLength;
             #if dev_LF_parse
-            std::cout << "\t\tlength: " << logicFilter->GetHeader()->length << std::endl;
-            std::cout << "\t\thLength: " << logicFilter->GetHeader()->hLength << std::endl;
-            std::cout << "\t\tnumTrigs: " << logicFilter->GetHeader()->numTrigs << std::endl;
-            std::cout << "\t\tnumMessages: " << logicFilter->GetHeader()->numMessages << std::endl;
+            // std::cout << "\t\tlength: " << logicFilter->GetHeader()->length << std::endl;
+            // std::cout << "\t\thLength: " << logicFilter->GetHeader()->hLength << std::endl;
+            // std::cout << "\t\tnumTrigs: " << logicFilter->GetHeader()->numTrigs << std::endl;
+            // std::cout << "\t\tnumMessages: " << logicFilter->GetHeader()->numMessages << std::endl;
             #endif
             
 #if 0         
@@ -373,7 +373,7 @@ bool FilterTimeFrameSliceABC::ParseMessages(FairMQParts& inParts)
 #endif            
          } else if (magic == Filter::TDC_MAGIC) {
             #if dev_LF_parse
-            std::cout << "\n\tFilter::TDC_MAGIC found" << std::endl;
+            // std::cout << "\n\tFilter::TDC_MAGIC found" << std::endl;
             #endif
             // find LF TDC block
             fltIdx++;
@@ -387,8 +387,8 @@ bool FilterTimeFrameSliceABC::ParseMessages(FairMQParts& inParts)
             dataptr += logicFilter->at(fltIdx)->GetHeader()->length;
 
             #if dev_LF_parse
-            std::cout << "\t\tlength: " << logicFilter->at(fltIdx)->GetHeader()->length << std::endl;
-            std::cout << "\t\thLength: " << logicFilter->at(fltIdx)->GetHeader()->hLength << std::endl;
+            // std::cout << "\t\tlength: " << logicFilter->at(fltIdx)->GetHeader()->length << std::endl;
+            // std::cout << "\t\thLength: " << logicFilter->at(fltIdx)->GetHeader()->hLength << std::endl;
             #endif
 
 #if 0               
