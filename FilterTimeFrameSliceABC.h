@@ -114,7 +114,7 @@ protected:
    //==============================
    // check for kldc time offset
    #if dev_kldc_time_offset_check
-   std::ofstream outFile_kldc("/home/nestdaq/kashima/run/kldc_time_offset_check.txt", std::ios::app);
+   std::ofstream outFile_kldc; // init in cxx
    #endif
    //==============================
    // std::string fLogLevelStr;
