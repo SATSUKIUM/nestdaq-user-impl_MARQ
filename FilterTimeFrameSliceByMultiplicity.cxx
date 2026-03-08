@@ -101,8 +101,7 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
         
     }
     #if 1
-    std::cout << "[FilterTimeFrameSliceByMultiplicity::ProcessSlice] test_kldc_hits_before_coin: " << test_kldc_hits_before_coin << std::endl;
-    std::cout << "[FilterTimeFrameSliceByMultiplicity::ProcessSlice] test_kldc_hits_after_coin: " << test_kldc_hits_after_coin << std::endl;
+    std::cout << "[FilterTimeFrameSliceByMultiplicity::ProcessSlice] # of KLDC hits(around coincidence): \n\t" << "before: " << setfill(' ') << std::setw(5) << test_kldc_hits_before_coin << ", after: " << setfill(' ') << std::setw(5) << test_kldc_hits_after_coin << std::endl;
     #endif
     return false;
 } // FilterTimeFrameSliceByMultiplicity::ProcessSlice
