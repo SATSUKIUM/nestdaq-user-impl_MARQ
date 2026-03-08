@@ -84,7 +84,7 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                     #if dev_chmap_simple_print_info
                     fChannelMapSimple->printDETinfo(*detinfo);
                     #endif
-                    if(detinfo->name == 0x1263289411) // 0x1263289411 in char: KLDC
+                    if(detinfo->name == 0x4B4C4443) // 0x4B4C4443 in char: KLDC
                     {
                         test_kldc_hits++;
                     }
