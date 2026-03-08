@@ -62,6 +62,9 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                 if(ch > 255){ // skip overflow data
                     continue;
                 }
+                if(tdc64_l.tdc < lftdc4n * 4){
+                    continue; // that tdc has no do with the coincidence trigger of LF
+                }
                 #if dev_ip_ch
                 std::cout << "\t[FilterTimeFrameSliceByMultiplicity::ProcessSlice] femId: " << std::hex << femId << std::dec << " ch: " << static_cast<int>(ch) << std::endl;
                 #endif
