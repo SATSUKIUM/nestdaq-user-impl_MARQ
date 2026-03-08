@@ -22,6 +22,8 @@
 #define DEBUG 0
 #define chmap_speedtest 0
 #define dev_LF_parse 0
+#define dev_kldc_time_offset_check 1
+#include <ofstream>
 
 using nestdaq::FilterTimeFrameSliceABC;
 namespace bpo = boost::program_options;
@@ -81,6 +83,13 @@ void FilterTimeFrameSliceABC::InitTask()
    fChannelMapSimple = &chmapSimpleInstance;
    #if 1 // check if init is successful
    LOG(INFO) << "ChannelMapSimple initialized. Number of channels: " << fChannelMapSimple->getNumberOfChannels();
+   #endif
+   //==============================
+
+   //==============================
+   // check for kldc time offset
+   #if dev_kldc_time_offset_check
+   ofstream outFile_kldc("/home/nestdaq/kashima/run/kldc_time_offset_check.txt", std::ios::app);
    #endif
    //==============================
     
