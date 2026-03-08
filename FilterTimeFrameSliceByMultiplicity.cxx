@@ -44,8 +44,8 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
         auto stfheader = stf->GetHeader();
         auto numHBF = stfheader->numMessages; // あとで個数確認。たぶん1つ。
 
-        TDC64H_V3::tdc64h tdc64_h;
-        TDC64L_V3::tdc64l tdc64_l;
+        TDC64H_V3::tdc64 tdc64_h;
+        TDC64L_V3::tdc64 tdc64_l;
         uint32_t nTDC = 0;
         
         if(stfheader->femType == SubTimeFrame::TDC64L_V3){ // DCはlow resolution TDC
