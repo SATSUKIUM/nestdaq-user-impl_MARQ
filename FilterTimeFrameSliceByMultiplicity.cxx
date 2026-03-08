@@ -11,6 +11,9 @@
 #include "TimeFrameHeader.h"
 #include "FrameContainer.h"
 
+#include <channel_map_simple.hpp>
+#include <channel_map_simple_item.hpp>
+
 // 書き出しファイル名用
 #include <chrono>
 #include <ctime>
