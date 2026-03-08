@@ -32,7 +32,6 @@ FilterTimeFrameSliceByNothing::FilterTimeFrameSliceByNothing()
 bool FilterTimeFrameSliceByNothing::ProcessSlice(TTF& tf)
 {
     // everything pass
-    std::cout << "[FilterTimeFrameSliceByNothing::ProcessSlice] lftdc4n of this slice: " << lftdc4n << std::endl;
     std::cout << "[FilterTimeFrameSliceByNothing::ProcessSlice] lftdc4n * 4: " << lftdc4n * 4 << " ns" << std::endl;
     return true;
 } // FilterTimeFrameSliceByNothing::ProcessSlice
