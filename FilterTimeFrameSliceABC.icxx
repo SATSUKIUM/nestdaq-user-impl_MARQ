@@ -51,9 +51,9 @@ void FilterTimeFrameSliceABC::InitTask()
     // channel-map initialization
    fChMapDataFilePath = fConfig->GetValue<std::string>(opt::ChMapFilePath.data());
 
-   auto& chmapInstance = chmap::ChannelMap::get_instance();
+   // auto& chmapInstance = chmap::ChannelMap::get_instance();
    std::string chmapFile = fChMapDataFilePath; // use the configured file path
-   chmapInstance.initialize(chmapFile);
+   // chmapInstance.initialize(chmapFile);
 
    // fLogLevelStr = fConfig->GetValue<std::string>(opt::LogLevel.data());
    // if (fLogLevelStr == "DEBUG") {
@@ -67,7 +67,7 @@ void FilterTimeFrameSliceABC::InitTask()
    // }
    // chmapInstance.SetLogLevel_thr(fLogLevel);
 
-   fChannelMap = &chmapInstance;
+   // fChannelMap = &chmapInstance;
    //==============================
 
    //==============================
@@ -80,7 +80,7 @@ void FilterTimeFrameSliceABC::InitTask()
 
    fChannelMapSimple = &chmapSimpleInstance;
    #if 1 // check if init is suc
-   std::cout << "[FilterTimeFrameSliceABC.icxx/InitTask] ChannelMapSimple init ok. # of channels: " << fChannelMapSimple->getNumberOfChannels() << std::endl;
+   std::cout << "\n[FilterTimeFrameSliceABC.icxx/InitTask] ChannelMapSimple init ok. # of channels: " << fChannelMapSimple->getNumberOfChannels() << std::endl;
    #endif
    //==============================
     
