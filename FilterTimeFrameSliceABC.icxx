@@ -69,6 +69,17 @@ void FilterTimeFrameSliceABC::InitTask()
 
    fChannelMap = &chmapInstance;
    //==============================
+
+   //==============================
+   // channel-map-simple initialization
+   fChMapDataFilePath = fConfig->GetValue<std::string>(opt::ChMapFilePath.data());
+
+   chmap::ChannelMapSimple& chmapSimpleInstance = chmap::ChannelMapSimple::get_instance();
+   chmapFile = "/home/nestdaq/kashima/run/mapdata.csv";
+   chmapSimpleInstance.initialize(chmapFile);
+
+   fChannelMapSimple = &chmapSimpleInstance;
+   //==============================
     
 }
 
