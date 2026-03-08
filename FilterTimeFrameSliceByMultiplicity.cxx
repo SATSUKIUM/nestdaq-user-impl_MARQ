@@ -40,6 +40,7 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
 
     uint32_t femId;
     uint16_t ch; // 8でも十分なんだけど、255よりでかい謎のエントリーを除外するために16で受ける
+    chmap::ChannelMapSimpleItemDET* detinfo = nullptr;
     for(auto& stf : tf){
         auto stfheader = stf->GetHeader();
         auto numHBF = stfheader->numMessages; // あとで個数確認。たぶん1つ。
@@ -61,6 +62,11 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                 #if dev_ip_ch
                 std::cout << "\t[FilterTimeFrameSliceByMultiplicity::ProcessSlice] femId: " << std::hex << femId << std::dec << " ch: " << static_cast<int>(ch) << std::endl;
                 #endif
+                detinfo = fChannelMapSimple->getDETItem( (femId & 0xFF), ((femId>>8) & 0xFF), ch);
+                if(detinfo != nullptr){
+                    fChannelMapSimple->printDETInfo(detinfo);
+                }
+
 
             }
         }
