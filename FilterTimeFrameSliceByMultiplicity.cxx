@@ -67,7 +67,7 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                 #endif
                 detinfo = fChannelMapSimple->getDETItem( (femId & 0xFF), ((femId>>8) & 0xFF), ch);
                 if(detinfo != nullptr){
-                    fChannelMapSimple->printDETinfo(detinfo);
+                    fChannelMapSimple->printDETinfo(*detinfo);
                 }
 
 
