@@ -81,6 +81,7 @@ void FilterTimeFrameSliceABC::InitTask()
    fChannelMapSimple = &chmapSimpleInstance;
    #if 1 // check if init is suc
    std::cout << "\n[FilterTimeFrameSliceABC.icxx/InitTask] ChannelMapSimple init ok. # of channels: " << fChannelMapSimple->getNumberOfChannels() << std::endl;
+   LOG(INFO) << "ChannelMapSimple initialized. Number of channels: " << fChannelMapSimple->getNumberOfChannels();
    #endif
    //==============================
     
@@ -180,7 +181,7 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
    auto nTrig = lf.GetHeader()->numTrigs;
    TTT* lf_tdc_block = nullptr; // 実はlf.at(0)で初期化しても問題はないと思っているが...
    Filter::TrgTimeHeader* lf_tdc_header;
-   uint32_t lftdc4n;
+   lftdc4n = 0;
    #if dev_LF_parse
    std::cout << "line 169" << std::endl;
    #endif
@@ -240,8 +241,10 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
 
          doKeep = true;
       } else { //TF(slice)
-         doKeep = ProcessSlice(tf); //TOF判定関数
          lftdc4n = lf_tdc_block->UncheckedAt(idx_TFSLICE).time;
+         /*↓へ持って入る。*/
+         doKeep = ProcessSlice(tf); //TOF判定関数
+         
          #if dev_LF_parse
          std::cout << "\tlftdc4n: " << lftdc4n << std::endl;
          #endif

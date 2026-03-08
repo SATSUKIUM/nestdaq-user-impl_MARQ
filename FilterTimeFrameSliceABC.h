@@ -94,6 +94,7 @@ protected:
    std::vector<TTF> fTFs; // time frame
    TLF fLF; // logic filter
    std::vector<TLF> fLFs; // logic filter
+   uint32_t lftdc4n; // 4ns-unit TDC of the coincidence trigger of LogicFilter in the current slice (for High-level-filter)
    std::unique_ptr<Flt> flt = std::make_unique<Flt>();
    std::map<uint64_t, Flt::Wire_map> wireMap; 
 
