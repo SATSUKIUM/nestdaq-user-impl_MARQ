@@ -201,20 +201,20 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
 
    for (uint64_t ifrm = 0, nfrm = fTFs.size(); ifrm < nfrm; ++ifrm) {
       auto& tf = fTFs[ifrm];
-      idx_TFMETA = 0;
       bool doKeep = false;
 
       if (tf.GetHeader()->type == TimeFrame::META) { //TF(meta)
          lf = fLFs[idx_TFMETA];
+         #if dev_LF_parse
+         std::cout << "\t" << idx_TFMETA << "th TLF is assigned to lf" << std::endl;
+         #endif
          lf_tdc_block = lf.at(0); // ContainerFrame TLFにはLF TDC block(DataFrame TTT)が一つだけ入っている
          #if 1
          std::cout << "\tlength: " << lf_tdc_block->GetHeader()->length << std::endl;
          #endif
          idx_TFMETA++;
          idx_TFSLICE = 0; // reset slice index for the next meta frame
-         #if dev_LF_parse
-         std::cout << "\t" << idx_TFMETA << "th TLF is assigned to lf" << std::endl;
-         #endif
+
          // lf_tdc_header = lf_tdc_block->GetHeader();
          nTrig = lf.GetHeader()->numTrigs;
          #if dev_LF_parse
