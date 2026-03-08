@@ -21,6 +21,8 @@
 #include "FrameContainer.h"
 #include "Flt.cxx"
 
+#define dev_kldc_time_offset_check 1
+
 namespace chmap{
    class ChannelMap; // forward declaration
    class ChannelMapSimple; // forward declaration
@@ -108,6 +110,13 @@ protected:
 
    chmap::ChannelMap* fChannelMap {nullptr}; // FilterTimeFrameSliceABCのコンストラクタでは初期化されていないため、参照ではなくポインタで保持するとよい(と恩師が言っていました。)
    chmap::ChannelMapSimple* fChannelMapSimple {nullptr};
+
+   //==============================
+   // check for kldc time offset
+   #if dev_kldc_time_offset_check
+   std::ofstream outFile_kldc("/home/nestdaq/kashima/run/kldc_time_offset_check.txt", std::ios::app);
+   #endif
+   //==============================
    // std::string fLogLevelStr;
    // chmap::LogLevel fLogLevel; // kDEBUG, kINFO, kWARNING, kERROR
 };
