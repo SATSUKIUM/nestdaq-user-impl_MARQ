@@ -195,6 +195,7 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
 
    for (uint64_t ifrm = 0, nfrm = fTFs.size(); ifrm < nfrm; ++ifrm) {
       auto& tf = fTFs[ifrm];
+      idx_TFMETA = 0;
       bool doKeep = false;
 
       if (tf.GetHeader()->type == TimeFrame::META) { //TF(meta)
