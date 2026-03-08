@@ -190,6 +190,7 @@ foreach(lvar IN ITEMS
   FilterTimeFrameSliceBySomething;
   FilterTimeFrameSliceByTOF;
   FilterTimeFrameSliceByNothing;
+  FilterTimeFrameSliceByMultiplicity;
   InputRegister;
 #  AmQStrTdcDqm;
   Scaler;
