@@ -20,6 +20,7 @@
 #define DEBUG 0
 #define OF_DEBUG 0
 #define DEBUG_order_of_TDC 1
+#define dev_ip_ch 1
 // #define DEBUG_throughput_per_slice 1
 
 using nestdaq::FilterTimeFrameSliceByMultiplicity;
@@ -33,7 +34,36 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
 {
     // everything pass
     std::cout << "[FilterTimeFrameSliceByMultiplicity::ProcessSlice] lftdc4n * 4: " << lftdc4n * 4 << " ns" << std::endl;
-    return true;
+
+    auto tfheader = tf.GetHeader();
+    auto numSTF = tfheader->numSource;
+
+    uint32_t femId;
+    uint8_t ch;
+    for(auto& stf : tf){
+        auto stfheader = stf->GetHeader();
+        auto numHBF = stfheader->numMessages; // あとで個数確認。たぶん1つ。
+
+        TDC64H_V3::tdc64h tdc64_h;
+        TDC64L_V3::tdc64l tdc64_l;
+        uint32_t nTDC = 0;
+        
+        if(stfheader->femType == SubTimeFrame::TDC64L_V3){ // DCはlow resolution TDC
+            auto& hbf = stf->at(0);
+            nTDC = hbf->GetNumData();
+            for(uint32_t iTDC=0; iTDC<nTDC; ++iTDC){
+                TDC64L_V3::Unpack(hbf->UncheckedAt(iTDC), &tdc64_l);
+                femId = stfheader->femId;
+                ch = tdc64_l.ch;
+                #if dev_ip_ch
+                std::cout << "\t[FilterTimeFrameSliceByMultiplicity::ProcessSlice] femId: " << std::hex << femId << std::dec << " ch: " << static_cast<int>(ch) << std::endl;
+                #endif
+
+            }
+        }
+        
+    }
+    return false;
 } // FilterTimeFrameSliceByMultiplicity::ProcessSlice
 
 void addCustomOptions(bpo::options_description& options)
