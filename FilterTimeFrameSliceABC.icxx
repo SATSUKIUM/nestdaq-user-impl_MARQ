@@ -21,7 +21,7 @@
 
 #define DEBUG 0
 #define chmap_speedtest 0
-#define dev_LF_parse 1
+#define dev_LF_parse 0
 
 using nestdaq::FilterTimeFrameSliceABC;
 namespace bpo = boost::program_options;
@@ -79,8 +79,7 @@ void FilterTimeFrameSliceABC::InitTask()
    chmapSimpleInstance.initialize(chmapFile);
 
    fChannelMapSimple = &chmapSimpleInstance;
-   #if 1 // check if init is suc
-   std::cout << "\n[FilterTimeFrameSliceABC.icxx/InitTask] ChannelMapSimple init ok. # of channels: " << fChannelMapSimple->getNumberOfChannels() << std::endl;
+   #if 1 // check if init is successful
    LOG(INFO) << "ChannelMapSimple initialized. Number of channels: " << fChannelMapSimple->getNumberOfChannels();
    #endif
    //==============================
@@ -117,15 +116,11 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
    auto t2 = std::chrono::high_resolution_clock::now();
    #endif
 
-   #if 0
-   if (fDoCheck) {
-      LOG(info) << "ConditionalRun";
-   }
-   #endif
-
    ParseMessages(inParts);
-   #if 1
+   #if 0
+   #if dev_LF_parse
    std::cout << "\nParsed" << std::endl;
+   #endif
    // check number of parsed data
    int nTrig_tmp = 0;
    for(auto& lf : fLFs){// TLF from std::vector<TLF> fLFs; // logic filter
@@ -160,11 +155,6 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
 
    auto outdataptr = std::make_unique<std::vector<copyUnit>>();
    auto outdata = outdataptr.get();
-   /*
-   if (fDoCheck) {
-   LOG(info) << "num tf = " << fTFs.size();
-   }
-   */
 
    int numSlice = 0;
    int idx_TFMETA = 0; // for synchronization of TF and LF
@@ -172,8 +162,6 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
    TLF* lf = &fLFs[idx_TFMETA]; // TLF (ref: FrameContainer.h, LF header and LF TDC blocks)
    auto nTrig = lf->GetHeader()->numTrigs;
    TTT* lf_tdc_block = nullptr; // 実はlf.at(0)で初期化しても問題はないと思っているが...
-   Filter::TrgTimeHeader* lf_tdc_header;
-   lftdc4n = 0;
    
    /*
    以下のようなデータ構造でTFSから送られてくる。そのため、inPartsにはTF(meta)が4つある。それぞれにTLFが1つ存在している。それらはstd::vector<TLF> fLFsに格納されている。
@@ -206,30 +194,16 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
       if (tf.GetHeader()->type == TimeFrame::META) { //TF(meta)
          lf = &fLFs[idx_TFMETA];
          #if dev_LF_parse
-         std::cout << "\t" << idx_TFMETA << "th TLF is assigned to lf" << std::endl;
-         #endif
-         lf_tdc_block = lf->at(0); // ContainerFrame TLFにはLF TDC block(DataFrame TTT)が一つだけ入っている
-         #if 1
-         std::cout << "\tlength: " << lf_tdc_block->GetHeader()->length << std::endl;
+         std::cout << "\t[FilterTimeFrameSliceABC::ConditionalRun] " << idx_TFMETA << "th TLF is assigned to lf" << std::endl;
          #endif
          idx_TFMETA++;
          idx_TFSLICE = 0; // reset slice index for the next meta frame
 
-         // lf_tdc_header = lf_tdc_block->GetHeader();
-         nTrig = lf->GetHeader()->numTrigs;
+         lf_tdc_block = lf->at(0); // ContainerFrame TLFにはLF TDC block(DataFrame TTT)が一つだけ入っている
+
          #if dev_LF_parse
-         std::cout << "\t" << nTrig << " triggers are found in lf" << std::endl;
-         #endif
-         
-
-         #if 0
-         LOG(info) << " META information";
-         #endif
-
-         #if 0
-         {
-            LOG(info) << "TF(META) id : " << tf.GetHeader()->timeFrameId;
-         }
+         nTrig = lf->GetHeader()->numTrigs;
+         std::cout << "\t[FilterTimeFrameSliceABC::ConditionalRun] " << nTrig << " triggers are found in lf" << std::endl;
          #endif
 
          doKeep = true;
@@ -239,13 +213,10 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
          doKeep = ProcessSlice(tf); //TOF判定関数
          
          #if dev_LF_parse
-         std::cout << "\tlftdc4n: " << lftdc4n << std::endl;
+         std::cout << "\t[FilterTimeFrameSliceABC::ConditionalRun] lftdc4n: " << lftdc4n << std::endl;
          #endif
          
          idx_TFSLICE++;
-
-         // isSliceExist = 1;
-         numSlice++;
       }
       if (!doKeep) continue;
       tf.GetHeader()->length = tf.GetRealLength();
