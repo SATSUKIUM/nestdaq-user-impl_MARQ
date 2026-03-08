@@ -79,6 +79,9 @@ void FilterTimeFrameSliceABC::InitTask()
    chmapSimpleInstance.initialize(chmapFile);
 
    fChannelMapSimple = &chmapSimpleInstance;
+   #if 1 // check if init is suc
+   std::cout << "[FilterTimeFrameSliceABC.icxx/InitTask] ChannelMapSimple init ok. # of channels: " << fChannelMapSimple->getNumberOfChannels() << std::endl;
+   #endif
    //==============================
     
 }
