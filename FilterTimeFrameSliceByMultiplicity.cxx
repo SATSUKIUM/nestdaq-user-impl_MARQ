@@ -23,7 +23,8 @@
 #define DEBUG 0
 #define OF_DEBUG 0
 #define DEBUG_order_of_TDC 1
-#define dev_ip_ch 1
+#define dev_ip_ch 0
+#define dev_chmap_simple_print_info 0
 // #define DEBUG_throughput_per_slice 1
 
 using nestdaq::FilterTimeFrameSliceByMultiplicity;
@@ -36,7 +37,12 @@ FilterTimeFrameSliceByMultiplicity::FilterTimeFrameSliceByMultiplicity()
 bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
 {
     // everything pass
+    #if 0
     std::cout << "[FilterTimeFrameSliceByMultiplicity::ProcessSlice] lftdc4n * 4: " << lftdc4n * 4 << " ns" << std::endl;
+    #endif
+
+    uint32_t test_kldc_hits = 0;
+
 
     auto tfheader = tf.GetHeader();
     auto numSTF = tfheader->numSource;
@@ -75,7 +81,13 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                 #endif
                 detinfo = fChannelMapSimple->getDETItem( (femId >> 8) & 0xFF, (femId & 0xFF), ch);
                 if(detinfo != nullptr){
+                    #if dev_chmap_simple_print_info
                     fChannelMapSimple->printDETinfo(*detinfo);
+                    #endif
+                    if(detinfo->name == 0x1263289411) // 0x1263289411 in char: KLDC
+                    {
+                        test_kldc_hits++;
+                    }
                 }
 
 
@@ -83,6 +95,9 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
         }
         
     }
+    #if 1
+    std::cout << "[FilterTimeFrameSliceByMultiplicity::ProcessSlice] test_kldc_hits: " << test_kldc_hits << std::endl;
+    #endif
     return false;
 } // FilterTimeFrameSliceByMultiplicity::ProcessSlice
 
