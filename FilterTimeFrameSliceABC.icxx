@@ -140,7 +140,7 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
       int i_lftdc_block = 0;
       for(auto& lftdc_block : lf){
          #if dev_LF_parse
-         std::cout << "\tLFTDC_block " << i_lftdc_block++ << std::endl;
+         std::cout << "\tLFTDC_block " << i_lftdc_block << std::endl;
          #endif
          i_lftdc_block++;
          for(uint32_t iTrig=0; iTrig<lf.GetHeader()->numTrigs; ++iTrig){
@@ -206,13 +206,16 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
 
       if (tf.GetHeader()->type == TimeFrame::META) { //TF(meta)
          lf = fLFs[idx_TFMETA];
+         lf_tdc_block = lf.at(0); // ContainerFrame TLFにはLF TDC block(DataFrame TTT)が一つだけ入っている
+         #if 1
+         std::cout << "\tlength: " << lf_tdc_block->GetHeader()->length << std::endl;
+         #endif
          idx_TFMETA++;
          idx_TFSLICE = 0; // reset slice index for the next meta frame
          #if dev_LF_parse
          std::cout << "\t" << idx_TFMETA << "th TLF is assigned to lf" << std::endl;
          #endif
-         lf_tdc_block = lf.at(0); // ContainerFrame TLFにはLF TDC block(DataFrame TTT)が一つだけ入っている
-         lf_tdc_header = lf_tdc_block->GetHeader();
+         // lf_tdc_header = lf_tdc_block->GetHeader();
          nTrig = lf.GetHeader()->numTrigs;
          #if dev_LF_parse
          std::cout << "\t" << nTrig << " triggers are found in lf" << std::endl;
