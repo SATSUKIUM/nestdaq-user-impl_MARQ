@@ -169,8 +169,8 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
    int numSlice = 0;
    int idx_TFMETA = 0; // for synchronization of TF and LF
    uint64_t idx_TFSLICE = 0; // for synchronization of TF and LF
-   TLF& lf = fLFs[idx_TFMETA]; // TLF (ref: FrameContainer.h, LF header and LF TDC blocks)
-   auto nTrig = lf.GetHeader()->numTrigs;
+   TLF* lf = &fLFs[idx_TFMETA]; // TLF (ref: FrameContainer.h, LF header and LF TDC blocks)
+   auto nTrig = lf->GetHeader()->numTrigs;
    TTT* lf_tdc_block = nullptr; // 実はlf.at(0)で初期化しても問題はないと思っているが...
    Filter::TrgTimeHeader* lf_tdc_header;
    lftdc4n = 0;
@@ -204,11 +204,11 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
       bool doKeep = false;
 
       if (tf.GetHeader()->type == TimeFrame::META) { //TF(meta)
-         lf = fLFs[idx_TFMETA];
+         lf = &fLFs[idx_TFMETA];
          #if dev_LF_parse
          std::cout << "\t" << idx_TFMETA << "th TLF is assigned to lf" << std::endl;
          #endif
-         lf_tdc_block = lf.at(0); // ContainerFrame TLFにはLF TDC block(DataFrame TTT)が一つだけ入っている
+         lf_tdc_block = lf->at(0); // ContainerFrame TLFにはLF TDC block(DataFrame TTT)が一つだけ入っている
          #if 1
          std::cout << "\tlength: " << lf_tdc_block->GetHeader()->length << std::endl;
          #endif
@@ -216,7 +216,7 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
          idx_TFSLICE = 0; // reset slice index for the next meta frame
 
          // lf_tdc_header = lf_tdc_block->GetHeader();
-         nTrig = lf.GetHeader()->numTrigs;
+         nTrig = lf->GetHeader()->numTrigs;
          #if dev_LF_parse
          std::cout << "\t" << nTrig << " triggers are found in lf" << std::endl;
          #endif
