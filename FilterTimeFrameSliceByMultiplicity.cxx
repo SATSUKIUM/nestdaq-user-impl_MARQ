@@ -41,7 +41,8 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
     std::cout << "[FilterTimeFrameSliceByMultiplicity::ProcessSlice] lftdc4n * 4: " << lftdc4n * 4 << " ns" << std::endl;
     #endif
 
-    uint32_t test_kldc_hits = 0;
+    uint32_t test_kldc_hits_before_coin = 0;
+    uint32_t test_kldc_hits_after_coin = 0;
 
 
     auto tfheader = tf.GetHeader();
@@ -69,7 +70,7 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                     continue;
                 }
                 if(tdc64_l.tdc < lftdc4n * 4){
-                    continue; // that tdc has no do with the coincidence trigger of LF
+                    // continue; // that tdc has no do with the coincidence trigger of LF
                 }
                 #if dev_ip_ch
                 std::cout << "\t[FilterTimeFrameSliceByMultiplicity::ProcessSlice] femId: " << std::hex << femId << std::dec << " ch: " << static_cast<int>(ch) << std::endl;
@@ -86,7 +87,11 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                     #endif
                     if(detinfo->name == 0x4B4C4443) // 0x4B4C4443 in char: KLDC
                     {
-                        test_kldc_hits++;
+                        if(tdc64_l.tdc < lftdc4n * 4){
+                            test_kldc_hits_before_coin++;
+                        } else {
+                            test_kldc_hits_after_coin++;
+                        }
                     }
                 }
 
@@ -96,7 +101,8 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
         
     }
     #if 1
-    std::cout << "[FilterTimeFrameSliceByMultiplicity::ProcessSlice] test_kldc_hits: " << test_kldc_hits << std::endl;
+    std::cout << "[FilterTimeFrameSliceByMultiplicity::ProcessSlice] test_kldc_hits_before_coin: " << test_kldc_hits_before_coin << std::endl;
+    std::cout << "[FilterTimeFrameSliceByMultiplicity::ProcessSlice] test_kldc_hits_after_coin: " << test_kldc_hits_after_coin << std::endl;
     #endif
     return false;
 } // FilterTimeFrameSliceByMultiplicity::ProcessSlice
