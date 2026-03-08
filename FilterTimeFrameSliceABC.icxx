@@ -16,6 +16,8 @@
 #include <chrono> //処理時間計測用
 
 #include <channel_map.hpp>
+#include <channel_map_simple.hpp>
+#include <channel_map_simple_item.hpp>
 
 #define DEBUG 0
 #define chmap_speedtest 0
