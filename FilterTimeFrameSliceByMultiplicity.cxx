@@ -120,7 +120,7 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                                 outFile_kldc2_U << " " << tdc64_l.tdc;
                             }
                         }
-                        else if(detinfo->plane == 0x5570) // "Up"
+                        else if(detinfo->plane == 0x5550) // "Up"
                         {
                             if(detinfo->segment == 1){
                                 numKLDC1hits_Up++;
@@ -131,7 +131,7 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                                 outFile_kldc2_Up << " " << tdc64_l.tdc;
                             }
                         }
-                        else if(detinfo->plane == 0x5670) // "Vp"
+                        else if(detinfo->plane == 0x5650) // "Vp"
                         {
                             if(detinfo->segment == 1){
                                 numKLDC1hits_Vp++;
