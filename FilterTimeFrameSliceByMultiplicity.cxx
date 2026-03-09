@@ -54,6 +54,14 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
     uint32_t test_kldc_hits_before_coin = 0;
     uint32_t test_kldc_hits_after_coin = 0;
     uint32_t numKLDC1hits_U, numKLDC1hits_Up, numKLDC1hits_Vp, numKLDC1hits_V, numKLDC2hits_U, numKLDC2hits_Up, numKLDC2hits_Vp, numKLDC2hits_V;
+    numKLDC1hits_U = 0;
+    numKLDC1hits_Up = 0;
+    numKLDC1hits_Vp = 0;
+    numKLDC1hits_V = 0;
+    numKLDC2hits_U = 0;
+    numKLDC2hits_Up = 0;
+    numKLDC2hits_Vp = 0;
+    numKLDC2hits_V = 0;
 
 
     auto tfheader = tf.GetHeader();
