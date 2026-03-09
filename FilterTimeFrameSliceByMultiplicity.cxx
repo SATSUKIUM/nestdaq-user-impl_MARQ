@@ -62,6 +62,7 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
     numKLDC2hits_Up = 0;
     numKLDC2hits_Vp = 0;
     numKLDC2hits_V = 0;
+    uint32_t numUTOFLefthits = 0;
 
 
     auto tfheader = tf.GetHeader();
@@ -77,6 +78,21 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
         TDC64H_V3::tdc64 tdc64_h;
         TDC64L_V3::tdc64 tdc64_l;
         uint32_t nTDC = 0;
+        if(stfheader->femType == SubTimeFrame::TDC64H_V3){ // reference UTOF left
+            auto& hbf = stf->at(0);
+            nTDC = hbf->GetNumData();
+            for(uint32_t iTDC=0; iTDC<nTDC; ++iTDC){
+                TDC64H_V3::Unpack(hbf->UncheckedAt(iTDC), &tdc64_h);
+                femId = stfheader->femId;
+                ch = tdc64_h.ch;
+                if(ch > 255){ // skip overflow data
+                    continue;
+                }
+                if(femId == 0xc0a802a9 && ch == 8){ // UTOF left
+                    numUTOFLefthits++;
+                }
+            }
+        }
         
         if(stfheader->femType == SubTimeFrame::TDC64L_V3){ // DCはlow resolution TDC
             auto& hbf = stf->at(0);
@@ -216,7 +232,7 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
         outFile_kldc2_V << std::endl;
     }
     // std::cout << "[FilterTimeFrameSliceByMultiplicity::ProcessSlice] # of KLDC hits: \n\t" << "U1 :" << std::setfill(' ') << std::setw(5) << numKLDC1hits_U << ", U2: " << std::setfill(' ') << std::setw(5) << numKLDC2hits_U << ", Up1: " << std::setfill(' ') << std::setw(5) << numKLDC1hits_Up << ", Up2: " << std::setfill(' ') << std::setw(5) << numKLDC2hits_Up << ", Vp1: " << std::setfill(' ') << std::setw(5) << numKLDC1hits_Vp << ", Vp2: " << std::setfill(' ') << std::setw(5) << numKLDC2hits_Vp << ", V1: " << std::setfill(' ') << std::setw(5) << numKLDC1hits_V << ", V2: " << std::setfill(' ') << std::setw(5) << numKLDC2hits_V  << std::endl;
-    std::cout << "\t" << "U1 :" << std::setfill(' ') << std::setw(5) << numKLDC1hits_U << ", U2: " << std::setfill(' ') << std::setw(5) << numKLDC2hits_U << ", Up1: " << std::setfill(' ') << std::setw(5) << numKLDC1hits_Up << ", Up2: " << std::setfill(' ') << std::setw(5) << numKLDC2hits_Up << ", Vp1: " << std::setfill(' ') << std::setw(5) << numKLDC1hits_Vp << ", Vp2: " << std::setfill(' ') << std::setw(5) << numKLDC2hits_Vp << ", V1: " << std::setfill(' ') << std::setw(5) << numKLDC1hits_V << ", V2: " << std::setfill(' ') << std::setw(5) << numKLDC2hits_V  << std::endl;
+    std::cout << "UTOF left: " << numUTOFLefthits << "\t" << " U1 :" << std::setfill(' ') << std::setw(5) << numKLDC1hits_U << ", U2: " << std::setfill(' ') << std::setw(5) << numKLDC2hits_U << ", Up1: " << std::setfill(' ') << std::setw(5) << numKLDC1hits_Up << ", Up2: " << std::setfill(' ') << std::setw(5) << numKLDC2hits_Up << ", Vp1: " << std::setfill(' ') << std::setw(5) << numKLDC1hits_Vp << ", Vp2: " << std::setfill(' ') << std::setw(5) << numKLDC2hits_Vp << ", V1: " << std::setfill(' ') << std::setw(5) << numKLDC1hits_V << ", V2: " << std::setfill(' ') << std::setw(5) << numKLDC2hits_V  << std::endl;
     #endif
     numKLDC1hits_U = 0;
     numKLDC1hits_Up = 0;
