@@ -106,7 +106,7 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                     #endif
                     if(detinfo->name == 0x4B4C4443) // 0x4B4C4443 in char: KLDC
                     {
-                        detinfo->decode();
+                        // detinfo->decode();
                         #if 1
 
                         if(detinfo->plane == 0x5520) // "U "
@@ -215,7 +215,7 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
     else{
         outFile_kldc2_V << std::endl;
     }
-    std::cout << "[FilterTimeFrameSliceByMultiplicity::ProcessSlice] # of KLDC hits: \n\t" << "KLDC1_U: " << std::setfill(' ') << std::setw(5) << numKLDC1hits_U << ", KLDC1_Up: " << std::setfill(' ') << std::setw(5) << numKLDC1hits_Up << ", KLDC1_Vp: " << std::setfill(' ') << std::setw(5) << numKLDC1hits_Vp << ", KLDC1_V: " << std::setfill(' ') << std::setw(5) << numKLDC1hits_V << "\n\t" << "KLDC2_U: " << std::setfill(' ') << std::setw(5) << numKLDC2hits_U << ", KLDC2_Up: " << std::setfill(' ') << std::setw(5) << numKLDC2hits_Up << ", KLDC2_Vp: " << std::setfill(' ') << std::setw(5) << numKLDC2hits_Vp << ", KLDC2_V: " << std::setfill(' ') << std::setw(5) << numKLDC2hits_V  << std::endl;
+    std::cout << "[FilterTimeFrameSliceByMultiplicity::ProcessSlice] # of KLDC hits: \n\t" << "U1 :" << std::setfill(' ') << std::setw(5) << numKLDC1hits_U << ", U2: " << std::setfill(' ') << std::setw(5) << numKLDC2hits_U << ", Up1: " << std::setfill(' ') << std::setw(5) << numKLDC1hits_Up << ", Up2: " << std::setfill(' ') << std::setw(5) << numKLDC2hits_Up << ", Vp1: " << std::setfill(' ') << std::setw(5) << numKLDC1hits_Vp << ", Vp2: " << std::setfill(' ') << std::setw(5) << numKLDC2hits_Vp << ", V1: " << std::setfill(' ') << std::setw(5) << numKLDC1hits_V << ", V2: " << std::setfill(' ') << std::setw(5) << numKLDC2hits_V  << std::endl;
     #endif
     numKLDC1hits_U = 0;
     numKLDC1hits_Up = 0;
