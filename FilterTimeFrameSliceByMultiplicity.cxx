@@ -161,26 +161,50 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
     if(numKLDC1hits_U == 0){
         outFile_kldc1_U << " -1";
     }
+    else{
+        outFile_kldc1_U << std::endl;
+    }
     if(numKLDC2hits_U == 0){
         outFile_kldc2_U << " -1";
+    }
+    else{
+        outFile_kldc2_U << std::endl;
     }
     if(numKLDC1hits_Up == 0){
         outFile_kldc1_Up << " -1";
     }
+    else{
+        outFile_kldc1_Up << std::endl;
+    }
     if(numKLDC2hits_Up == 0){
         outFile_kldc2_Up << " -1";
+    }
+    else{
+        outFile_kldc2_Up << std::endl;
     }
     if(numKLDC1hits_Vp == 0){
         outFile_kldc1_Vp << " -1";
     }
+    else{
+        outFile_kldc1_Vp << std::endl;
+    }
     if(numKLDC2hits_Vp == 0){
         outFile_kldc2_Vp << " -1";
+    }
+    else{
+        outFile_kldc2_Vp << std::endl;
     }
     if(numKLDC1hits_V == 0){
         outFile_kldc1_V << " -1";
     }
+    else{
+        outFile_kldc1_V << std::endl;
+    }
     if(numKLDC2hits_V == 0){
         outFile_kldc2_V << " -1";
+    }
+    else{
+        outFile_kldc2_V << std::endl;
     }
     #endif
     numKLDC1hits_U = 0;
