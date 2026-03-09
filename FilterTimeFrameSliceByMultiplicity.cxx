@@ -116,6 +116,9 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
     if(numKLDChits == 0){
         outFile_kldc << " -1" << std::endl; // 区切りのために-1を書き込む
     }
+    else{
+        outFile_kldc << std::endl;
+    }
     #endif
     return false;
 } // FilterTimeFrameSliceByMultiplicity::ProcessSlice
