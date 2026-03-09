@@ -87,10 +87,14 @@ void FilterTimeFrameSliceABC::InitTask()
    //==============================
 
    #if dev_kldc_time_offset_check
-   outFile_kldc_U.open("/home/nestdaq/kashima/run/kldc_u.txt", std::ios::app);
-   outFile_kldc_Up.open("/home/nestdaq/kashima/run/kldc_up.txt", std::ios::app);
-   outFile_kldc_Vp.open("/home/nestdaq/kashima/run/kldc_vp.txt", std::ios::app);
-   outFile_kldc_V.open("/home/nestdaq/kashima/run/kldc_v.txt", std::ios::app);
+   outFile_kldc1_U.open("/home/nestdaq/kashima/run/kldc_u.txt", std::ios::app);
+   outFile_kldc1_Up.open("/home/nestdaq/kashima/run/kldc_up.txt", std::ios::app);
+   outFile_kldc1_Vp.open("/home/nestdaq/kashima/run/kldc_vp.txt", std::ios::app);
+   outFile_kldc1_V.open("/home/nestdaq/kashima/run/kldc_v.txt", std::ios::app);
+   outFile_kldc2_U.open("/home/nestdaq/kashima/run/kldc_u.txt", std::ios::app);
+   outFile_kldc2_Up.open("/home/nestdaq/kashima/run/kldc_up.txt", std::ios::app);
+   outFile_kldc2_Vp.open("/home/nestdaq/kashima/run/kldc_vp.txt", std::ios::app);
+   outFile_kldc2_V.open("/home/nestdaq/kashima/run/kldc_v.txt", std::ios::app);
    #endif
     
 }

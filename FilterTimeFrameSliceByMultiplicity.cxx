@@ -41,12 +41,19 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
     std::cout << "[FilterTimeFrameSliceByMultiplicity::ProcessSlice] lftdc4n * 4: " << lftdc4n * 4 << " ns" << std::endl;
     #endif
     #if 1
-    outFile_kldc << lftdc4n * 4;
+    outFile_kldc1_U << lftdc4n * 4 << std::endl;
+    outFile_kldc1_Up << lftdc4n * 4 << std::endl;
+    outFile_kldc1_Vp << lftdc4n * 4 << std::endl;
+    outFile_kldc1_V << lftdc4n * 4 << std::endl;
+    outFile_kldc2_U << lftdc4n * 4 << std::endl;
+    outFile_kldc2_Up << lftdc4n * 4 << std::endl;
+    outFile_kldc2_Vp << lftdc4n * 4 << std::endl;
+    outFile_kldc2_V << lftdc4n * 4 << std::endl;
     #endif
 
     uint32_t test_kldc_hits_before_coin = 0;
     uint32_t test_kldc_hits_after_coin = 0;
-    uint32_t numKLDChits = 0;
+    uint32_t numKLDC1hits_U, numKLDC1hits_Up, numKLDC1hits_Vp, numKLDC1hits_V, numKLDC2hits_U, numKLDC2hits_Up, numKLDC2hits_Vp, numKLDC2hits_V;
 
 
     auto tfheader = tf.GetHeader();
@@ -91,23 +98,51 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                     #endif
                     if(detinfo->name == 0x4B4C4443) // 0x4B4C4443 in char: KLDC
                     {
-                        numKLDChits++;
                         #if 1
+
                         if(detinfo->plane == 0x5520) // U
                         {
-                            outFile_kldc_U << " " << tdc64_l.tdc;
+                            if(detinfo->segment == 1){
+                                numKLDC1hits_U++;
+                                outFile_kldc1_U << " " << tdc64_l.tdc;
+                            }
+                            else if(detinfo->segment == 2){
+                                numKLDC2hits_U++;
+                                outFile_kldc2_U << " " << tdc64_l.tdc;
+                            }
                         }
                         else if(detinfo->plane == 0x5570) // Up
                         {
-                            outFile_kldc_Up << " " << tdc64_l.tdc;
+                            if(detinfo->segment == 1){
+                                numKLDC1hits_Up++;
+                                outFile_kldc1_Up << " " << tdc64_l.tdc;
+                            }
+                            else if(detinfo->segment == 2){
+                                numKLDC2hits_Up++;
+                                outFile_kldc2_Up << " " << tdc64_l.tdc;
+                            }
                         }
                         else if(detinfo->plane == 0x5670) // Vp
                         {
-                            outFile_kldc_Vp << " " << tdc64_l.tdc;
+                            if(detinfo->segment == 1){
+                                numKLDC1hits_Vp++;
+                                outFile_kldc1_Vp << " " << tdc64_l.tdc;
+                            }
+                            else if(detinfo->segment == 2){
+                                numKLDC2hits_Vp++;
+                                outFile_kldc2_Vp << " " << tdc64_l.tdc;
+                            }
                         }
                         else if(detinfo->plane == 0x5620) // V
                         {
-                            outFile_kldc_V << " " << tdc64_l.tdc;
+                            if(detinfo->segment == 1){
+                                numKLDC1hits_V++;
+                                outFile_kldc1_V << " " << tdc64_l.tdc;
+                            }
+                            else if(detinfo->segment == 2){
+                                numKLDC2hits_V++;
+                                outFile_kldc2_V << " " << tdc64_l.tdc;
+                            }
                         }
                         #endif
                     }
@@ -122,12 +157,30 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
     std::cout << "[FilterTimeFrameSliceByMultiplicity::ProcessSlice] # of KLDC hits(around coincidence): \n\t" << "before: " << std::setfill(' ') << std::setw(5) << test_kldc_hits_before_coin << ", after: " << std::setfill(' ') << std::setw(5) << test_kldc_hits_after_coin << std::endl;
     #endif
     #if 1
-    std::cout << "[FilterTimeFrameSliceByMultiplicity::ProcessSlice] # of KLDC hits: " << numKLDChits << std::endl;
-    if(numKLDChits == 0){
-        outFile_kldc << " -1" << std::endl; // 区切りのために-1を書き込む
+    // std::cout << "[FilterTimeFrameSliceByMultiplicity::ProcessSlice] # of KLDC hits: " << numKLDChits << std::endl;
+    if(numKLDC1hits_U == 0){
+        outFile_kldc1_U << " -1";
     }
-    else{
-        outFile_kldc << std::endl;
+    if(numKLDC2hits_U == 0){
+        outFile_kldc2_U << " -1";
+    }
+    if(numKLDC1hits_Up == 0){
+        outFile_kldc1_Up << " -1";
+    }
+    if(numKLDC2hits_Up == 0){
+        outFile_kldc2_Up << " -1";
+    }
+    if(numKLDC1hits_Vp == 0){
+        outFile_kldc1_Vp << " -1";
+    }
+    if(numKLDC2hits_Vp == 0){
+        outFile_kldc2_Vp << " -1";
+    }
+    if(numKLDC1hits_V == 0){
+        outFile_kldc1_V << " -1";
+    }
+    if(numKLDC2hits_V == 0){
+        outFile_kldc2_V << " -1";
     }
     #endif
     return false;
