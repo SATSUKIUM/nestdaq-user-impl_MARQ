@@ -112,6 +112,7 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
     std::cout << "[FilterTimeFrameSliceByMultiplicity::ProcessSlice] # of KLDC hits(around coincidence): \n\t" << "before: " << std::setfill(' ') << std::setw(5) << test_kldc_hits_before_coin << ", after: " << std::setfill(' ') << std::setw(5) << test_kldc_hits_after_coin << std::endl;
     #endif
     #if 1
+    std::cout << "[FilterTimeFrameSliceByMultiplicity::ProcessSlice] # of KLDC hits: " << numKLDChits << std::endl;
     if(numKLDChits == 0){
         outFile_kldc << " -1" << std::endl; // 区切りのために-1を書き込む
     }
