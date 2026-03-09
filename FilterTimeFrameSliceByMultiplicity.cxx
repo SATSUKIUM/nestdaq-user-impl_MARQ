@@ -106,6 +106,7 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                     #endif
                     if(detinfo->name == 0x4B4C4443) // 0x4B4C4443 in char: KLDC
                     {
+                        detinfo->decode();
                         #if 1
 
                         if(detinfo->plane == 0x5520) // "U "
