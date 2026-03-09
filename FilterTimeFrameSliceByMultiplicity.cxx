@@ -206,6 +206,7 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
     else{
         outFile_kldc2_V << std::endl;
     }
+    std::cout << "[FilterTimeFrameSliceByMultiplicity::ProcessSlice] # of KLDC hits: \n\t" << "KLDC1_U: " << std::setfill(' ') << std::setw(5) << numKLDC1hits_U << ", KLDC1_Up: " << std::setfill(' ') << std::setw(5) << numKLDC1hits_Up << ", KLDC1_Vp: " << std::setfill(' ') << std::setw(5) << numKLDC1hits_Vp << ", KLDC1_V: " << std::setfill(' ') << std::setw(5) << numKLDC1hits_V << "\n\t" << "KLDC2_U: " << std::setfill(' ') << std::setw(5) << numKLDC2hits_U << ", KLDC2_Up: " << std::setfill(' ') << std::setw(5) << numKLDC2hits_Up << ", KLDC2_Vp: " << std::setfill(' ') << std::setw(5) << numKLDC2hits_Vp << ", KLDC2_V: " << std::setfill(' ') << std::setw(5) << numKLDC2hits_V  << std::endl;
     #endif
     numKLDC1hits_U = 0;
     numKLDC1hits_Up = 0;
