@@ -183,6 +183,14 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
         outFile_kldc2_V << " -1";
     }
     #endif
+    numKLDC1hits_U = 0;
+    numKLDC1hits_Up = 0;
+    numKLDC1hits_Vp = 0;
+    numKLDC1hits_V = 0;
+    numKLDC2hits_U = 0;
+    numKLDC2hits_Up = 0;
+    numKLDC2hits_Vp = 0;
+    numKLDC2hits_V = 0;
     return false;
 } // FilterTimeFrameSliceByMultiplicity::ProcessSlice
 
