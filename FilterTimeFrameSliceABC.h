@@ -114,7 +114,10 @@ protected:
    //==============================
    // check for kldc time offset
    #if dev_kldc_time_offset_check
-   std::ofstream outFile_kldc; // init in cxx
+   std::ofstream outFile_kldc_U; // init in cxx
+   std::ofstream outFile_kldc_Up; // init in cxx
+   std::ofstream outFile_kldc_Vp; // init in cxx
+   std::ofstream outFile_kldc_V; // init in cxx
    #endif
    //==============================
    // std::string fLogLevelStr;

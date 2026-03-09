@@ -92,13 +92,23 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                     if(detinfo->name == 0x4B4C4443) // 0x4B4C4443 in char: KLDC
                     {
                         numKLDChits++;
-                        // if(tdc64_l.tdc < lftdc4n * 4){
-                        //     test_kldc_hits_before_coin++;
-                        // } else {
-                        //     test_kldc_hits_after_coin++;
-                        // }
                         #if 1
-                        outFile_kldc << " " << tdc64_l.tdc;
+                        if(detinfo->plane == 0x5520) // U
+                        {
+                            outFile_kldc_U << " " << tdc64_l.tdc;
+                        }
+                        else if(detinfo->plane == 0x5570) // Up
+                        {
+                            outFile_kldc_Up << " " << tdc64_l.tdc;
+                        }
+                        else if(detinfo->plane == 0x5670) // Vp
+                        {
+                            outFile_kldc_Vp << " " << tdc64_l.tdc;
+                        }
+                        else if(detinfo->plane == 0x5620) // V
+                        {
+                            outFile_kldc_V << " " << tdc64_l.tdc;
+                        }
                         #endif
                     }
                 }
