@@ -206,31 +206,32 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
     } // for each STF in TF
 
     #if dev_kldc_firsthit_check
-    std::cout << "KLDC1 U hits: ";
+    std::cout << "\nIn Slice" << std::endl;
+    std::cout << "KLDC1 U hits:";
     for(int iWire=0; iWire<256; ++iWire){
         if(isExistHit_KLDC1_U[iWire]){
-            std::cout << iWire;
+            std::cout << " " << iWire;
         }
     }
     std::cout << std::endl;
-    std::cout << "KLDC1 V hits: ";
+    std::cout << "KLDC1 V hits:";
     for(int iWire=0; iWire<256; ++iWire){
         if(isExistHit_KLDC1_V[iWire]){
-            std::cout << iWire;
+            std::cout << " " << iWire;
         }
     }
     std::cout << std::endl;
-    std::cout << "KLDC2 U hits: ";
+    std::cout << "KLDC2 U hits:";
     for(int iWire=0; iWire<256; ++iWire){
         if(isExistHit_KLDC2_U[iWire]){
-            std::cout << iWire;
+            std::cout << " " << iWire;
         }
     }
     std::cout << std::endl;
-    std::cout << "KLDC2 V hits: ";
+    std::cout << "KLDC2 V hits:";
     for(int iWire=0; iWire<256; ++iWire){
         if(isExistHit_KLDC2_V[iWire]){
-            std::cout << iWire;
+            std::cout << " " << iWire;
         }
     }
     std::cout << std::endl;
