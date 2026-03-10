@@ -390,7 +390,7 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
     printClusters(clusters_KLDC1_U);
     std::cout << "KLDC2 U clusters:" << std::endl;
     printClusters(clusters_KLDC2_U);
-    std::count << "\nfor V layers" << std::endl;
+    std::cout << "\nfor V layers" << std::endl;
     std::cout << "KLDC1 V clusters:" << std::endl;
     printClusters(clusters_KLDC1_V);
     std::cout << "KLDC2 V clusters:" << std::endl;
