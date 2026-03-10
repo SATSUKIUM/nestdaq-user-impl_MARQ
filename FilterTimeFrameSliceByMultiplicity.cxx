@@ -26,6 +26,7 @@
 #define dev_ip_ch 0
 #define dev_chmap_simple_print_info 0
 #define dev_kldc_fileout 0
+#define dev_kldc_debug 1
 // #define DEBUG_throughput_per_slice 1
 
 using nestdaq::FilterTimeFrameSliceByMultiplicity;
@@ -150,6 +151,9 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                                 numKLDC1hits_U++;
                                 outFile_kldc1_U << " " << tdc64_l.tdc;
                                 #endif
+                                #if dev_kldc_debug
+                                std::cout << "KLDC1 U" << std::endl;
+                                #endif
                                 if(isFirstHit_KLDC1_U[detinfo->channel] == false){
                                     firstHit_KLDC1_U[detinfo->channel] = tdc64_l.tdc;
                                     isFirstHit_KLDC1_U[detinfo->channel] = true;
@@ -159,6 +163,9 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                                 #if dev_kldc_fileout
                                 numKLDC2hits_U++;
                                 outFile_kldc2_U << " " << tdc64_l.tdc;
+                                #endif
+                                #if dev_kldc_debug
+                                std::cout << "KLDC2 U" << std::endl;
                                 #endif
                                 if(isFirstHit_KLDC2_U[detinfo->channel] == false){
                                     firstHit_KLDC2_U[detinfo->channel] = tdc64_l.tdc;
@@ -173,6 +180,9 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                                 numKLDC1hits_Up++;
                                 outFile_kldc1_Up << " " << tdc64_l.tdc;
                                 #endif
+                                #if dev_kldc_debug
+                                std::cout << "KLDC1 Up" << std::endl;
+                                #endif
                                 if(isFirstHit_KLDC1_Up[detinfo->channel] == false){
                                     firstHit_KLDC1_Up[detinfo->channel] = tdc64_l.tdc;
                                     isFirstHit_KLDC1_Up[detinfo->channel] = true;
@@ -182,6 +192,9 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                                 #if dev_kldc_fileout
                                 numKLDC2hits_Up++;
                                 outFile_kldc2_Up << " " << tdc64_l.tdc;
+                                #endif
+                                #if dev_kldc_debug
+                                std::cout << "KLDC2 Up" << std::endl;
                                 #endif
                                 if(isFirstHit_KLDC2_Up[detinfo->channel] == false){
                                     firstHit_KLDC2_Up[detinfo->channel] = tdc64_l.tdc;
@@ -196,6 +209,9 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                                 numKLDC1hits_Vp++;
                                 outFile_kldc1_Vp << " " << tdc64_l.tdc;
                                 #endif
+                                #if dev_kldc_debug
+                                std::cout << "KLDC1 Vp" << std::endl;
+                                #endif
                                 if(isFirstHit_KLDC1_Vp[detinfo->channel] == false){
                                     firstHit_KLDC1_Vp[detinfo->channel] = tdc64_l.tdc;
                                     isFirstHit_KLDC1_Vp[detinfo->channel] = true;
@@ -205,6 +221,9 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                                 #if dev_kldc_fileout
                                 numKLDC2hits_Vp++;
                                 outFile_kldc2_Vp << " " << tdc64_l.tdc;
+                                #endif
+                                #if dev_kldc_debug
+                                std::cout << "KLDC2 Vp" << std::endl;
                                 #endif
                                 if(isFirstHit_KLDC2_Vp[detinfo->channel] == false){
                                     firstHit_KLDC2_Vp[detinfo->channel] = tdc64_l.tdc;
@@ -219,6 +238,9 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                                 numKLDC1hits_V++;
                                 outFile_kldc1_V << " " << tdc64_l.tdc;
                                 #endif
+                                #if dev_kldc_debug
+                                std::cout << "KLDC1 V" << std::endl;
+                                #endif
                                 if(isFirstHit_KLDC1_V[detinfo->channel] == false){
                                     firstHit_KLDC1_V[detinfo->channel] = tdc64_l.tdc;
                                     isFirstHit_KLDC1_V[detinfo->channel] = true;
@@ -228,6 +250,9 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                                 #if dev_kldc_fileout
                                 numKLDC2hits_V++;
                                 outFile_kldc2_V << " " << tdc64_l.tdc;
+                                #endif
+                                #if dev_kldc_debug
+                                std::cout << "KLDC2 V" << std::endl;
                                 #endif
                                 if(isFirstHit_KLDC2_V[detinfo->channel] == false){
                                     firstHit_KLDC2_V[detinfo->channel] = tdc64_l.tdc;
