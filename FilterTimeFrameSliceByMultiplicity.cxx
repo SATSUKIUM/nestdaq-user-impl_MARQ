@@ -317,8 +317,7 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
     }
     #endif
 
-    #if 1
-
+    #if 0
     std::cout << "\nIn Slice" << std::endl;
     std::cout << "\tNumber of clusters: " << clusters.size() << std::endl;
     for(const auto& cluster : clusters){
@@ -350,6 +349,19 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
             << ", wire center: " << wireCenter
             << ", TDC stddev: " << stdTdc
             << std::endl;
+    }
+    #endif
+
+    #if 1
+    std::cout << "\nIn Slice" << std::endl;
+    std::cout << "\tNumber of clusters: " << clusters.size() << std::
+    for(const auto& cluster : clusters){
+        int N = cluster.sizeCluster;
+        std::cout << "\t\twires: ";
+        for(int i=0; i<N; ++i){
+            std::cout << static_cast<int>(std::get<0>(cluster.hits[i])) << " ";
+        }
+        std::cout << std::endl;
     }
     #endif
 
