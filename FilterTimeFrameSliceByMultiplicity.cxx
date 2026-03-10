@@ -39,6 +39,53 @@ FilterTimeFrameSliceByMultiplicity::FilterTimeFrameSliceByMultiplicity()
 {
 }
 
+std::vector<Cluster> FilterTimeFrameSliceByMultiplicity::findClusters(const bool isExistHit[256], const uint32_t firstHit[256], int minClusterSize)
+{
+     int sizeCluster = 0;
+     std::vector<Cluster> clusters;
+     Cluster cluster; // user-defined struct to store cluster info
+     for(int iWire=0; iWire<256; ++iWire){
+         if(isExistHit[iWire]){
+             sizeCluster++;
+             cluster.hits.push_back(std::make_tuple(iWire, firstHit[iWire]));
+         }else{
+             if(sizeCluster >= minClusterSize){
+                 cluster = {sizeCluster, cluster.hits};
+                 clusters.push_back(cluster);
+             }
+             sizeCluster = 0;
+             cluster.hits.clear();
+         }
+     } // for(int iWire=0; iWire<256; ++iWire)
+ 
+     // check the last cluster at the end of the loop
+     if(sizeCluster >= minClusterSize){
+         cluster = {sizeCluster, cluster.hits};
+         clusters.push_back(cluster);
+     }
+ 
+     return clusters;
+}
+
+void FilterTimeFrameSliceByMultiplicity::printClusters(const std::vector<Cluster>& clusters)
+{
+     std::cout << "\nPrint Clusters" << std::endl;
+     std::cout << "\tNumber of clusters: " << clusters.size() << std::endl;
+     for(const auto& cluster : clusters){
+         int N = cluster.sizeCluster;
+         std::cout << "\tCluster size: " << N << " (";
+         for(size_t i=0; i<cluster.hits.size(); ++i){
+             uint8_t wire = std::get<0>(cluster.hits[i]);
+             uint32_t tdc = std::get<1>(cluster.hits[i]);
+             std::cout << "wire: " << static_cast<int>(wire) << ", tdc: " << tdc;
+             if(i != cluster.hits.size() - 1){
+                 std::cout << "; ";
+             }
+         }
+         std::cout << ")" << std::endl;
+     }
+}
+
 bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
 {
     // everything pass
@@ -274,6 +321,7 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
     std::cout << std::endl;
     #endif
 
+    #if 0
     int sizeCluster = 0;
     std::vector<Cluster> clusters;
     int minClusterSize = 2; // a threshold for cluster size
@@ -306,8 +354,19 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
             } // for each wire in a cluster
         } // if(isExistHit_KLDC1_U[iWire])
     } // for(int iWire=0; iWire<256; ++iWire)
+    #endif
 
-    #if 1
+    std::vector<Cluster> clusters_KLDC1_U = findClusters(isExistHit_KLDC1_U, firstHit_KLDC1_U, 2);
+    std::vector<Cluster> clusters_KLDC1_V = findClusters(isExistHit_KLDC1_V, firstHit_KLDC1_V, 2);
+    std::vector<Cluster> clusters_KLDC2_U = findClusters(isExistHit_KLDC2_U, firstHit_KLDC2_U, 2);
+    std::vector<Cluster> clusters_KLDC2_V = findClusters(isExistHit_KLDC2_V, firstHit_KLDC2_V, 2);
+
+        printClusters(clusters_KLDC1_U);
+        printClusters(clusters_KLDC1_V);
+        printClusters(clusters_KLDC2_U);
+        printClusters(clusters_KLDC2_V);
+
+    #if 0
     if(clusters.size() > 0){
         std::cout << "\nIn Slice" << std::endl;
         std::cout << "\tNumber of clusters: " << clusters.size() << std::endl;
