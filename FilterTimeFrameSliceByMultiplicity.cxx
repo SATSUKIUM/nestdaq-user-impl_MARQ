@@ -308,8 +308,12 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
     } // for(int iWire=0; iWire<256; ++iWire)
 
     #if 1
-    std::cout << "\nIn Slice" << std::endl;
-    std::cout << "\tNumber of clusters: " << clusters.size() << std::endl;
+    if(clusters.size() > 0){
+        std::cout << "\nIn Slice" << std::endl;
+        std::cout << "\tNumber of clusters: " << clusters.size() << std::endl;
+    }else{
+        return false;
+    }
     for(const auto& cluster : clusters){
         int N = cluster.sizeCluster;
 
