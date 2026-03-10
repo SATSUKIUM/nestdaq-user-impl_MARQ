@@ -1,4 +1,5 @@
-﻿0x02a9,8,0,utof,0,0,left,0
+﻿fe.id,fe.channel,fe.data,detector.id,detector.plane,detector.segment,detector.channel,detector.data
+0x02a9,8,0,utof,0,0,left,0
 0x02a9,10,0,utof,0,0,right,0
 0x02aa,0,0,dtof,0,0,left,0
 0x02aa,4,0,dtof,0,0,right,0
