@@ -109,7 +109,7 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                     continue;
                 }
                 if(femId == 0xc0a802a9 && ch == 8){ // UTOF left
-                    std::cout << tdc64_h.tdc*1024 - lftdc4n * 4 << std::endl;
+                    std::cout << tdc64_h.tdc/1024.0 - lftdc4n * 4 << std::endl;
                 }
             }
         }else
