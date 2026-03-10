@@ -26,7 +26,7 @@
 #define dev_ip_ch 0
 #define dev_chmap_simple_print_info 0
 #define dev_kldc_fileout 0
-#define dev_kldc_firsthit_check 1
+#define dev_kldc_firsthit_check 0
 // #define DEBUG_throughput_per_slice 1
 
 using nestdaq::FilterTimeFrameSliceByMultiplicity;
