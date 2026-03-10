@@ -39,7 +39,7 @@ FilterTimeFrameSliceByMultiplicity::FilterTimeFrameSliceByMultiplicity()
 {
 }
 
-std::vector<Cluster> FilterTimeFrameSliceByMultiplicity::findClusters(const bool isExistHit[256], const uint32_t firstHit[256], int minClusterSize)
+std::vector<FilterTimeFrameSliceByMultiplicity::Cluster> FilterTimeFrameSliceByMultiplicity::findClusters(const bool isExistHit[256], const uint32_t firstHit[256], int minClusterSize)
 {
      int sizeCluster = 0;
      std::vector<Cluster> clusters;
@@ -67,7 +67,7 @@ std::vector<Cluster> FilterTimeFrameSliceByMultiplicity::findClusters(const bool
      return clusters;
 }
 
-void FilterTimeFrameSliceByMultiplicity::printClusters(const std::vector<Cluster>& clusters)
+void FilterTimeFrameSliceByMultiplicity::printClusters(const std::vector<FilterTimeFrameSliceByMultiplicity::Cluster>& clusters)
 {
      std::cout << "\nPrint Clusters" << std::endl;
      std::cout << "\tNumber of clusters: " << clusters.size() << std::endl;
