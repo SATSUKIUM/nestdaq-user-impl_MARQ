@@ -69,12 +69,12 @@ std::vector<FilterTimeFrameSliceByMultiplicity::Cluster> FilterTimeFrameSliceByM
 
 void FilterTimeFrameSliceByMultiplicity::printClusters(const std::vector<FilterTimeFrameSliceByMultiplicity::Cluster>& clusters)
 {
-    std::cout << "\nPrint Clusters" << std::endl;
+    std::cout << "Print Clusters" << std::endl;
 
     if(clusters.size() > 0){
-        std::cout << "\nIn Slice" << std::endl;
         std::cout << "\tNumber of clusters: " << clusters.size() << std::endl;
     }else{
+        std::cout << "\tNo clusters found" << std::endl;
         return;
     }
     for(const auto& cluster : clusters){
