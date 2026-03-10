@@ -384,10 +384,15 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
     std::vector<Cluster> clusters_KLDC2_U = findClusters(isExistHit_KLDC2_U, firstHit_KLDC2_U, 2);
     std::vector<Cluster> clusters_KLDC2_V = findClusters(isExistHit_KLDC2_V, firstHit_KLDC2_V, 2);
 
-        printClusters(clusters_KLDC1_U);
-        printClusters(clusters_KLDC1_V);
-        printClusters(clusters_KLDC2_U);
-        printClusters(clusters_KLDC2_V);
+    std::cout << "\ncluster processing result:" << std::endl;
+    std::cout << "KLDC1 U clusters:" << std::endl;
+    printClusters(clusters_KLDC1_U);
+    std::cout << "KLDC1 V clusters:" << std::endl;
+    printClusters(clusters_KLDC1_V);
+    std::cout << "KLDC2 U clusters:" << std::endl;
+    printClusters(clusters_KLDC2_U);
+    std::cout << "KLDC2 V clusters:" << std::endl;
+    printClusters(clusters_KLDC2_V);
 
     #if 0
     if(clusters.size() > 0){
