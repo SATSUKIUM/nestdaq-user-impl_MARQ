@@ -27,6 +27,7 @@
 #define dev_chmap_simple_print_info 0
 #define dev_kldc_fileout 0
 #define dev_kldc_firsthit_check 0
+#define dev_kldc_debug 0
 // #define DEBUG_throughput_per_slice 1
 
 using nestdaq::FilterTimeFrameSliceByMultiplicity;
@@ -69,14 +70,14 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
     /*
     半セルずれたレイヤを同じレイヤとみなす、クラスタリングの第1段階
     */
-    // uint32_t firstHit_KLDC1_U[256] = {0}; // 256 channels in KLDC1 U layer(including U and Up)
-    // uint32_t firstHit_KLDC1_V[256] = {0}; // 256 channels in KLDC1 V layer(including V and Vp)
-    // uint32_t firstHit_KLDC2_U[256] = {0}; // 256 channels in KLDC2 U layer(including U and Up)
-    // uint32_t firstHit_KLDC2_V[256] = {0}; // 256 channels in KLDC2 V layer(including V and Vp)
-    // bool isExistHit_KLDC1_U[256] = {false}; // 256 channels in KLDC1 U layer(including U and Up)
-    // bool isExistHit_KLDC1_V[256] = {false}; // 256 channels in KLDC1 V layer(including V and Vp)
-    // bool isExistHit_KLDC2_U[256] = {false}; // 256 channels in KLDC2 U layer(including U and Up)
-    // bool isExistHit_KLDC2_V[256] = {false}; // 256 channels in KLDC2 V layer(including V and Vp)
+    uint32_t firstHit_KLDC1_U[256] = {0}; // 256 channels in KLDC1 U layer(including U and Up)
+    uint32_t firstHit_KLDC1_V[256] = {0}; // 256 channels in KLDC1 V layer(including V and Vp)
+    uint32_t firstHit_KLDC2_U[256] = {0}; // 256 channels in KLDC2 U layer(including U and Up)
+    uint32_t firstHit_KLDC2_V[256] = {0}; // 256 channels in KLDC2 V layer(including V and Vp)
+    bool isExistHit_KLDC1_U[256] = {false}; // 256 channels in KLDC1 U layer(including U and Up)
+    bool isExistHit_KLDC1_V[256] = {false}; // 256 channels in KLDC1 V layer(including V and Vp)
+    bool isExistHit_KLDC2_U[256] = {false}; // 256 channels in KLDC2 U layer(including U and Up)
+    bool isExistHit_KLDC2_V[256] = {false}; // 256 channels in KLDC2 V layer(including V and Vp)
     /*
     生データのTDC値は同じ検出器から来るヒットであれば格納されている順番は時系列である前提
     */
@@ -135,7 +136,7 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                 detinfo = fChannelMapSimple->getDETItem( (femId >> 8) & 0xFF, (femId & 0xFF), ch);
                 if(detinfo != nullptr){
                     if(detinfo->channel > 255){
-                        continue;
+                        // continue;
                     }else if(detinfo->name == 0x4B4C4443) // 0x4B4C4443 in char: "KLDC"
                     {
                         if(detinfo->plane == 0x5520 || detinfo->plane == 0x5520){
@@ -157,19 +158,23 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                                 #if dev_kldc_firsthit_check
                                 std::cout << "KLDC1 U" << std::endl;
                                 #endif
+                                #if dev_kldc_debug
                                 if(isExistHit_KLDC1_U[detinfo->channel] == false){
                                     firstHit_KLDC1_U[detinfo->channel] = tdc64_l.tdc - lftdc4n*4;
                                     isExistHit_KLDC1_U[detinfo->channel] = true;
                                 }
+                                #endif
                             }
                             else if(static_cast<int>(detinfo->segment) == 2){
                                 #if dev_kldc_firsthit_check
                                 std::cout << "KLDC2 U" << std::endl;
                                 #endif
+                                #if dev_kldc_debug
                                 if(isExistHit_KLDC2_U[detinfo->channel] == false){
                                     firstHit_KLDC2_U[detinfo->channel] = tdc64_l.tdc - lftdc4n*4;
                                     isExistHit_KLDC2_U[detinfo->channel] = true;
                                 }
+                                #endif
                             }
                         }
                         else if(detinfo->plane == 0x5550) // "UP"
@@ -178,19 +183,23 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                                 #if dev_kldc_firsthit_check
                                 std::cout << "KLDC1 Up" << std::endl;
                                 #endif
+                                #if dev_kldc_debug
                                 if(isExistHit_KLDC1_U[detinfo->channel+1] == false){
                                     firstHit_KLDC1_U[detinfo->channel+1] = tdc64_l.tdc - lftdc4n*4;
                                     isExistHit_KLDC1_U[detinfo->channel+1] = true;
                                 }
+                                #endif
                             }
                             else if(static_cast<int>(detinfo->segment) == 2){
                                 #if dev_kldc_firsthit_check
                                 std::cout << "KLDC2 Up" << std::endl;
                                 #endif
+                                #if dev_kldc_debug
                                 if(isExistHit_KLDC2_U[detinfo->channel+1] == false){
                                     firstHit_KLDC2_U[detinfo->channel+1] = tdc64_l.tdc - lftdc4n*4;
                                     isExistHit_KLDC2_U[detinfo->channel+1] = true;
                                 }
+                                #endif
                             }
                         }
                         else if(detinfo->plane == 0x5650) // "VP"
@@ -199,19 +208,23 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                                 #if dev_kldc_firsthit_check
                                 std::cout << "KLDC1 Vp" << std::endl;
                                 #endif
+                                #if dev_kldc_debug
                                 if(isExistHit_KLDC1_V[detinfo->channel+1] == false){
                                     firstHit_KLDC1_V[detinfo->channel+1] = tdc64_l.tdc - lftdc4n*4;
                                     isExistHit_KLDC1_V[detinfo->channel+1] = true;
                                 }
+                                #endif
                             }
                             else if(static_cast<int>(detinfo->segment) == 2){
                                 #if dev_kldc_firsthit_check
                                 std::cout << "KLDC2 Vp" << std::endl;
                                 #endif
+                                #if dev_kldc_debug
                                 if(isExistHit_KLDC2_V[detinfo->channel+1] == false){
                                     firstHit_KLDC2_V[detinfo->channel+1] = tdc64_l.tdc - lftdc4n*4;
                                     isExistHit_KLDC2_V[detinfo->channel+1] = true;
                                 }
+                                #endif
                             }
                         }
                         else if(detinfo->plane == 0x5620) // "V "
@@ -220,19 +233,23 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                                 #if dev_kldc_firsthit_check
                                 std::cout << "KLDC1 V" << std::endl;
                                 #endif
+                                #if dev_kldc_debug
                                 if(isExistHit_KLDC1_V[detinfo->channel] == false){
                                     firstHit_KLDC1_V[detinfo->channel] = tdc64_l.tdc - lftdc4n*4;
                                     isExistHit_KLDC1_V[detinfo->channel] = true;
                                 }
+                                #endif
                             }
                             else if(static_cast<int>(detinfo->segment) == 2){
                                 #if dev_kldc_firsthit_check
                                 std::cout << "KLDC2 V" << std::endl;
                                 #endif
+                                #if dev_kldc_debug
                                 if(isExistHit_KLDC2_V[detinfo->channel] == false){
                                     firstHit_KLDC2_V[detinfo->channel] = tdc64_l.tdc - lftdc4n*4;
                                     isExistHit_KLDC2_V[detinfo->channel] = true;
                                 }
+                                #endif
                             }
                         } // if plane is U, Up, Vp, or V
                     } // if(detinfo->name == 0x4B4C4443) // 0x4B4C4443 in char: "KLDC"
