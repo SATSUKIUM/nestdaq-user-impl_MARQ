@@ -91,6 +91,7 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
     uint32_t femId;
     uint16_t ch; // 8でも十分なんだけど、255よりでかい謎のエントリーを除外するために16で受ける
     chmap::ChannelMapSimpleItem_DET* detinfo = nullptr;
+    std::cout << "\nIn Slice" << std::endl;
     for(auto& stf : tf){
         auto stfheader = stf->GetHeader();
         auto numHBF = stfheader->numMessages; // あとで個数確認。たぶん1つ。
