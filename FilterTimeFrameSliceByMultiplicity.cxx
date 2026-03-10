@@ -30,6 +30,7 @@
 #define dev_kldc_fileout 0
 #define dev_kldc_firsthit_check 0
 #define dev_kldc_debug 0
+#define dev_fileout_multiplicity_filter_speedtest 1
 // #define DEBUG_throughput_per_slice 1
 
 using nestdaq::FilterTimeFrameSliceByMultiplicity;
@@ -111,7 +112,9 @@ void FilterTimeFrameSliceByMultiplicity::printClusters(const std::vector<FilterT
 
 bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
 {
-    // everything pass
+    #if dev_fileout_multiplicity_filter_speedtest
+    auto t_start = std::chrono::high_resolution_clock::now();
+    #endif
     #if 0
     std::cout << "[FilterTimeFrameSliceByMultiplicity::ProcessSlice] lftdc4n * 4: " << lftdc4n * 4 << " ns" << std::endl;
     #endif
@@ -384,6 +387,7 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
     std::vector<Cluster> clusters_KLDC2_U = findClusters(isExistHit_KLDC2_U, firstHit_KLDC2_U, 2);
     std::vector<Cluster> clusters_KLDC2_V = findClusters(isExistHit_KLDC2_V, firstHit_KLDC2_V, 2);
 
+    #if 0
     std::cout << "\n\n\ncluster processing result:" << std::endl;
     std::cout << "for U layers" << std::endl;
     std::cout << "KLDC1 U clusters:" << std::endl;
@@ -395,60 +399,17 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
     printClusters(clusters_KLDC1_V);
     std::cout << "KLDC2 V clusters:" << std::endl;
     printClusters(clusters_KLDC2_V);
-
-    #if 0
-    if(clusters.size() > 0){
-        std::cout << "\nIn Slice" << std::endl;
-        std::cout << "\tNumber of clusters: " << clusters.size() << std::endl;
-    }else{
-        return false;
-    }
-    for(const auto& cluster : clusters){
-        int N = cluster.sizeCluster;
-
-        // wire重心
-        double sumWire = 0.0;
-
-        // tdc平均
-        double sumTdc = 0.0;
-        for(const auto& hit : cluster.hits){
-            sumWire += std::get<0>(hit);
-            sumTdc  += std::get<1>(hit);
-        }
-
-        double wireCenter = sumWire / N;
-        double meanTdc = sumTdc / N;
-
-        // tdc標準偏差
-        double varTdc = 0.0;
-        for(const auto& hit : cluster.hits){
-            double diff = std::get<1>(hit) - meanTdc;
-            varTdc += diff * diff;
-        }
-        double stdTdc = std::sqrt(varTdc / N);
-
-        std::cout
-            << "\t\tCluster size: " << N
-            << ", wire center: " << wireCenter
-            << ", TDC stddev: " << stdTdc
-            << std::endl;
-    }
     #endif
 
-    #if 0
-    std::cout << "\nIn Slice" << std::endl;
-    std::cout << "\tNumber of clusters: " << clusters.size() << std::endl;
-    for(const auto& cluster : clusters){
-        int N = cluster.sizeCluster;
-        std::cout << "\t\twires: ";
-        for(int i=0; i<N; ++i){
-            std::cout << static_cast<int>(std::get<0>(cluster.hits[i])) << " ";
-        }
-        std::cout << std::endl;
-    }
+    bool pass = clusters_KLDC1_V.size() > 0 || clusters_KLDC1_U.size() > 0 || clusters_KLDC2_U.size() > 0 || clusters_KLDC2_V.size() > 0;
+
+    #if dev_fileout_multiplicity_filter_speedtest
+    auto t_end = std::chrono::high_resolution_clock::now();
+    auto duration = std::chrono::duration_cast<std::chrono::microseconds>(t_end - t_start).count();
+    outFile_multiplicity_filter_speedtest << duration << std::endl;
     #endif
 
-    return false;
+    return pass;
 } // FilterTimeFrameSliceByMultiplicity::ProcessSlice
 
 void addCustomOptions(bpo::options_description& options)
