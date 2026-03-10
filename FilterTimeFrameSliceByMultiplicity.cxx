@@ -405,7 +405,7 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
 
     #if dev_fileout_multiplicity_filter_speedtest
     auto t_end = std::chrono::high_resolution_clock::now();
-    auto duration = std::chrono::duration_cast<std::chrono::micro>(t_end - t_start).count();
+    auto duration = std::chrono::duration_cast<std::chrono::microseconds>(t_end - t_start).count();
     outFile_multiplicity_filter_speedtest << tf.GetRealLength() << " " << duration << std::endl; // Sliceサイズと処理時間
     #endif
 
