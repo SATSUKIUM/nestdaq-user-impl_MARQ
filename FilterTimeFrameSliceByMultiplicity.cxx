@@ -270,7 +270,7 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
 
     int sizeCluster = 0;
     std::vector<Cluster> clusters;
-    int minClusterSize = 3; // a threshold for cluster size
+    int minClusterSize = 2; // a threshold for cluster size
     Cluster cluster; // user-defined struct to store cluster info
     for(int iWire=0; iWire<256; ++iWire){
         if(isExistHit_KLDC1_U[iWire]){
@@ -301,25 +301,7 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
         } // if(isExistHit_KLDC1_U[iWire])
     } // for(int iWire=0; iWire<256; ++iWire)
 
-    #if 0
-    std::cout << "\nIn Slice" << std::endl;
-    // クラスターサイズ、クラスターの重心、クラスターのtdcの標準偏差を出力
-    for(const auto& cluster : clusters){
-        std::cout << "Cluster size: " << cluster.sizeCluster << " Hits: ";
-        for(const auto& hit : cluster.hits){
-            std::cout << "(wire: " << static_cast<int>(std::get<0>(hit)) << ", tdc: " << std::get<1>(hit) << ") ";
-        }
-        std::cout << std::endl;
-        std::cout << "Cluster center of mass: ";
-        uint8_t sumWire = 0;
-        for(int i=0; i<cluster.sizeCluster; ++i){
-            sumWire += std::get<0>(cluster.hits[i]);
-        }
-        std::cout << static_cast<int>(sumWire) / cluster.sizeCluster << std::endl;
-    }
-    #endif
-
-    #if 0
+    #if 1
     std::cout << "\nIn Slice" << std::endl;
     std::cout << "\tNumber of clusters: " << clusters.size() << std::endl;
     for(const auto& cluster : clusters){
@@ -354,7 +336,7 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
     }
     #endif
 
-    #if 1
+    #if 0
     std::cout << "\nIn Slice" << std::endl;
     std::cout << "\tNumber of clusters: " << clusters.size() << std::endl;
     for(const auto& cluster : clusters){
