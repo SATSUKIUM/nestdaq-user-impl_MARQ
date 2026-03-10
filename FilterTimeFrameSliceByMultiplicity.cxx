@@ -227,7 +227,7 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
     else{
         outFile_kldc2_V << std::endl;
     }
-    std::cout << "UTOF left: " << numUTOFLefthits << "\t" << " U1 :" << std::setfill(' ') << std::setw(5) << numKLDC1hits_U << ", U2: " << std::setfill(' ') << std::setw(5) << numKLDC2hits_U << ", Up1: " << std::setfill(' ') << std::setw(5) << numKLDC1hits_Up << ", Up2: " << std::setfill(' ') << std::setw(5) << numKLDC2hits_Up << ", Vp1: " << std::setfill(' ') << std::setw(5) << numKLDC1hits_Vp << ", Vp2: " << std::setfill(' ') << std::setw(5) << numKLDC2hits_Vp << ", V1: " << std::setfill(' ') << std::setw(5) << numKLDC1hits_V << ", V2: " << std::setfill(' ') << std::setw(5) << numKLDC2hits_V  << std::endl;
+    // std::cout << "UTOF left: " << numUTOFLefthits << "\t" << " U1 :" << std::setfill(' ') << std::setw(5) << numKLDC1hits_U << ", U2: " << std::setfill(' ') << std::setw(5) << numKLDC2hits_U << ", Up1: " << std::setfill(' ') << std::setw(5) << numKLDC1hits_Up << ", Up2: " << std::setfill(' ') << std::setw(5) << numKLDC2hits_Up << ", Vp1: " << std::setfill(' ') << std::setw(5) << numKLDC1hits_Vp << ", Vp2: " << std::setfill(' ') << std::setw(5) << numKLDC2hits_Vp << ", V1: " << std::setfill(' ') << std::setw(5) << numKLDC1hits_V << ", V2: " << std::setfill(' ') << std::setw(5) << numKLDC2hits_V  << std::endl;
     #endif
 
     return false;
