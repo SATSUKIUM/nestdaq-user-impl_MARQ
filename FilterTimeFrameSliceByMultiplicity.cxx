@@ -69,7 +69,7 @@ std::vector<FilterTimeFrameSliceByMultiplicity::Cluster> FilterTimeFrameSliceByM
 
 void FilterTimeFrameSliceByMultiplicity::printClusters(const std::vector<FilterTimeFrameSliceByMultiplicity::Cluster>& clusters)
 {
-    std::cout << "\n\n\nPrint Clusters" << std::endl;
+    std::cout << "Print Clusters" << std::endl;
 
     if(clusters.size() > 0){
         std::cout << "\tNumber of clusters: " << clusters.size() << std::endl;
@@ -384,7 +384,7 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
     std::vector<Cluster> clusters_KLDC2_U = findClusters(isExistHit_KLDC2_U, firstHit_KLDC2_U, 2);
     std::vector<Cluster> clusters_KLDC2_V = findClusters(isExistHit_KLDC2_V, firstHit_KLDC2_V, 2);
 
-    std::cout << "\ncluster processing result:" << std::endl;
+    std::cout << "\n\n\ncluster processing result:" << std::endl;
     std::cout << "KLDC1 U clusters:" << std::endl;
     printClusters(clusters_KLDC1_U);
     std::cout << "KLDC1 V clusters:" << std::endl;
