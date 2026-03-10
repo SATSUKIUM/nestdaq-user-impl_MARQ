@@ -135,12 +135,10 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
 
                 detinfo = fChannelMapSimple->getDETItem( (femId >> 8) & 0xFF, (femId & 0xFF), ch);
                 if(detinfo != nullptr){
-                    if(detinfo->channel > 255){
-                        // continue;
-                    }else if(detinfo->name == 0x4B4C4443) // 0x4B4C4443 in char: "KLDC"
+                    if(detinfo->name == 0x4B4C4443) // 0x4B4C4443 in char: "KLDC"
                     {
                         if(detinfo->plane == 0x5520 || detinfo->plane == 0x5520){
-                            std::cout << "detinfo->segment: " << static_cast<int>(detinfo->segment) << std::endl;
+                            std::cout << "detinfo->segment: " << static_cast<int>(detinfo->segment)  << "channel: " << static_cast<int>(detinfo->channel) << std::endl;
                         }
                     }
                 }
