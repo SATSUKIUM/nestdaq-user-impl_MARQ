@@ -69,14 +69,14 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
     /*
     半セルずれたレイヤを同じレイヤとみなす、クラスタリングの第1段階
     */
-    uint32_t firstHit_KLDC1_U[256] = {0}; // 256 channels in KLDC1 U layer(including U and Up)
-    uint32_t firstHit_KLDC1_V[256] = {0}; // 256 channels in KLDC1 V layer(including V and Vp)
-    uint32_t firstHit_KLDC2_U[256] = {0}; // 256 channels in KLDC2 U layer(including U and Up)
-    uint32_t firstHit_KLDC2_V[256] = {0}; // 256 channels in KLDC2 V layer(including V and Vp)
-    bool isExistHit_KLDC1_U[256] = {false}; // 256 channels in KLDC1 U layer(including U and Up)
-    bool isExistHit_KLDC1_V[256] = {false}; // 256 channels in KLDC1 V layer(including V and Vp)
-    bool isExistHit_KLDC2_U[256] = {false}; // 256 channels in KLDC2 U layer(including U and Up)
-    bool isExistHit_KLDC2_V[256] = {false}; // 256 channels in KLDC2 V layer(including V and Vp)
+    // uint32_t firstHit_KLDC1_U[256] = {0}; // 256 channels in KLDC1 U layer(including U and Up)
+    // uint32_t firstHit_KLDC1_V[256] = {0}; // 256 channels in KLDC1 V layer(including V and Vp)
+    // uint32_t firstHit_KLDC2_U[256] = {0}; // 256 channels in KLDC2 U layer(including U and Up)
+    // uint32_t firstHit_KLDC2_V[256] = {0}; // 256 channels in KLDC2 V layer(including V and Vp)
+    // bool isExistHit_KLDC1_U[256] = {false}; // 256 channels in KLDC1 U layer(including U and Up)
+    // bool isExistHit_KLDC1_V[256] = {false}; // 256 channels in KLDC1 V layer(including V and Vp)
+    // bool isExistHit_KLDC2_U[256] = {false}; // 256 channels in KLDC2 U layer(including U and Up)
+    // bool isExistHit_KLDC2_V[256] = {false}; // 256 channels in KLDC2 V layer(including V and Vp)
     /*
     生データのTDC値は同じ検出器から来るヒットであれば格納されている順番は時系列である前提
     */
