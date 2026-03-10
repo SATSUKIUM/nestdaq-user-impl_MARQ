@@ -36,6 +36,8 @@ public:
         uint32_t sizeCluster = 0;
         std::vector<std::tuple<uint8_t, uint32_t>> hits;
    };
+   std::vector<Cluster> findClusters(const bool isExistHit[256], const uint32_t firstHit[256], int minClusterSize);
+   void printClusters(const std::vector<Cluster>& clusters);
 };
 
 
