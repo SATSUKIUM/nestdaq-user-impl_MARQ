@@ -141,10 +141,9 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                 if(detinfo != nullptr){
                     if(detinfo->name == 0x4B4C4443) // 0x4B4C4443 in char: "KLDC"
                     {
-                        // detinfo->decode();
+                        detinfo->decode();
                         if(detinfo->plane == 0x5520) // "U "
                         {
-                            detinfo->decode();
                             if(static_cast<int>(detinfo->segment) == 1){
                                 #if dev_kldc_firsthit_check
                                 std::cout << "KLDC1 U" << std::endl;
@@ -166,7 +165,6 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                         }
                         else if(detinfo->plane == 0x5550) // "UP"
                         {
-                            detinfo->decode();
                             if(static_cast<int>(detinfo->segment) == 1){
                                 #if dev_kldc_firsthit_check
                                 std::cout << "KLDC1 Up" << std::endl;
