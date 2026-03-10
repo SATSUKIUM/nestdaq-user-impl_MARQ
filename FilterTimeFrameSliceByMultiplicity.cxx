@@ -20,6 +20,8 @@
 #include <iomanip>
 #include <sstream>
 
+#include <cmath> // クラスターの情報の出力用
+
 #define DEBUG 0
 #define OF_DEBUG 0
 #define DEBUG_order_of_TDC 1
@@ -297,6 +299,9 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
         } // if(isExistHit_KLDC1_U[iWire])
     } // for(int iWire=0; iWire<256; ++iWire)
 
+    #if 0
+    std::cout << "\nIn Slice" << std::endl;
+    // クラスターサイズ、クラスターの重心、クラスターのtdcの標準偏差を出力
     for(const auto& cluster : clusters){
         std::cout << "Cluster size: " << cluster.sizeCluster << " Hits: ";
         for(const auto& hit : cluster.hits){
@@ -310,6 +315,42 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
         }
         std::cout << static_cast<int>(sumWire) / cluster.sizeCluster << std::endl;
     }
+    #endif
+
+    #if 1
+
+    std::cout << "\nIn Slice" << std::endl;
+    for(const auto& cluster : clusters){
+        int N = cluster.sizeCluster;
+
+        // wire重心
+        double sumWire = 0.0;
+
+        // tdc平均
+        double sumTdc = 0.0;
+        for(const auto& hit : cluster.hits){
+            sumWire += std::get<0>(hit);
+            sumTdc  += std::get<1>(hit);
+        }
+
+        double wireCenter = sumWire / N;
+        double meanTdc = sumTdc / N;
+
+        // tdc標準偏差
+        double varTdc = 0.0;
+        for(const auto& hit : cluster.hits){
+            double diff = std::get<1>(hit) - meanTdc;
+            varTdc += diff * diff;
+        }
+        double stdTdc = std::sqrt(varTdc / N);
+
+        std::cout
+            << "Cluster size: " << N
+            << ", wire center: " << wireCenter
+            << ", TDC stddev: " << stdTdc
+            << std::endl;
+    }
+    #endif
 
     return false;
 } // FilterTimeFrameSliceByMultiplicity::ProcessSlice
