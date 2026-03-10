@@ -385,12 +385,14 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
     std::vector<Cluster> clusters_KLDC2_V = findClusters(isExistHit_KLDC2_V, firstHit_KLDC2_V, 2);
 
     std::cout << "\n\n\ncluster processing result:" << std::endl;
+    std::cout << "for U layers" << std::endl;
     std::cout << "KLDC1 U clusters:" << std::endl;
     printClusters(clusters_KLDC1_U);
-    std::cout << "KLDC1 V clusters:" << std::endl;
-    printClusters(clusters_KLDC1_V);
     std::cout << "KLDC2 U clusters:" << std::endl;
     printClusters(clusters_KLDC2_U);
+    std::count << "\nfor V layers" << std::endl;
+    std::cout << "KLDC1 V clusters:" << std::endl;
+    printClusters(clusters_KLDC1_V);
     std::cout << "KLDC2 V clusters:" << std::endl;
     printClusters(clusters_KLDC2_V);
 
