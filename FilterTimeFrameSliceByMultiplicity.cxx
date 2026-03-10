@@ -134,7 +134,7 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                 detinfo = fChannelMapSimple->getDETItem( (femId >> 8) & 0xFF, (femId & 0xFF), ch);
                 #if dev_kldc_firsthit_check
                 if (detinfo != nullptr) {
-                    detinfo->decode();
+                    std::cout << detinfo->segment << std::endl;
                 }
                 if(detinfo != nullptr && detinfo->channel > 255){
                     // std::cout << "Overflow channel?" << std::endl;
@@ -170,7 +170,7 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                                 }
                             }
                         }
-                        else if(detinfo->plane == 0x5550) // "Up"
+                        else if(detinfo->plane == 0x5550) // "UP"
                         {
                             if(detinfo->segment == 1){
                                 #if dev_kldc_firsthit_check
@@ -191,7 +191,7 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                                 }
                             }
                         }
-                        else if(detinfo->plane == 0x5650) // "Vp"
+                        else if(detinfo->plane == 0x5650) // "VP"
                         {
                             if(detinfo->segment == 1){
                                 #if dev_kldc_firsthit_check
