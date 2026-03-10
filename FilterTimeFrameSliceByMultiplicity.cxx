@@ -91,7 +91,6 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
     uint32_t femId;
     uint16_t ch; // 8でも十分なんだけど、255よりでかい謎のエントリーを除外するために16で受ける
     chmap::ChannelMapSimpleItem_DET* detinfo = nullptr;
-    std::cout << "\nIn Slice" << std::endl;
     for(auto& stf : tf){
         auto stfheader = stf->GetHeader();
         auto numHBF = stfheader->numMessages; // あとで個数確認。たぶん1つ。
@@ -99,21 +98,21 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
         TDC64H_V3::tdc64 tdc64_h;
         TDC64L_V3::tdc64 tdc64_l;
         uint32_t nTDC = 0;
-        if(stfheader->femType == SubTimeFrame::TDC64H_V3){ // reference UTOF left
-            auto& hbf = stf->at(0);
-            nTDC = hbf->GetNumData();
-            for(uint32_t iTDC=0; iTDC<nTDC; ++iTDC){
-                TDC64H_V3::Unpack(hbf->UncheckedAt(iTDC), &tdc64_h);
-                femId = stfheader->femId;
-                ch = tdc64_h.ch;
-                if(ch > 255){ // skip overflow data
-                    continue;
-                }
-                if(femId == 0xc0a802a9 && ch == 8){ // UTOF left
-                    std::cout << tdc64_h.tdc/1024.0 - lftdc4n * 4 << std::endl;
-                }
-            }
-        }else
+        // if(stfheader->femType == SubTimeFrame::TDC64H_V3){ // reference UTOF left
+        //     auto& hbf = stf->at(0);
+        //     nTDC = hbf->GetNumData();
+        //     for(uint32_t iTDC=0; iTDC<nTDC; ++iTDC){
+        //         TDC64H_V3::Unpack(hbf->UncheckedAt(iTDC), &tdc64_h);
+        //         femId = stfheader->femId;
+        //         ch = tdc64_h.ch;
+        //         if(ch > 255){ // skip overflow data
+        //             continue;
+        //         }
+        //         if(femId == 0xc0a802a9 && ch == 8){ // UTOF left
+        //             std::cout << tdc64_h.tdc/1024.0 - lftdc4n * 4 << std::endl;
+        //         }
+        //     }
+        // }else
         if(stfheader->femType == SubTimeFrame::TDC64L_V3){ // DCはlow resolution TDC
             auto& hbf = stf->at(0);
             nTDC = hbf->GetNumData();
