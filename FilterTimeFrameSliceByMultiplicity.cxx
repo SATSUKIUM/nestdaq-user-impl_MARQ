@@ -239,7 +239,7 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
         } // if(stfheader->femType == SubTimeFrame::TDC64L_V3)
     } // for each STF in TF
 
-    #if 0
+    #if 1
     std::cout << "\nIn Slice" << std::endl;
     std::cout << "KLDC1 U hits:";
     for(int iWire=0; iWire<256; ++iWire){
