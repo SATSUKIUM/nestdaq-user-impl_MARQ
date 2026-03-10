@@ -281,6 +281,7 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                     if(sizeCluster >= minClusterSize){
                         cluster = {sizeCluster, clusterHits};
                         clusters.push_back(cluster);
+                        sizeCluster = 0;
                     }
                     break;
                 }
@@ -293,6 +294,7 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                         cluster = {sizeCluster, clusterHits};
                         clusters.push_back(cluster);
                     }
+                    sizeCluster = 0;
                     break;
                 }
             } // for each wire in a cluster
