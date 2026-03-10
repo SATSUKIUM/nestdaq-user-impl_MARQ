@@ -32,10 +32,10 @@ public:
    virtual ~FilterTimeFrameSliceByMultiplicity() override = default;
 
    virtual bool ProcessSlice(TTF& ) override;
-   struct Cruster{ // user-defined struct to store cluster info
+   struct Cluster{ // user-defined struct to store cluster info
         uint32_t sizeCluster = 0;
         std::vector<std::tuple<uint8_t, uint32_t>> hits;
-   }
+   };
 };
 
 

@@ -267,9 +267,9 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
     #endif
 
     int sizeCluster = 0;
-    std::vector<Cruster> clusters;
+    std::vector<Cluster> clusters;
     int minClusterSize = 3; // a threshold for cluster size
-    Cruster cluster; // user-defined struct to store cluster info
+    Cluster cluster; // user-defined struct to store cluster info
     for(int iWire=0; iWire<256; ++iWire){
         if(isExistHit_KLDC1_U[iWire]){
             std::vector<std::tuple<uint8_t, uint32_t>> clusterHits;
