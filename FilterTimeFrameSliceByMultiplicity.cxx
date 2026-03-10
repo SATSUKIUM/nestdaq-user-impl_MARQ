@@ -134,6 +134,12 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                 if(tdc < lftdc){
                     continue;
                 }
+                ////////////////////////////////////////////////////
+                // TDC cut(< drift time 100 + mergin 50)
+                ////////////////////////////////////////////////////
+                if(tdc > lftdc + 150){
+                    continue;
+                }
 
 
                 // if(tdc64_l.tdc < lftdc4n * 4){
