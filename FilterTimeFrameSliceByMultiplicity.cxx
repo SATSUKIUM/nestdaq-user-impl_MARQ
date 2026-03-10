@@ -134,7 +134,7 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                 detinfo = fChannelMapSimple->getDETItem( (femId >> 8) & 0xFF, (femId & 0xFF), ch);
                 #if dev_kldc_firsthit_check
                 if (detinfo != nullptr) {
-                    std::cout << detinfo->segment << std::endl;
+                    std::cout << static_cast<int>(detinfo->segment) << std::endl;
                 }
                 if(detinfo != nullptr && detinfo->channel > 255){
                     // std::cout << "Overflow channel?" << std::endl;
