@@ -151,7 +151,7 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                         // detinfo->decode();
                         if(detinfo->plane == 0x5520) // "U "
                         {
-                            if(detinfo->segment == 1){
+                            if(static_cast<int>(detinfo->segment) == 1){
                                 #if dev_kldc_firsthit_check
                                 std::cout << "KLDC1 U" << std::endl;
                                 #endif
@@ -160,7 +160,7 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                                     isExistHit_KLDC1_U[detinfo->channel] = true;
                                 }
                             }
-                            else if(detinfo->segment == 2){
+                            else if(static_cast<int>(detinfo->segment) == 2){
                                 #if dev_kldc_firsthit_check
                                 std::cout << "KLDC2 U" << std::endl;
                                 #endif
@@ -172,7 +172,7 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                         }
                         else if(detinfo->plane == 0x5550) // "UP"
                         {
-                            if(detinfo->segment == 1){
+                            if(static_cast<int>(detinfo->segment) == 1){
                                 #if dev_kldc_firsthit_check
                                 std::cout << "KLDC1 Up" << std::endl;
                                 #endif
@@ -181,7 +181,7 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                                     isExistHit_KLDC1_U[detinfo->channel+1] = true;
                                 }
                             }
-                            else if(detinfo->segment == 2){
+                            else if(static_cast<int>(detinfo->segment) == 2){
                                 #if dev_kldc_firsthit_check
                                 std::cout << "KLDC2 Up" << std::endl;
                                 #endif
@@ -193,7 +193,7 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                         }
                         else if(detinfo->plane == 0x5650) // "VP"
                         {
-                            if(detinfo->segment == 1){
+                            if(static_cast<int>(detinfo->segment) == 1){
                                 #if dev_kldc_firsthit_check
                                 std::cout << "KLDC1 Vp" << std::endl;
                                 #endif
@@ -202,7 +202,7 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                                     isExistHit_KLDC1_V[detinfo->channel+1] = true;
                                 }
                             }
-                            else if(detinfo->segment == 2){
+                            else if(static_cast<int>(detinfo->segment) == 2){
                                 #if dev_kldc_firsthit_check
                                 std::cout << "KLDC2 Vp" << std::endl;
                                 #endif
@@ -214,7 +214,7 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                         }
                         else if(detinfo->plane == 0x5620) // "V "
                         {
-                            if(detinfo->segment == 1){
+                            if(static_cast<int>(detinfo->segment) == 1){
                                 #if dev_kldc_firsthit_check
                                 std::cout << "KLDC1 V" << std::endl;
                                 #endif
@@ -223,7 +223,7 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                                     isExistHit_KLDC1_V[detinfo->channel] = true;
                                 }
                             }
-                            else if(detinfo->segment == 2){
+                            else if(static_cast<int>(detinfo->segment) == 2){
                                 #if dev_kldc_firsthit_check
                                 std::cout << "KLDC2 V" << std::endl;
                                 #endif
