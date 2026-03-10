@@ -134,9 +134,9 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
 
                 detinfo = fChannelMapSimple->getDETItem( (femId >> 8) & 0xFF, (femId & 0xFF), ch);
                 if(detinfo != nullptr){
-                    // if(detinfo->channel > 255){
-                    //     continue;
-                    // }
+                    if(detinfo->channel > 255){
+                        continue;
+                    }
                 }
                 if(detinfo != nullptr){
                     if(detinfo->name == 0x4B4C4443) // 0x4B4C4443 in char: "KLDC"
