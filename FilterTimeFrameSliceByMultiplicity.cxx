@@ -85,8 +85,10 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
     auto tfheader = tf.GetHeader();
     auto numSTF = tfheader->numSource;
 
-    uint32_t femId;
-    uint16_t ch; // 8でも十分なんだけど、255よりでかい謎のエントリーを除外するために16で受ける
+    uint32_t femId = 0;
+    uint16_t ch = 0; // 8でも十分なんだけど、255よりでかい謎のエントリーを除外するために16で受ける
+    uint32_t tdc = 0;
+    uint32_t lftdc = lftdc4n * 4; // FilterTimeFrameSliceABCの持ってるfield lftdc4n
     chmap::ChannelMapSimpleItem_DET* detinfo = nullptr;
     for(auto& stf : tf){
         auto stfheader = stf->GetHeader();
@@ -116,10 +118,22 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
             for(uint32_t iTDC=0; iTDC<nTDC; ++iTDC){
                 TDC64L_V3::Unpack(hbf->UncheckedAt(iTDC), &tdc64_l);
                 femId = stfheader->femId;
+                ////////////////////////////////////////////////////
+                // skip invalid data, by checking ch number
+                ////////////////////////////////////////////////////
                 ch = tdc64_l.ch;
                 if(ch > 255){ // skip overflow data
                     continue;
                 }
+                ////////////////////////////////////////////////////
+                // skip invalid data, by ensuring that tdc is more than the LogicFilter TDc
+                ////////////////////////////////////////////////////
+                tdc = tdc64_l.tdc;
+                if(tdc < lftdc){
+                    continue;
+                }
+
+
                 // if(tdc64_l.tdc < lftdc4n * 4){
                 //     continue; // skip: that tdc has no do with the coincidence trigger of LF
                 // }
@@ -134,120 +148,84 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                 #endif
 
                 detinfo = fChannelMapSimple->getDETItem( (femId >> 8) & 0xFF, (femId & 0xFF), ch);
-                if(detinfo != nullptr){
-                    if(detinfo->name == 0x4B4C4443) // 0x4B4C4443 in char: "KLDC"
-                    {
-                        if(detinfo->plane == 0x5520 || detinfo->plane == 0x5520){
-                            std::cout << "detinfo->segment: " << static_cast<int>(detinfo->segment)  << "channel: " << static_cast<int>(detinfo->channel) << std::endl;
-                        }
-                    }
-                }
-                if(detinfo != nullptr){
-                    if(detinfo->channel > 255){
-                        continue;
-                    }
-                }
+                // if(detinfo != nullptr){
+                //     if(detinfo->name == 0x4B4C4443) // 0x4B4C4443 in char: "KLDC"
+                //     {
+                //         if(detinfo->plane == 0x5520 || detinfo->plane == 0x5520){
+                //             std::cout << "detinfo->segment: " << static_cast<int>(detinfo->segment)  << "channel: " << static_cast<int>(detinfo->channel) << std::endl;
+                //         }
+                //     }
+                // }
+                // if(detinfo != nullptr){
+                //     if(detinfo->channel > 255){
+                //         continue;
+                //     }
+                // }
+
+                ////////////////////////////////////////////////////
+                // collect KLDC hits
+                ////////////////////////////////////////////////////
                 if(detinfo != nullptr){
                     if(detinfo->name == 0x4B4C4443) // 0x4B4C4443 in char: "KLDC"
                     {
                         if(detinfo->plane == 0x5520) // "U "
                         {
-                            if(static_cast<int>(detinfo->segment) == 1){
-                                #if dev_kldc_firsthit_check
-                                std::cout << "KLDC1 U" << std::endl;
-                                #endif
-                                #if dev_kldc_debug
+                            if(detinfo->segment == 1){
                                 if(isExistHit_KLDC1_U[detinfo->channel] == false){
                                     firstHit_KLDC1_U[detinfo->channel] = tdc64_l.tdc - lftdc4n*4;
                                     isExistHit_KLDC1_U[detinfo->channel] = true;
                                 }
-                                #endif
                             }
-                            else if(static_cast<int>(detinfo->segment) == 2){
-                                #if dev_kldc_firsthit_check
-                                std::cout << "KLDC2 U" << std::endl;
-                                #endif
-                                #if dev_kldc_debug
+                            else if(detinfo->segment == 2){
                                 if(isExistHit_KLDC2_U[detinfo->channel] == false){
                                     firstHit_KLDC2_U[detinfo->channel] = tdc64_l.tdc - lftdc4n*4;
                                     isExistHit_KLDC2_U[detinfo->channel] = true;
                                 }
-                                #endif
                             }
                         }
                         else if(detinfo->plane == 0x5550) // "UP"
                         {
-                            if(static_cast<int>(detinfo->segment) == 1){
-                                #if dev_kldc_firsthit_check
-                                std::cout << "KLDC1 Up" << std::endl;
-                                #endif
-                                #if dev_kldc_debug
+                            if(detinfo->segment == 1){
                                 if(isExistHit_KLDC1_U[detinfo->channel+1] == false){
                                     firstHit_KLDC1_U[detinfo->channel+1] = tdc64_l.tdc - lftdc4n*4;
                                     isExistHit_KLDC1_U[detinfo->channel+1] = true;
                                 }
-                                #endif
                             }
-                            else if(static_cast<int>(detinfo->segment) == 2){
-                                #if dev_kldc_firsthit_check
-                                std::cout << "KLDC2 Up" << std::endl;
-                                #endif
-                                #if dev_kldc_debug
+                            else if(detinfo->segment == 2){
                                 if(isExistHit_KLDC2_U[detinfo->channel+1] == false){
                                     firstHit_KLDC2_U[detinfo->channel+1] = tdc64_l.tdc - lftdc4n*4;
                                     isExistHit_KLDC2_U[detinfo->channel+1] = true;
                                 }
-                                #endif
                             }
                         }
                         else if(detinfo->plane == 0x5650) // "VP"
                         {
-                            if(static_cast<int>(detinfo->segment) == 1){
-                                #if dev_kldc_firsthit_check
-                                std::cout << "KLDC1 Vp" << std::endl;
-                                #endif
-                                #if dev_kldc_debug
+                            if(detinfo->segment == 1){
                                 if(isExistHit_KLDC1_V[detinfo->channel+1] == false){
                                     firstHit_KLDC1_V[detinfo->channel+1] = tdc64_l.tdc - lftdc4n*4;
                                     isExistHit_KLDC1_V[detinfo->channel+1] = true;
                                 }
-                                #endif
                             }
-                            else if(static_cast<int>(detinfo->segment) == 2){
-                                #if dev_kldc_firsthit_check
-                                std::cout << "KLDC2 Vp" << std::endl;
-                                #endif
-                                #if dev_kldc_debug
+                            else if(detinfo->segment == 2){
                                 if(isExistHit_KLDC2_V[detinfo->channel+1] == false){
                                     firstHit_KLDC2_V[detinfo->channel+1] = tdc64_l.tdc - lftdc4n*4;
                                     isExistHit_KLDC2_V[detinfo->channel+1] = true;
                                 }
-                                #endif
                             }
                         }
                         else if(detinfo->plane == 0x5620) // "V "
                         {
-                            if(static_cast<int>(detinfo->segment) == 1){
-                                #if dev_kldc_firsthit_check
-                                std::cout << "KLDC1 V" << std::endl;
-                                #endif
-                                #if dev_kldc_debug
+                            if(detinfo->segment == 1){
                                 if(isExistHit_KLDC1_V[detinfo->channel] == false){
                                     firstHit_KLDC1_V[detinfo->channel] = tdc64_l.tdc - lftdc4n*4;
                                     isExistHit_KLDC1_V[detinfo->channel] = true;
                                 }
-                                #endif
                             }
-                            else if(static_cast<int>(detinfo->segment) == 2){
-                                #if dev_kldc_firsthit_check
-                                std::cout << "KLDC2 V" << std::endl;
-                                #endif
-                                #if dev_kldc_debug
+                            else if(detinfo->segment == 2){
                                 if(isExistHit_KLDC2_V[detinfo->channel] == false){
                                     firstHit_KLDC2_V[detinfo->channel] = tdc64_l.tdc - lftdc4n*4;
                                     isExistHit_KLDC2_V[detinfo->channel] = true;
                                 }
-                                #endif
                             }
                         } // if plane is U, Up, Vp, or V
                     } // if(detinfo->name == 0x4B4C4443) // 0x4B4C4443 in char: "KLDC"
@@ -256,7 +234,7 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
         } // if(stfheader->femType == SubTimeFrame::TDC64L_V3)
     } // for each STF in TF
 
-    #if 1
+    #if 0
     std::cout << "\nIn Slice" << std::endl;
     std::cout << "KLDC1 U hits:";
     for(int iWire=0; iWire<256; ++iWire){
@@ -288,7 +266,50 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
     std::cout << std::endl;
     #endif
 
+    int sizeCluster = 0;
+    std::vector<Cruster> clusters;
+    int minClusterSize = 3; // a threshold for cluster size
+    Cruster cluster; // user-defined struct to store cluster info
+    for(int iWire=0; iWire<256; ++iWire){
+        if(isExistHit_KLDC1_U[iWire]){
+            std::vector<std::tuple<uint8_t, uint32_t>> clusterHits;
+            clusterHits.push_back(std::make_tuple(iWire, firstHit_KLDC1_U[iWire]));
+            for(;;++sizeCluster){
+                if(iWire == 255){
+                    if(sizeCluster >= minClusterSize){
+                        cluster = {sizeCluster, clusterHits};
+                        clusters.push_back(cluster);
+                    }
+                    break;
+                }
+                if(isExistHit_KLDC1_U[iWire+1]){
+                    ++iWire;
+                    clusterHits.push_back(std::make_tuple(iWire, firstHit_KLDC1_U[iWire]));
+                }
+                else{
+                    if(sizeCluster >= minClusterSize){
+                        cluster = {sizeCluster, clusterHits};
+                        clusters.push_back(cluster);
+                    }
+                    break;
+                }
+            } // for each wire in a cluster
+        } // if(isExistHit_KLDC1_U[iWire])
+    } // for(int iWire=0; iWire<256; ++iWire)
 
+    for(const auto& cluster : clusters){
+        std::cout << "Cluster size: " << cluster.sizeCluster << " Hits: ";
+        for(const auto& hit : cluster.hits){
+            std::cout << "(wire: " << static_cast<int>(std::get<0>(hit)) << ", tdc: " << std::get<1>(hit) << ") ";
+        }
+        std::cout << std::endl;
+        std::cout << "Cluster center of mass: ";
+        uint8_t sumWire = 0;
+        for(int i=0; i<cluster.sizeCluster; ++i){
+            sumWire += std::get<0>(cluster.hits[i]);
+        }
+        std::cout << static_cast<int>(sumWire) / cluster.sizeCluster << std::endl;
+    }
 
     return false;
 } // FilterTimeFrameSliceByMultiplicity::ProcessSlice
