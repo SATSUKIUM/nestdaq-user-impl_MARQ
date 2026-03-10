@@ -320,6 +320,7 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
     #if 1
 
     std::cout << "\nIn Slice" << std::endl;
+    std::cout << "\tNumber of clusters: " << clusters.size() << std::endl;
     for(const auto& cluster : clusters){
         int N = cluster.sizeCluster;
 
@@ -345,7 +346,7 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
         double stdTdc = std::sqrt(varTdc / N);
 
         std::cout
-            << "Cluster size: " << N
+            << "\t\tCluster size: " << N
             << ", wire center: " << wireCenter
             << ", TDC stddev: " << stdTdc
             << std::endl;
