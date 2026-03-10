@@ -26,7 +26,7 @@
 #define dev_ip_ch 0
 #define dev_chmap_simple_print_info 0
 #define dev_kldc_fileout 0
-#define dev_kldc_firsthit_check 1
+#define dev_kldc_firsthit_check 0
 // #define DEBUG_throughput_per_slice 1
 
 using nestdaq::FilterTimeFrameSliceByMultiplicity;
@@ -132,14 +132,14 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                 #endif
 
                 detinfo = fChannelMapSimple->getDETItem( (femId >> 8) & 0xFF, (femId & 0xFF), ch);
+                if(detinfo != nullptr){
+                    if(detinfo->channel > 255){
+                        continue;
+                    }
+                }
                 #if dev_kldc_firsthit_check
                 if (detinfo != nullptr) {
-                    std::cout << static_cast<int>(detinfo->segment) << std::endl;
-                }
-                if(detinfo != nullptr && detinfo->channel > 255){
-                    // std::cout << "Overflow channel?" << std::endl;
-                    // detinfo->decode();
-                    continue;
+                    // std::cout << static_cast<int>(detinfo->segment) << std::endl;
                 }
                 #endif
                 if(detinfo != nullptr){
