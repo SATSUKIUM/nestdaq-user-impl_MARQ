@@ -2,14 +2,14 @@
 #include <iostream>
 #include <vector>
 #include <memory>
-#include "FilterTimeFrameSliceByMultiplicity.h"
-#include "FilterTimeFrameSliceABC.icxx"
+#include "FilterTimeFrameSliceByMultiplicity.h" // header file of this class
+#include "FilterTimeFrameSliceABC.icxx" // implementation of the base class (FilterTimeFrameSliceByMultiplicity : public FilterTimeFrameSliceABC)
 #include "fairmq/runDevice.h"
 #include "utility/MessageUtil.h"
-#include "UnpackTdc.h"
+#include "UnpackTdc.h" // TDC64H, TDC64L
 #include "SubTimeFrameHeader.h"
 #include "TimeFrameHeader.h"
-#include "FrameContainer.h"
+#include "FrameContainer.h" // TTF, TSTF, THBF, TLF(parse raw data)
 
 #include <channel_map_simple.hpp>
 #include <channel_map_simple_item.hpp>
@@ -25,6 +25,7 @@
 #define DEBUG_order_of_TDC 1
 #define dev_ip_ch 0
 #define dev_chmap_simple_print_info 0
+#define dev_kldc_fileout 0
 // #define DEBUG_throughput_per_slice 1
 
 using nestdaq::FilterTimeFrameSliceByMultiplicity;
@@ -40,7 +41,7 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
     #if 0
     std::cout << "[FilterTimeFrameSliceByMultiplicity::ProcessSlice] lftdc4n * 4: " << lftdc4n * 4 << " ns" << std::endl;
     #endif
-    #if 1
+    #if dev_kldc_fileout
     outFile_kldc1_U << lftdc4n * 4;
     outFile_kldc1_Up << lftdc4n * 4;
     outFile_kldc1_Vp << lftdc4n * 4;
@@ -49,7 +50,6 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
     outFile_kldc2_Up << lftdc4n * 4;
     outFile_kldc2_Vp << lftdc4n * 4;
     outFile_kldc2_V << lftdc4n * 4;
-    #endif
 
     uint32_t test_kldc_hits_before_coin = 0;
     uint32_t test_kldc_hits_after_coin = 0;
@@ -63,6 +63,7 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
     numKLDC2hits_Vp = 0;
     numKLDC2hits_V = 0;
     uint32_t numUTOFLefthits = 0;
+    #endif
 
     uint32_t firstHit_KLDC1_U[128] = {0}; // 128 channels in KLDC1 U plane
     uint32_t firstHit_KLDC1_Up[128] = {0}; // 128 channels in KLDC1 Up plane
@@ -97,21 +98,21 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
         TDC64H_V3::tdc64 tdc64_h;
         TDC64L_V3::tdc64 tdc64_l;
         uint32_t nTDC = 0;
-        // if(stfheader->femType == SubTimeFrame::TDC64H_V3){ // reference UTOF left
-        //     auto& hbf = stf->at(0);
-        //     nTDC = hbf->GetNumData();
-        //     for(uint32_t iTDC=0; iTDC<nTDC; ++iTDC){
-        //         TDC64H_V3::Unpack(hbf->UncheckedAt(iTDC), &tdc64_h);
-        //         femId = stfheader->femId;
-        //         ch = tdc64_h.ch;
-        //         if(ch > 255){ // skip overflow data
-        //             continue;
-        //         }
-        //         if(femId == 0xc0a802a9 && ch == 8){ // UTOF left
-        //             numUTOFLefthits++;
-        //         }
-        //     }
-        // }else
+        if(stfheader->femType == SubTimeFrame::TDC64H_V3){ // reference UTOF left
+            auto& hbf = stf->at(0);
+            nTDC = hbf->GetNumData();
+            for(uint32_t iTDC=0; iTDC<nTDC; ++iTDC){
+                TDC64H_V3::Unpack(hbf->UncheckedAt(iTDC), &tdc64_h);
+                femId = stfheader->femId;
+                ch = tdc64_h.ch;
+                if(ch > 255){ // skip overflow data
+                    continue;
+                }
+                if(femId == 0xc0a802a9 && ch == 8){ // UTOF left
+                    std::cout << tdc64_h.tdc - lftdc4n * 4 << std::endl;
+                }
+            }
+        }else
         if(stfheader->femType == SubTimeFrame::TDC64L_V3){ // DCはlow resolution TDC
             auto& hbf = stf->at(0);
             nTDC = hbf->GetNumData();
@@ -145,16 +146,20 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                         if(detinfo->plane == 0x5520) // "U "
                         {
                             if(detinfo->segment == 1){
+                                #if dev_kldc_fileout
                                 numKLDC1hits_U++;
                                 outFile_kldc1_U << " " << tdc64_l.tdc;
+                                #endif
                                 if(isFirstHit_KLDC1_U[detinfo->channel] == false){
                                     firstHit_KLDC1_U[detinfo->channel] = tdc64_l.tdc;
                                     isFirstHit_KLDC1_U[detinfo->channel] = true;
                                 }
                             }
                             else if(detinfo->segment == 2){
+                                #if dev_kldc_fileout
                                 numKLDC2hits_U++;
                                 outFile_kldc2_U << " " << tdc64_l.tdc;
+                                #endif
                                 if(isFirstHit_KLDC2_U[detinfo->channel] == false){
                                     firstHit_KLDC2_U[detinfo->channel] = tdc64_l.tdc;
                                     isFirstHit_KLDC2_U[detinfo->channel] = true;
@@ -164,16 +169,20 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                         else if(detinfo->plane == 0x5550) // "Up"
                         {
                             if(detinfo->segment == 1){
+                                #if dev_kldc_fileout
                                 numKLDC1hits_Up++;
                                 outFile_kldc1_Up << " " << tdc64_l.tdc;
+                                #endif
                                 if(isFirstHit_KLDC1_Up[detinfo->channel] == false){
                                     firstHit_KLDC1_Up[detinfo->channel] = tdc64_l.tdc;
                                     isFirstHit_KLDC1_Up[detinfo->channel] = true;
                                 }
                             }
                             else if(detinfo->segment == 2){
+                                #if dev_kldc_fileout
                                 numKLDC2hits_Up++;
                                 outFile_kldc2_Up << " " << tdc64_l.tdc;
+                                #endif
                                 if(isFirstHit_KLDC2_Up[detinfo->channel] == false){
                                     firstHit_KLDC2_Up[detinfo->channel] = tdc64_l.tdc;
                                     isFirstHit_KLDC2_Up[detinfo->channel] = true;
@@ -183,16 +192,20 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                         else if(detinfo->plane == 0x5650) // "Vp"
                         {
                             if(detinfo->segment == 1){
+                                #if dev_kldc_fileout
                                 numKLDC1hits_Vp++;
                                 outFile_kldc1_Vp << " " << tdc64_l.tdc;
+                                #endif
                                 if(isFirstHit_KLDC1_Vp[detinfo->channel] == false){
                                     firstHit_KLDC1_Vp[detinfo->channel] = tdc64_l.tdc;
                                     isFirstHit_KLDC1_Vp[detinfo->channel] = true;
                                 }
                             }
                             else if(detinfo->segment == 2){
+                                #if dev_kldc_fileout
                                 numKLDC2hits_Vp++;
                                 outFile_kldc2_Vp << " " << tdc64_l.tdc;
+                                #endif
                                 if(isFirstHit_KLDC2_Vp[detinfo->channel] == false){
                                     firstHit_KLDC2_Vp[detinfo->channel] = tdc64_l.tdc;
                                     isFirstHit_KLDC2_Vp[detinfo->channel] = true;
@@ -202,16 +215,20 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                         else if(detinfo->plane == 0x5620) // "V "
                         {
                             if(detinfo->segment == 1){
+                                #if dev_kldc_fileout
                                 numKLDC1hits_V++;
                                 outFile_kldc1_V << " " << tdc64_l.tdc;
+                                #endif
                                 if(isFirstHit_KLDC1_V[detinfo->channel] == false){
                                     firstHit_KLDC1_V[detinfo->channel] = tdc64_l.tdc;
                                     isFirstHit_KLDC1_V[detinfo->channel] = true;
                                 }
                             }
                             else if(detinfo->segment == 2){
+                                #if dev_kldc_fileout
                                 numKLDC2hits_V++;
                                 outFile_kldc2_V << " " << tdc64_l.tdc;
+                                #endif
                                 if(isFirstHit_KLDC2_V[detinfo->channel] == false){
                                     firstHit_KLDC2_V[detinfo->channel] = tdc64_l.tdc;
                                     isFirstHit_KLDC2_V[detinfo->channel] = true;
@@ -224,10 +241,7 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
             }
         }
     }
-    #if 0
-    std::cout << "[FilterTimeFrameSliceByMultiplicity::ProcessSlice] # of KLDC hits(around coincidence): \n\t" << "before: " << std::setfill(' ') << std::setw(5) << test_kldc_hits_before_coin << ", after: " << std::setfill(' ') << std::setw(5) << test_kldc_hits_after_coin << std::endl;
-    #endif
-    #if 1
+    #if dev_kldc_fileout
     if(numKLDC1hits_U == 0){
         outFile_kldc1_U << " -1" << std::endl;
     }

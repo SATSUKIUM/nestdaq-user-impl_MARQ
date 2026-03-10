@@ -22,7 +22,7 @@
 #define DEBUG 0
 #define chmap_speedtest 0
 #define dev_LF_parse 0
-#define dev_kldc_time_offset_check 1
+#define dev_kldc_time_offset_check 0
 #include <fstream>
 
 using nestdaq::FilterTimeFrameSliceABC;
@@ -279,6 +279,7 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
 
 void FilterTimeFrameSliceABC::PostRun()
 {
+   #if dev_kldc_time_offset_check
    outFile_kldc1_U.close();
    outFile_kldc1_Up.close();
    outFile_kldc1_Vp.close();
@@ -287,6 +288,7 @@ void FilterTimeFrameSliceABC::PostRun()
    outFile_kldc2_Up.close();
    outFile_kldc2_Vp.close();
    outFile_kldc2_V.close();
+   #endif
 }
 
 

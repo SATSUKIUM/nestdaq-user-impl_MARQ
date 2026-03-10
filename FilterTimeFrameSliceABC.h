@@ -21,7 +21,7 @@
 #include "FrameContainer.h"
 #include "Flt.cxx"
 
-#define dev_kldc_time_offset_check 1
+#define dev_kldc_time_offset_check 0
 
 namespace chmap{
    class ChannelMap; // forward declaration
