@@ -92,9 +92,7 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                     numUTOFLefthits++;
                 }
             }
-        }
-        
-        if(stfheader->femType == SubTimeFrame::TDC64L_V3){ // DCはlow resolution TDC
+        }else if(stfheader->femType == SubTimeFrame::TDC64L_V3){ // DCはlow resolution TDC
             auto& hbf = stf->at(0);
             nTDC = hbf->GetNumData();
             for(uint32_t iTDC=0; iTDC<nTDC; ++iTDC){
@@ -109,18 +107,17 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                 }
                 #if dev_ip_ch
                 std::cout << "\t[FilterTimeFrameSliceByMultiplicity::ProcessSlice] femId: " << std::hex << femId << std::dec << " ch: " << static_cast<int>(ch) << std::endl;
-                #endif
-                #if dev_ip_ch
+
                 std::cout << "\t[FilterTimeFrameSliceByMultiplicity::ProcessSlice] ip3rd: " << std::hex << ((femId>>8) & 0xFF) << std::dec << " ip4th: " << std::hex << (femId & 0xFF) << std::dec << std::endl;
                 std::cout << "\t[FilterTimeFrameSliceByMultiplicity::ProcessSlice] ch: " << static_cast<int>(ch) << std::endl;
-
                 #endif
+
                 detinfo = fChannelMapSimple->getDETItem( (femId >> 8) & 0xFF, (femId & 0xFF), ch);
                 if(detinfo != nullptr){
                     #if dev_chmap_simple_print_info
                     fChannelMapSimple->printDETinfo(*detinfo);
                     #endif
-                    if(detinfo->name == 0x4B4C4443) // 0x4B4C4443 in char: KLDC
+                    if(detinfo->name == 0x4B4C4443) // 0x4B4C4443 in char: "KLDC"
                     {
                         // detinfo->decode();
                         #if 1
@@ -182,7 +179,6 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
     std::cout << "[FilterTimeFrameSliceByMultiplicity::ProcessSlice] # of KLDC hits(around coincidence): \n\t" << "before: " << std::setfill(' ') << std::setw(5) << test_kldc_hits_before_coin << ", after: " << std::setfill(' ') << std::setw(5) << test_kldc_hits_after_coin << std::endl;
     #endif
     #if 1
-    // std::cout << "[FilterTimeFrameSliceByMultiplicity::ProcessSlice] # of KLDC hits: " << numKLDChits << std::endl;
     if(numKLDC1hits_U == 0){
         outFile_kldc1_U << " -1";
     }
@@ -231,17 +227,9 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
     else{
         outFile_kldc2_V << std::endl;
     }
-    // std::cout << "[FilterTimeFrameSliceByMultiplicity::ProcessSlice] # of KLDC hits: \n\t" << "U1 :" << std::setfill(' ') << std::setw(5) << numKLDC1hits_U << ", U2: " << std::setfill(' ') << std::setw(5) << numKLDC2hits_U << ", Up1: " << std::setfill(' ') << std::setw(5) << numKLDC1hits_Up << ", Up2: " << std::setfill(' ') << std::setw(5) << numKLDC2hits_Up << ", Vp1: " << std::setfill(' ') << std::setw(5) << numKLDC1hits_Vp << ", Vp2: " << std::setfill(' ') << std::setw(5) << numKLDC2hits_Vp << ", V1: " << std::setfill(' ') << std::setw(5) << numKLDC1hits_V << ", V2: " << std::setfill(' ') << std::setw(5) << numKLDC2hits_V  << std::endl;
     std::cout << "UTOF left: " << numUTOFLefthits << "\t" << " U1 :" << std::setfill(' ') << std::setw(5) << numKLDC1hits_U << ", U2: " << std::setfill(' ') << std::setw(5) << numKLDC2hits_U << ", Up1: " << std::setfill(' ') << std::setw(5) << numKLDC1hits_Up << ", Up2: " << std::setfill(' ') << std::setw(5) << numKLDC2hits_Up << ", Vp1: " << std::setfill(' ') << std::setw(5) << numKLDC1hits_Vp << ", Vp2: " << std::setfill(' ') << std::setw(5) << numKLDC2hits_Vp << ", V1: " << std::setfill(' ') << std::setw(5) << numKLDC1hits_V << ", V2: " << std::setfill(' ') << std::setw(5) << numKLDC2hits_V  << std::endl;
     #endif
-    numKLDC1hits_U = 0;
-    numKLDC1hits_Up = 0;
-    numKLDC1hits_Vp = 0;
-    numKLDC1hits_V = 0;
-    numKLDC2hits_U = 0;
-    numKLDC2hits_Up = 0;
-    numKLDC2hits_Vp = 0;
-    numKLDC2hits_V = 0;
+
     return false;
 } // FilterTimeFrameSliceByMultiplicity::ProcessSlice
 

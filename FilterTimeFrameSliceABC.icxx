@@ -279,6 +279,14 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
 
 void FilterTimeFrameSliceABC::PostRun()
 {
+   outFile_kldc1_U.close();
+   outFile_kldc1_Up.close();
+   outFile_kldc1_Vp.close();
+   outFile_kldc1_V.close();
+   outFile_kldc2_U.close();
+   outFile_kldc2_Up.close();
+   outFile_kldc2_Vp.close();
+   outFile_kldc2_V.close();
 }
 
 
