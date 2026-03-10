@@ -41,14 +41,14 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
     std::cout << "[FilterTimeFrameSliceByMultiplicity::ProcessSlice] lftdc4n * 4: " << lftdc4n * 4 << " ns" << std::endl;
     #endif
     #if 1
-    outFile_kldc1_U << lftdc4n * 4 << std::endl;
-    outFile_kldc1_Up << lftdc4n * 4 << std::endl;
-    outFile_kldc1_Vp << lftdc4n * 4 << std::endl;
-    outFile_kldc1_V << lftdc4n * 4 << std::endl;
-    outFile_kldc2_U << lftdc4n * 4 << std::endl;
-    outFile_kldc2_Up << lftdc4n * 4 << std::endl;
-    outFile_kldc2_Vp << lftdc4n * 4 << std::endl;
-    outFile_kldc2_V << lftdc4n * 4 << std::endl;
+    outFile_kldc1_U << lftdc4n * 4;
+    outFile_kldc1_Up << lftdc4n * 4;
+    outFile_kldc1_Vp << lftdc4n * 4;
+    outFile_kldc1_V << lftdc4n * 4;
+    outFile_kldc2_U << lftdc4n * 4;
+    outFile_kldc2_Up << lftdc4n * 4;
+    outFile_kldc2_Vp << lftdc4n * 4;
+    outFile_kldc2_V << lftdc4n * 4;
     #endif
 
     uint32_t test_kldc_hits_before_coin = 0;
