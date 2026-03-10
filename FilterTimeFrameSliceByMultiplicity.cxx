@@ -69,21 +69,44 @@ std::vector<FilterTimeFrameSliceByMultiplicity::Cluster> FilterTimeFrameSliceByM
 
 void FilterTimeFrameSliceByMultiplicity::printClusters(const std::vector<FilterTimeFrameSliceByMultiplicity::Cluster>& clusters)
 {
-     std::cout << "\nPrint Clusters" << std::endl;
-     std::cout << "\tNumber of clusters: " << clusters.size() << std::endl;
-     for(const auto& cluster : clusters){
-         int N = cluster.sizeCluster;
-         std::cout << "\tCluster size: " << N << " (";
-         for(size_t i=0; i<cluster.hits.size(); ++i){
-             uint8_t wire = std::get<0>(cluster.hits[i]);
-             uint32_t tdc = std::get<1>(cluster.hits[i]);
-             std::cout << "wire: " << static_cast<int>(wire) << ", tdc: " << tdc;
-             if(i != cluster.hits.size() - 1){
-                 std::cout << "; ";
-             }
-         }
-         std::cout << ")" << std::endl;
-     }
+    std::cout << "\nPrint Clusters" << std::endl;
+
+    if(clusters.size() > 0){
+        std::cout << "\nIn Slice" << std::endl;
+        std::cout << "\tNumber of clusters: " << clusters.size() << std::endl;
+    }else{
+        return;
+    }
+    for(const auto& cluster : clusters){
+        int N = cluster.sizeCluster;
+
+        // wire重心
+        double sumWire = 0.0;
+
+        // tdc平均
+        double sumTdc = 0.0;
+        for(const auto& hit : cluster.hits){
+            sumWire += std::get<0>(hit);
+            sumTdc  += std::get<1>(hit);
+        }
+
+        double wireCenter = sumWire / N;
+        double meanTdc = sumTdc / N;
+
+        // tdc標準偏差
+        double varTdc = 0.0;
+        for(const auto& hit : cluster.hits){
+            double diff = std::get<1>(hit) - meanTdc;
+            varTdc += diff * diff;
+        }
+        double stdTdc = std::sqrt(varTdc / N);
+
+        std::cout
+            << "\t\tCluster size: " << N
+            << ", wire center: " << wireCenter
+            << ", TDC stddev: " << stdTdc
+            << std::endl;
+    }
 }
 
 bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
