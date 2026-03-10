@@ -149,6 +149,9 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                         if(detinfo->plane == 0x5520) // "U "
                         {
                             if(detinfo->segment == 1){
+                                #if dev_kldc_firsthit_check
+                                std::cout << "KLDC1 U" << std::endl;
+                                #endif
                                 if(isExistHit_KLDC1_U[detinfo->channel] == false){
                                     firstHit_KLDC1_U[detinfo->channel] = tdc64_l.tdc - lftdc4n*4;
                                     isExistHit_KLDC1_U[detinfo->channel] = true;
@@ -164,6 +167,9 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                         else if(detinfo->plane == 0x5550) // "Up"
                         {
                             if(detinfo->segment == 1){
+                                #if dev_kldc_firsthit_check
+                                std::cout << "KLDC1 Up" << std::endl;
+                                #endif
                                 if(isExistHit_KLDC1_U[detinfo->channel+1] == false){
                                     firstHit_KLDC1_U[detinfo->channel+1] = tdc64_l.tdc - lftdc4n*4;
                                     isExistHit_KLDC1_U[detinfo->channel+1] = true;
@@ -185,6 +191,9 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                                 }
                             }
                             else if(detinfo->segment == 2){
+                                #if dev_kldc_firsthit_check
+                                std::cout << "KLDC2 Vp" << std::endl;
+                                #endif
                                 if(isExistHit_KLDC2_V[detinfo->channel+1] == false){
                                     firstHit_KLDC2_V[detinfo->channel+1] = tdc64_l.tdc - lftdc4n*4;
                                     isExistHit_KLDC2_V[detinfo->channel+1] = true;
@@ -200,6 +209,9 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                                 }
                             }
                             else if(detinfo->segment == 2){
+                                #if dev_kldc_firsthit_check
+                                std::cout << "KLDC2 V" << std::endl;
+                                #endif
                                 if(isExistHit_KLDC2_V[detinfo->channel] == false){
                                     firstHit_KLDC2_V[detinfo->channel] = tdc64_l.tdc - lftdc4n*4;
                                     isExistHit_KLDC2_V[detinfo->channel] = true;
