@@ -413,7 +413,7 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
     auto duration_clustering = std::chrono::duration<double, std::micro>(t_afterClustering - t_mid).count();
     auto duration_other = std::chrono::duration<double, std::micro>(t_end - t_start).count() - duration_clustering;
     auto duration = duration_clustering + duration_other;
-    outFile_multiplicity_filter_speedtest << tf.GetRealLength() << " " << duration << " " << duration_clustering << " " << duration_other << " " << numTotalClusters << std::endl; // Sliceサイズと処理時間
+    outFile_multiplicity_filter_speedtest << tf.GetRealLength() << " " << duration << " " << duration_clustering << " " << duration_other << " " << numTotalClusters << " " << clusters_KLDC1_U.size() << " " << clusters_KLDC1_V.size() << " " << clusters_KLDC2_U.size() << " " << clusters_KLDC2_V.size() << std::endl;
     #endif
 
     return pass;
