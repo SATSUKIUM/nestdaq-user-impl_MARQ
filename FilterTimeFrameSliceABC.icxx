@@ -23,8 +23,8 @@
 #define chmap_speedtest 0
 #define dev_LF_parse 0
 #define dev_kldc_time_offset_check 0
-#define dev_fileout_multiplicity_filter_speedtest 1
-#define dev_fileout_multiplicity_filter_speedtest_CondRun 0
+#define dev_fileout_multiplicity_filter_speedtest 0
+#define dev_fileout_multiplicity_filter_speedtest_CondRun 1
 #include <fstream>
 
 using nestdaq::FilterTimeFrameSliceABC;
@@ -313,7 +313,7 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
    auto t3 = std::chrono::high_resolution_clock::now(); // end of ConditionalRun()
    std::chrono::duration<double, std::micro> elapsed_Recv = t_2 - t_1;
    std::chrono::duration<double, std::micro> elapsed_CondRun = t3 - t_2 + t_1 - t_0; // ConditionalRun全体の時間からReceive()の時間を引く
-   outFile_multiplicity_filter_speedtest_CondRun << sizeTF << " " << sizeSlice << " " << elapsed_Recv.count() << std::endl;
+   outFile_multiplicity_filter_speedtest_CondRun << sizeTF << " " << sizeSlice << " " << elapsed_CondRun.count() << std::endl;
    #endif
    return true;
 }
