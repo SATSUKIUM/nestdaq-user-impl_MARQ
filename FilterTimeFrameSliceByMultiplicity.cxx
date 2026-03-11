@@ -30,7 +30,7 @@
 #define dev_kldc_fileout 0
 #define dev_kldc_firsthit_check 0
 #define dev_kldc_debug 0
-#define dev_fileout_multiplicity_filter_speedtest 1
+#define dev_fileout_multiplicity_filter_speedtest 0
 // #define DEBUG_throughput_per_slice 1
 
 using nestdaq::FilterTimeFrameSliceByMultiplicity;
