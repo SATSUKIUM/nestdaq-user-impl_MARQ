@@ -22,7 +22,8 @@
 #include "Flt.cxx"
 
 #define dev_kldc_time_offset_check 0
-#define dev_fileout_multiplicity_filter_speedtest 1
+#define dev_fileout_multiplicity_filter_speedtest 0
+#define dev_fileout_multiplicity_filter_speedtest_CondRun 1
 
 namespace chmap{
    class ChannelMap; // forward declaration
@@ -127,6 +128,10 @@ protected:
 
    #if dev_fileout_multiplicity_filter_speedtest
    std::ofstream outFile_multiplicity_filter_speedtest; // init in cxx
+   #endif
+
+   #if dev_fileout_multiplicity_filter_speedtest_CondRun
+   std::ofstream outFile_multiplicity_filter_speedtest_CondRun; // init in cxx
    #endif
    //==============================
    // std::string fLogLevelStr;

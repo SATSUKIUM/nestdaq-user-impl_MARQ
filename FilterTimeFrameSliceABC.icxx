@@ -23,6 +23,8 @@
 #define chmap_speedtest 0
 #define dev_LF_parse 0
 #define dev_kldc_time_offset_check 0
+#define dev_fileout_multiplicity_filter_speedtest 0
+#define dev_fileout_multiplicity_filter_speedtest_CondRun 1
 #include <fstream>
 
 using nestdaq::FilterTimeFrameSliceABC;
@@ -101,6 +103,10 @@ void FilterTimeFrameSliceABC::InitTask()
    #if dev_fileout_multiplicity_filter_speedtest
    outFile_multiplicity_filter_speedtest.open("/home/nestdaq/kashima/run/fileout/kldc/multiplicity_filter_speedtest.txt", std::ios::app);
    #endif
+
+   #if dev_fileout_multiplicity_filter_speedtest_CondRun
+   outFile_multiplicity_filter_speedtest_CondRun.open("/home/nestdaq/kashima/run/fileout/kldc/multiplicity_filter_speedtest_CondRun.txt", std::ios::app);
+   #endif
     
 }
 
@@ -112,6 +118,9 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
 {
    #if chmap_speedtest
    auto t0 = std::chrono::high_resolution_clock::now();
+   #endif
+   #if dev_fileout_multiplicity_filter_speedtest_CondRun
+   auto t_0 = std::chrono::high_resolution_clock::now();
    #endif
    fDoCheck = fKTimer[0].Check();
    for (auto& tf : fTFs) {
@@ -126,12 +135,18 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
    FairMQParts inParts;
    FairMQParts outParts;
 
+   #if dev_fileout_multiplicity_filter_speedtest_CondRun
+   auto t_1 = std::chrono::high_resolution_clock::now(); // before Reveive()
+   #endif
    #if chmap_speedtest
    auto t1 = std::chrono::high_resolution_clock::now();
    #endif
    if (Receive(inParts, fInputChannelName,0,1) <= 0) return true;
    #if chmap_speedtest
    auto t2 = std::chrono::high_resolution_clock::now();
+   #endif
+   #if dev_fileout_multiplicity_filter_speedtest_CondRun
+   auto t_2 = std::chrono::high_resolution_clock::now(); // after Receive()
    #endif
 
    ParseMessages(inParts);
@@ -205,8 +220,15 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
     * ...(four times in total)
     ***********************************************************************/
 
+   #if dev_fileout_multiplicity_filter_speedtest_CondRun
+   uint64_t sizeSlice = 0;
+   uint64_t sizeTF = 0;
+   #endif
    for (uint64_t ifrm = 0, nfrm = fTFs.size(); ifrm < nfrm; ++ifrm) {
       auto& tf = fTFs[ifrm];
+      #if dev_fileout_multiplicity_filter_speedtest_CondRun
+      sizeTF += tf.GetRealLength();
+      #endif
       bool doKeep = false;
 
       if (tf.GetHeader()->type == TimeFrame::META) { //TF(meta)
@@ -226,6 +248,9 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
 
          doKeep = true;
       } else { //TF(slice)
+         #if dev_fileout_multiplicity_filter_speedtest_CondRun
+         sizeSlice += tf.GetRealLength();
+         #endif
          lftdc4n = lf_tdc_block->UncheckedAt(idx_TFSLICE).time;
          /*↓へ持って入る。*/
          doKeep = ProcessSlice(tf); //TOF判定関数
@@ -239,7 +264,11 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
       if (!doKeep) continue;
       tf.GetHeader()->length = tf.GetRealLength();
       tf.CopyAllTo<copyUnit>(outdata);
-   }
+   } // for(uint64_t ifrm = 0, nfrm = fTFs.size(); ifrm < nfrm; ++ifrm)
+
+   #if 1
+   std::cout << "tf size: " << sizeTF << " slice size: " << sizeSlice << std::endl;
+   #endif
    
    // LOG(info) << outdata->size() ;
    FairMQMessagePtr msgall(MessageUtil::NewMessage(*this,std::move(outdataptr)));
@@ -278,6 +307,11 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
       ofs << "numSlice: " << numSlice << " elapsed_Recv: " << elapsed_recv.count() << " elapsed_CondRun: "  << elapsed.count() << " end_of_ConditionalRun()\n ";
       ofs.close();
    }
+   #endif
+   #if dev_fileout_multiplicity_filter_speedtest_CondRun
+   auto t3 = std::chrono::high_resolution_clock::now(); // end of ConditionalRun()
+   std::chrono::duration<double, std::micro> elapsed_Recv = t_2 - t_1;
+   std::chrono::duration<double, std::micro> elapsed_CondRun = t3 - t2 + t_1 - t_0; // ConditionalRun全体の時間からReceive()の時間を引く
    #endif
    return true;
 }
