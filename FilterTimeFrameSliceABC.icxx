@@ -223,7 +223,6 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
    #if dev_fileout_multiplicity_filter_speedtest_CondRun
    uint64_t sizeSlice = 0;
    uint64_t sizeTF = 0;
-   int numSlice = 0;
    #endif
    for (uint64_t ifrm = 0, nfrm = fTFs.size(); ifrm < nfrm; ++ifrm) {
       auto& tf = fTFs[ifrm];
