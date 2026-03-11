@@ -382,10 +382,14 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
     } // for(int iWire=0; iWire<256; ++iWire)
     #endif
 
+    #if dev_fileout_multiplicity_filter_speedtest
+    auto t_mid = std::chrono::high_resolution_clock::now();
     std::vector<Cluster> clusters_KLDC1_U = findClusters(isExistHit_KLDC1_U, firstHit_KLDC1_U, 2);
     std::vector<Cluster> clusters_KLDC1_V = findClusters(isExistHit_KLDC1_V, firstHit_KLDC1_V, 2);
     std::vector<Cluster> clusters_KLDC2_U = findClusters(isExistHit_KLDC2_U, firstHit_KLDC2_U, 2);
     std::vector<Cluster> clusters_KLDC2_V = findClusters(isExistHit_KLDC2_V, firstHit_KLDC2_V, 2);
+    auto t_afterClustering = std::chrono::high_resolution_clock::now();
+    #endif
 
     #if 0
     std::cout << "\n\n\ncluster processing result:" << std::endl;
@@ -404,9 +408,12 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
     bool pass = clusters_KLDC1_V.size() > 0 || clusters_KLDC1_U.size() > 0 || clusters_KLDC2_U.size() > 0 || clusters_KLDC2_V.size() > 0;
 
     #if dev_fileout_multiplicity_filter_speedtest
+    int numTotalClusters = clusters_KLDC1_U.size() + clusters_KLDC1_V.size() + clusters_KLDC2_U.size() + clusters_KLDC2_V.size();
     auto t_end = std::chrono::high_resolution_clock::now();
-    auto duration = std::chrono::duration<double, std::micro>(t_end - t_start).count();
-    outFile_multiplicity_filter_speedtest << tf.GetRealLength() << " " << duration << std::endl; // Sliceサイズと処理時間
+    auto duration_clustering = std::chrono::duration<double, std::micro>(t_afterClustering - t_mid).count();
+    auto duration_other = std::chrono::duration<double, std::micro>(t_end - t_start).count() - duration_clustering;
+    auto duration = duration_clustering + duration_other;
+    outFile_multiplicity_filter_speedtest << tf.GetRealLength() << " " << duration << " " << duration_clustering << " " << duration_other << " " << numTotalClusters << std::endl; // Sliceサイズと処理時間
     #endif
 
     return pass;
