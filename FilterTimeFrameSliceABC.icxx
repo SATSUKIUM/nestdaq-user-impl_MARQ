@@ -311,7 +311,7 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
    #if dev_fileout_multiplicity_filter_speedtest_CondRun
    auto t3 = std::chrono::high_resolution_clock::now(); // end of ConditionalRun()
    std::chrono::duration<double, std::micro> elapsed_Recv = t_2 - t_1;
-   std::chrono::duration<double, std::micro> elapsed_CondRun = t3 - t2 + t_1 - t_0; // ConditionalRun全体の時間からReceive()の時間を引く
+   std::chrono::duration<double, std::micro> elapsed_CondRun = t3 - t_2 + t_1 - t_0; // ConditionalRun全体の時間からReceive()の時間を引く
    #endif
    return true;
 }
