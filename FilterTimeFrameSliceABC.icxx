@@ -267,7 +267,8 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
    } // for(uint64_t ifrm = 0, nfrm = fTFs.size(); ifrm < nfrm; ++ifrm)
 
    #if 1
-   std::cout << "tf size: " << sizeTF << " slice size: " << sizeSlice << std::endl;
+   // std::cout << "tf size: " << sizeTF << " slice size: " << sizeSlice << std::endl;
+   std::cout << "TF size - Slice size: " << sizeTF - sizeSlice << std::endl;
    #endif
    
    // LOG(info) << outdata->size() ;
