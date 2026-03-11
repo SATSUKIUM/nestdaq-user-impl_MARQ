@@ -23,8 +23,8 @@
 #define chmap_speedtest 0
 #define dev_LF_parse 0
 #define dev_kldc_time_offset_check 0
-#define dev_fileout_multiplicity_filter_speedtest 0
-#define dev_fileout_multiplicity_filter_speedtest_CondRun 1
+#define dev_fileout_multiplicity_filter_speedtest 1
+#define dev_fileout_multiplicity_filter_speedtest_CondRun 0
 #include <fstream>
 
 using nestdaq::FilterTimeFrameSliceABC;

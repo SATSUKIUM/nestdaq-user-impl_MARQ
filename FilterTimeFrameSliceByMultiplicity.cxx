@@ -30,7 +30,7 @@
 #define dev_kldc_fileout 0
 #define dev_kldc_firsthit_check 0
 #define dev_kldc_debug 0
-#define dev_fileout_multiplicity_filter_speedtest 0
+#define dev_fileout_multiplicity_filter_speedtest 1
 // #define DEBUG_throughput_per_slice 1
 
 using nestdaq::FilterTimeFrameSliceByMultiplicity;
@@ -384,10 +384,10 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
 
     #if dev_fileout_multiplicity_filter_speedtest
     auto t_mid = std::chrono::high_resolution_clock::now();
-    std::vector<Cluster> clusters_KLDC1_U = findClusters(isExistHit_KLDC1_U, firstHit_KLDC1_U, 2);
-    std::vector<Cluster> clusters_KLDC1_V = findClusters(isExistHit_KLDC1_V, firstHit_KLDC1_V, 2);
-    std::vector<Cluster> clusters_KLDC2_U = findClusters(isExistHit_KLDC2_U, firstHit_KLDC2_U, 2);
-    std::vector<Cluster> clusters_KLDC2_V = findClusters(isExistHit_KLDC2_V, firstHit_KLDC2_V, 2);
+    std::vector<Cluster> clusters_KLDC1_U = findClusters(isExistHit_KLDC1_U, firstHit_KLDC1_U, 1);
+    std::vector<Cluster> clusters_KLDC1_V = findClusters(isExistHit_KLDC1_V, firstHit_KLDC1_V, 1);
+    std::vector<Cluster> clusters_KLDC2_U = findClusters(isExistHit_KLDC2_U, firstHit_KLDC2_U, 1);
+    std::vector<Cluster> clusters_KLDC2_V = findClusters(isExistHit_KLDC2_V, firstHit_KLDC2_V, 1);
     auto t_afterClustering = std::chrono::high_resolution_clock::now();
     #endif
 
@@ -405,7 +405,7 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
     printClusters(clusters_KLDC2_V);
     #endif
 
-    // bool pass = clusters_KLDC1_V.size() > 0 || clusters_KLDC1_U.size() > 0 || clusters_KLDC2_U.size() > 0 || clusters_KLDC2_V.size() > 0;
+    bool pass = clusters_KLDC1_V.size() > 0 || clusters_KLDC1_U.size() > 0 || clusters_KLDC2_U.size() > 0 || clusters_KLDC2_V.size() > 0;
 
     #if dev_fileout_multiplicity_filter_speedtest
     int numTotalClusters = clusters_KLDC1_U.size() + clusters_KLDC1_V.size() + clusters_KLDC2_U.size() + clusters_KLDC2_V.size();
@@ -416,8 +416,8 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
     outFile_multiplicity_filter_speedtest << tf.GetRealLength() << " " << duration << " " << duration_clustering << " " << duration_other << " " << numTotalClusters << " " << clusters_KLDC1_U.size() << " " << clusters_KLDC1_V.size() << " " << clusters_KLDC2_U.size() << " " << clusters_KLDC2_V.size() << std::endl;
     #endif
 
-    // return pass;
-    return false;
+    return pass;
+    // return false;
 } // FilterTimeFrameSliceByMultiplicity::ProcessSlice
 
 void addCustomOptions(bpo::options_description& options)
