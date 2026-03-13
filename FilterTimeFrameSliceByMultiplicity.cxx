@@ -416,8 +416,8 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
     outFile_multiplicity_filter_speedtest << tf.GetRealLength() << " " << duration << " " << duration_clustering << " " << duration_other << " " << numTotalClusters << " " << clusters_KLDC1_U.size() << " " << clusters_KLDC1_V.size() << " " << clusters_KLDC2_U.size() << " " << clusters_KLDC2_V.size() << std::endl;
     #endif
 
-    // return pass;
-    return false;
+    bool pass = (clusters_KLDC1_U.size() + clusters_KLDC1_V.size() + clusters_KLDC2_U.size() + clusters_KLDC2_V.size()) >= 2;
+    return pass;
 } // FilterTimeFrameSliceByMultiplicity::ProcessSlice
 
 void addCustomOptions(bpo::options_description& options)
