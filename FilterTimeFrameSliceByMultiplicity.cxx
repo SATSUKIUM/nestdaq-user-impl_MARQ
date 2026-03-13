@@ -384,10 +384,12 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
 
     #if dev_fileout_multiplicity_filter_speedtest
     auto t_mid = std::chrono::high_resolution_clock::now();
+    #endif
     std::vector<Cluster> clusters_KLDC1_U = findClusters(isExistHit_KLDC1_U, firstHit_KLDC1_U, 1);
     std::vector<Cluster> clusters_KLDC1_V = findClusters(isExistHit_KLDC1_V, firstHit_KLDC1_V, 1);
     std::vector<Cluster> clusters_KLDC2_U = findClusters(isExistHit_KLDC2_U, firstHit_KLDC2_U, 1);
     std::vector<Cluster> clusters_KLDC2_V = findClusters(isExistHit_KLDC2_V, firstHit_KLDC2_V, 1);
+    #if dev_fileout_multiplicity_filter_speedtest
     auto t_afterClustering = std::chrono::high_resolution_clock::now();
     #endif
 
