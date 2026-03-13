@@ -419,7 +419,7 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
     #endif
 
     bool pass = (clusters_KLDC1_U.size() + clusters_KLDC1_V.size() + clusters_KLDC2_U.size() + clusters_KLDC2_V.size()) >= 2;
-    return true;
+    return pass;
 } // FilterTimeFrameSliceByMultiplicity::ProcessSlice
 
 void addCustomOptions(bpo::options_description& options)
