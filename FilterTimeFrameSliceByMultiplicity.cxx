@@ -385,6 +385,10 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
     #if dev_fileout_multiplicity_filter_speedtest
     auto t_mid = std::chrono::high_resolution_clock::now();
     #endif
+    ////////////////////////////////////////////////////
+    // find clusters in each combined layer which includes half-cell shifted layers
+    // findClusters(std::vector<bool>& isExistHit, std::vector<uint32_t>& firstHit, int minClusterSize)
+    ////////////////////////////////////////////////////
     std::vector<Cluster> clusters_KLDC1_U = findClusters(isExistHit_KLDC1_U, firstHit_KLDC1_U, 1);
     std::vector<Cluster> clusters_KLDC1_V = findClusters(isExistHit_KLDC1_V, firstHit_KLDC1_V, 1);
     std::vector<Cluster> clusters_KLDC2_U = findClusters(isExistHit_KLDC2_U, firstHit_KLDC2_U, 1);
@@ -418,7 +422,10 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
     outFile_multiplicity_filter_speedtest << tf.GetRealLength() << " " << duration << " " << duration_clustering << " " << duration_other << " " << numTotalClusters << " " << clusters_KLDC1_U.size() << " " << clusters_KLDC1_V.size() << " " << clusters_KLDC2_U.size() << " " << clusters_KLDC2_V.size() << std::endl;
     #endif
 
-    bool pass = (clusters_KLDC1_U.size() + clusters_KLDC1_V.size() + clusters_KLDC2_U.size() + clusters_KLDC2_V.size()) >= 2;
+    ////////////////////////////////////////////////////
+    // logic for multiplicity cut
+    ////////////////////////////////////////////////////
+    bool pass = (clusters_KLDC1_U.size() + clusters_KLDC1_V.size() + clusters_KLDC2_U.size() + clusters_KLDC2_V.size()) >= 4;
     return pass;
 } // FilterTimeFrameSliceByMultiplicity::ProcessSlice
 
