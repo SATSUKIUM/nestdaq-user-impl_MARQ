@@ -27,7 +27,7 @@
 
 namespace chmap{
    class ChannelMap; // forward declaration
-   class ChannelMapSimple; // forward declaration
+   class ChannelMapDirect; // forward declaration
 }
 
 namespace nestdaq {
