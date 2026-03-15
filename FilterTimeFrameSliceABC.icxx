@@ -223,6 +223,7 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
    #if dev_fileout_multiplicity_filter_speedtest_CondRun
    uint64_t sizeSlice = 0;
    uint64_t sizeTF = 0;
+   auto t_before_ProcessSlice = std::chrono::high_resolution_clock::now();
    #endif
    for (uint64_t ifrm = 0, nfrm = fTFs.size(); ifrm < nfrm; ++ifrm) {
       auto& tf = fTFs[ifrm];
@@ -266,6 +267,9 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
       tf.GetHeader()->length = tf.GetRealLength();
       tf.CopyAllTo<copyUnit>(outdata);
    } // for(uint64_t ifrm = 0, nfrm = fTFs.size(); ifrm < nfrm; ++ifrm)
+   #if dev_fileout_multiplicity_filter_speedtest_CondRun
+   auto t_after_ProcessSlice = std::chrono::high_resolution_clock::now();
+   #endif
 
    #if 1
    // std::cout << "tf size: " << sizeTF << " slice size: " << sizeSlice << std::endl;
@@ -314,7 +318,8 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
    auto t3 = std::chrono::high_resolution_clock::now(); // end of ConditionalRun()
    std::chrono::duration<double, std::micro> elapsed_Recv = t_2 - t_1;
    std::chrono::duration<double, std::micro> elapsed_CondRun = t3 - t_2 + t_1 - t_0; // ConditionalRun全体の時間からReceive()の時間を引く
-   outFile_multiplicity_filter_speedtest_CondRun << sizeTF << " " << sizeSlice << " " << elapsed_CondRun.count() << " "  << numSlice << std::endl;
+   std::chrono::duration<double, std::micro> elapsed_ProcessSlice = t_after_ProcessSlice - t_before_ProcessSlice;
+   outFile_multiplicity_filter_speedtest_CondRun << sizeTF << " " << sizeSlice << " " << elapsed_CondRun.count() << " "  << numSlice << " " << elapsed_ProcessSlice.count() << std::endl;
    #endif
    return true;
 }
