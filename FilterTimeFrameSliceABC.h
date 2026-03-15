@@ -22,8 +22,8 @@
 #include "Flt.cxx"
 
 #define dev_kldc_time_offset_check 0
-#define dev_fileout_multiplicity_filter_speedtest 0
-#define dev_fileout_multiplicity_filter_speedtest_CondRun 1
+#define dev_fileout_multiplicity_filter_speedtest 1
+#define dev_fileout_multiplicity_filter_speedtest_CondRun 0
 
 namespace chmap{
    class ChannelMap; // forward declaration
@@ -111,7 +111,7 @@ protected:
    int fSplitMethod    {0};
 
    chmap::ChannelMap* fChannelMap {nullptr}; // FilterTimeFrameSliceABCのコンストラクタでは初期化されていないため、参照ではなくポインタで保持するとよい(と恩師が言っていました。)
-   chmap::ChannelMapSimple* fChannelMapSimple {nullptr};
+   chmap::ChannelMapDirect* fChannelMapDirect {nullptr};
 
    //==============================
    // check for kldc time offset

@@ -16,15 +16,15 @@
 #include <chrono> //処理時間計測用
 
 #include <channel_map.hpp>
-#include <channel_map_simple.hpp>
+#include <channel_map_direct.hpp>
 #include <channel_map_simple_item.hpp>
 
 #define DEBUG 0
 #define chmap_speedtest 0
 #define dev_LF_parse 0
 #define dev_kldc_time_offset_check 0
-#define dev_fileout_multiplicity_filter_speedtest 0
-#define dev_fileout_multiplicity_filter_speedtest_CondRun 1
+#define dev_fileout_multiplicity_filter_speedtest 1
+#define dev_fileout_multiplicity_filter_speedtest_CondRun 0
 #include <fstream>
 
 using nestdaq::FilterTimeFrameSliceABC;
@@ -78,14 +78,14 @@ void FilterTimeFrameSliceABC::InitTask()
    // channel-map-simple initialization
    fChMapDataFilePath = fConfig->GetValue<std::string>(opt::ChMapFilePath.data());
 
-   chmap::ChannelMapSimple& chmapSimpleInstance = chmap::ChannelMapSimple::get_instance();
+   chmap::ChannelMapDirect& chmapDirectInstance = chmap::ChannelMapDirect::get_instance();
    chmapFile = "/home/nestdaq/kashima/run/mapdata_T103_20260311.csv";
-   LOG(INFO) << "Initializing ChannelMapSimple with file: " << chmapFile;
-   chmapSimpleInstance.initialize(chmapFile);
+   LOG(INFO) << "Initializing ChannelMapDirect with file: " << chmapFile;
+   chmapDirectInstance.initialize(chmapFile);
 
-   fChannelMapSimple = &chmapSimpleInstance;
+   fChannelMapDirect = &chmapDirectInstance;
    #if 1 // check if init is successful
-   LOG(INFO) << "ChannelMapSimple initialized. Number of channels: " << fChannelMapSimple->getNumberOfChannels();
+   LOG(INFO) << "ChannelMapDirect initialized. Number of channels: " << fChannelMapDirect->getNumberOfChannels();
    #endif
    //==============================
 

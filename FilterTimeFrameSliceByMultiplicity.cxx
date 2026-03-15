@@ -11,7 +11,7 @@
 #include "TimeFrameHeader.h"
 #include "FrameContainer.h" // TTF, TSTF, THBF, TLF(parse raw data)
 
-#include <channel_map_simple.hpp>
+#include <channel_map_direct.hpp>
 #include <channel_map_simple_item.hpp>
 
 // 書き出しファイル名用
@@ -30,7 +30,7 @@
 #define dev_kldc_fileout 0
 #define dev_kldc_firsthit_check 0
 #define dev_kldc_debug 0
-#define dev_fileout_multiplicity_filter_speedtest 0
+#define dev_fileout_multiplicity_filter_speedtest 1
 // #define DEBUG_throughput_per_slice 1
 
 using nestdaq::FilterTimeFrameSliceByMultiplicity;
@@ -228,7 +228,7 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                 std::cout << "\t[FilterTimeFrameSliceByMultiplicity::ProcessSlice] ch: " << static_cast<int>(ch) << std::endl;
                 #endif
 
-                detinfo = fChannelMapSimple->getDETItem( (femId >> 8) & 0xFF, (femId & 0xFF), ch);
+                detinfo = fChannelMapDirect->getDETItem( (femId >> 8) & 0xFF, (femId & 0xFF), ch);
                 // if(detinfo != nullptr){
                 //     if(detinfo->name == 0x4B4C4443) // 0x4B4C4443 in char: "KLDC"
                 //     {
