@@ -101,11 +101,11 @@ void FilterTimeFrameSliceABC::InitTask()
    #endif
 
    #if dev_fileout_multiplicity_filter_speedtest
-   outFile_multiplicity_filter_speedtest.open("/home/nestdaq/kashima/run/fileout/kldc/multiplicity_filter_speedtest.txt", std::ios::app);
+   outFile_multiplicity_filter_speedtest.open("/home/nestdaq/kashima/run/fileout/kldc_direct/multiplicity_filter_speedtest.txt", std::ios::app);
    #endif
 
    #if dev_fileout_multiplicity_filter_speedtest_CondRun
-   outFile_multiplicity_filter_speedtest_CondRun.open("/home/nestdaq/kashima/run/fileout/kldc/multiplicity_filter_speedtest_CondRun.txt", std::ios::app);
+   outFile_multiplicity_filter_speedtest_CondRun.open("/home/nestdaq/kashima/run/fileout/kldc_direct/multiplicity_filter_speedtest_CondRun.txt", std::ios::app);
    #endif
     
 }
