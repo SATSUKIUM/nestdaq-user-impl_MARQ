@@ -22,8 +22,8 @@
 #include "Flt.cxx"
 
 #define dev_kldc_time_offset_check 0
-#define dev_fileout_multiplicity_filter_speedtest 0
-#define dev_fileout_multiplicity_filter_speedtest_CondRun 1
+#define dev_fileout_multiplicity_filter_speedtest 1
+#define dev_fileout_multiplicity_filter_speedtest_CondRun 0
 
 namespace chmap{
    class ChannelMap; // forward declaration
