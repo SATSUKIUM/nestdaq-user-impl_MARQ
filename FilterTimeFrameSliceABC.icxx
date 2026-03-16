@@ -24,7 +24,8 @@
 #define dev_LF_parse 0
 #define dev_kldc_time_offset_check 0
 #define dev_fileout_multiplicity_filter_speedtest 0
-#define dev_fileout_multiplicity_filter_speedtest_CondRun 1
+#define dev_fileout_multiplicity_filter_speedtest_CondRun 0
+#define dev_fileout_multiplicity_filter_reduction_ratio 1
 #include <fstream>
 
 using nestdaq::FilterTimeFrameSliceABC;
@@ -107,6 +108,10 @@ void FilterTimeFrameSliceABC::InitTask()
    #if dev_fileout_multiplicity_filter_speedtest_CondRun
    outFile_multiplicity_filter_speedtest_CondRun.open("/home/nestdaq/kashima/run/fileout/kldc_direct/multiplicity_filter_speedtest_CondRun.txt", std::ios::app);
    #endif
+
+   #if dev_fileout_multiplicity_filter_reduction_ratio
+   outFile_multiplicity_filter_reduction_ratio.open("/home/nestdaq/kashima/run/fileout/kldc_direct/multiplicity_filter_reduction_ratio.txt", std::ios::app);
+   #endif // numSlice, passSlice, sizeSlice(sum), sizePass(sum)
     
 }
 
@@ -190,6 +195,9 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
    auto outdata = outdataptr.get();
 
    int numSlice = 0;
+   int passSlice = 0;
+   uint64_t sizeSlice = 0;
+   uint64_t sizePass = 0;
    int idx_TFMETA = 0; // for synchronization of TF and LF
    uint64_t idx_TFSLICE = 0; // for synchronization of TF and LF
    TLF* lf = &fLFs[idx_TFMETA]; // TLF (ref: FrameContainer.h, LF header and LF TDC blocks)
@@ -249,6 +257,10 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
 
          doKeep = true;
       } else { //TF(slice)
+         #if dev_fileout_multiplicity_filter_reduction_ratio
+         numSlice++;
+         sizeSlice += tf.GetRealLength();
+         #endif
          #if dev_fileout_multiplicity_filter_speedtest_CondRun
          numSlice++;
          sizeSlice += tf.GetRealLength();
@@ -256,6 +268,12 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
          lftdc4n = lf_tdc_block->UncheckedAt(idx_TFSLICE).time;
          /*↓へ持って入る。*/
          doKeep = ProcessSlice(tf); //TOF判定関数
+         #if dev_fileout_multiplicity_filter_reduction_ratio
+         if(doKeep){
+            passSlice++;
+            sizePass += tf.GetRealLength();
+         }
+         #endif
          
          #if dev_LF_parse
          std::cout << "\t[FilterTimeFrameSliceABC::ConditionalRun] lftdc4n: " << lftdc4n << std::endl;
@@ -320,6 +338,10 @@ bool FilterTimeFrameSliceABC::ConditionalRun()
    std::chrono::duration<double, std::micro> elapsed_CondRun = t3 - t_2 + t_1 - t_0; // ConditionalRun全体の時間からReceive()の時間を引く
    std::chrono::duration<double, std::micro> elapsed_ProcessSlice = t_after_ProcessSlice - t_before_ProcessSlice;
    outFile_multiplicity_filter_speedtest_CondRun << sizeTF << " " << sizeSlice << " " << elapsed_CondRun.count() << " "  << numSlice << " " << elapsed_ProcessSlice.count() << std::endl;
+   #endif
+
+   #if dev_fileout_multiplicity_filter_reduction_ratio
+   outFile_multiplicity_filter_reduction_ratio << numSlice << " " << passSlice << " " << sizeSlice << " " << sizePass << std::endl;
    #endif
    return true;
 }
