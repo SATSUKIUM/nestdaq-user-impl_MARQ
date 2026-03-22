@@ -473,7 +473,7 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
         ScatteredParticleLayerCount++;
     }
 
-    pass = (ScatteredParticleLayerCount >= 3);
+    pass = (ScatteredParticleLayerCount >= 4);
 
     #endif
     return pass;
