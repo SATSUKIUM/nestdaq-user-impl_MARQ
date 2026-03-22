@@ -443,7 +443,7 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
     if(clusters_KLDC2_V.size() >= 2){
         ScatteredParticleLayerCount++;
     }
-    pass = (ScatteredParticleLayerCount >= 1);
+    pass = (ScatteredParticleLayerCount >= 2);
 
     #endif
     return pass;
