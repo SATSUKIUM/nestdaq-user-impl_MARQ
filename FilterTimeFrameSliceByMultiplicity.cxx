@@ -143,16 +143,27 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
     #endif
 
     /*
-    半セルずれたレイヤを同じレイヤとみなす、クラスタリングの第1段階
+    UとU'を別のレイヤーとしてクラスタリングする
     */
-    uint32_t firstHit_KLDC1_U[256] = {0}; // 256 channels in KLDC1 U layer(including U and Up)
-    uint32_t firstHit_KLDC1_V[256] = {0}; // 256 channels in KLDC1 V layer(including V and Vp)
-    uint32_t firstHit_KLDC2_U[256] = {0}; // 256 channels in KLDC2 U layer(including U and Up)
-    uint32_t firstHit_KLDC2_V[256] = {0}; // 256 channels in KLDC2 V layer(including V and Vp)
-    bool isExistHit_KLDC1_U[256] = {false}; // 256 channels in KLDC1 U layer(including U and Up)
-    bool isExistHit_KLDC1_V[256] = {false}; // 256 channels in KLDC1 V layer(including V and Vp)
-    bool isExistHit_KLDC2_U[256] = {false}; // 256 channels in KLDC2 U layer(including U and Up)
-    bool isExistHit_KLDC2_V[256] = {false}; // 256 channels in KLDC2 V layer(including V and Vp)
+    uint32_t firstHit_KLDC1_U[128] = {0}; // 128 channels in KLDC1 U layer
+    uint32_t firstHit_KLDC1_Up[128] = {0}; // 128 channels in KLDC1 U' layer
+    uint32_t firstHit_KLDC1_V[128] = {0}; // 128 channels in KLDC1 V layer
+    uint32_t firstHit_KLDC1_Vp[128] = {0}; // 128 channels in KLDC1 V' layer
+
+    uint32_t firstHit_KLDC2_U[128] = {0}; // 128 channels in KLDC2 U layer
+    uint32_t firstHit_KLDC2_Up[128] = {0}; // 128 channels in KLDC2 U' layer
+    uint32_t firstHit_KLDC2_V[128] = {0}; // 128 channels in KLDC2 V layer
+    uint32_t firstHit_KLDC2_Vp[128] = {0}; // 128 channels in KLDC2 V' layer
+
+    bool isExistHit_KLDC1_U[128] = {false}; // 128 channels in KLDC1 U layer
+    bool isExistHit_KLDC1_Up[128] = {false}; // 128 channels in KLDC1 U' layer
+    bool isExistHit_KLDC1_V[128] = {false}; // 128 channels in KLDC1 V layer
+    bool isExistHit_KLDC1_Vp[128] = {false}; // 128 channels in KLDC1 V' layer
+
+    bool isExistHit_KLDC2_U[128] = {false}; // 128 channels in KLDC2 U layer
+    bool isExistHit_KLDC2_Up[128] = {false}; // 128 channels in KLDC2 U' layer
+    bool isExistHit_KLDC2_V[128] = {false}; // 128 channels in KLDC2 V layer
+    bool isExistHit_KLDC2_Vp[128] = {false}; // 128 channels in KLDC2 V' layer
     /*
     生データのTDC値は同じ検出器から来るヒットであれば格納されている順番は時系列である前提
     */
@@ -267,30 +278,30 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
                         else if(detinfo->plane == 0x5550) // "UP"
                         {
                             if(detinfo->segment == 1){
-                                if(isExistHit_KLDC1_U[detinfo->channel+1] == false){
-                                    firstHit_KLDC1_U[detinfo->channel+1] = tdc64_l.tdc - lftdc4n*4;
-                                    isExistHit_KLDC1_U[detinfo->channel+1] = true;
+                                if(isExistHit_KLDC1_Up[detinfo->channel] == false){
+                                    firstHit_KLDC1_Up[detinfo->channel] = tdc64_l.tdc - lftdc4n*4;
+                                    isExistHit_KLDC1_Up[detinfo->channel] = true;
                                 }
                             }
                             else if(detinfo->segment == 2){
-                                if(isExistHit_KLDC2_U[detinfo->channel+1] == false){
-                                    firstHit_KLDC2_U[detinfo->channel+1] = tdc64_l.tdc - lftdc4n*4;
-                                    isExistHit_KLDC2_U[detinfo->channel+1] = true;
+                                if(isExistHit_KLDC2_Up[detinfo->channel] == false){
+                                    firstHit_KLDC2_Up[detinfo->channel] = tdc64_l.tdc - lftdc4n*4;
+                                    isExistHit_KLDC2_Up[detinfo->channel] = true;
                                 }
                             }
                         }
                         else if(detinfo->plane == 0x5650) // "VP"
                         {
                             if(detinfo->segment == 1){
-                                if(isExistHit_KLDC1_V[detinfo->channel+1] == false){
-                                    firstHit_KLDC1_V[detinfo->channel+1] = tdc64_l.tdc - lftdc4n*4;
-                                    isExistHit_KLDC1_V[detinfo->channel+1] = true;
+                                if(isExistHit_KLDC1_Vp[detinfo->channel] == false){
+                                    firstHit_KLDC1_Vp[detinfo->channel] = tdc64_l.tdc - lftdc4n*4;
+                                    isExistHit_KLDC1_Vp[detinfo->channel] = true;
                                 }
                             }
                             else if(detinfo->segment == 2){
-                                if(isExistHit_KLDC2_V[detinfo->channel+1] == false){
-                                    firstHit_KLDC2_V[detinfo->channel+1] = tdc64_l.tdc - lftdc4n*4;
-                                    isExistHit_KLDC2_V[detinfo->channel+1] = true;
+                                if(isExistHit_KLDC2_Vp[detinfo->channel] == false){
+                                    firstHit_KLDC2_Vp[detinfo->channel] = tdc64_l.tdc - lftdc4n*4;
+                                    isExistHit_KLDC2_Vp[detinfo->channel] = true;
                                 }
                             }
                         }
@@ -390,9 +401,14 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
     // findClusters(std::vector<bool>& isExistHit, std::vector<uint32_t>& firstHit, int minClusterSize)
     ////////////////////////////////////////////////////
     std::vector<Cluster> clusters_KLDC1_U = findClusters(isExistHit_KLDC1_U, firstHit_KLDC1_U, 1);
+    std::vector<Cluster> clusters_KLDC1_Up = findClusters(isExistHit_KLDC1_Up, firstHit_KLDC1_Up, 1);
     std::vector<Cluster> clusters_KLDC1_V = findClusters(isExistHit_KLDC1_V, firstHit_KLDC1_V, 1);
+    std::vector<Cluster> clusters_KLDC1_Vp = findClusters(isExistHit_KLDC1_Vp, firstHit_KLDC1_Vp, 1);
+
     std::vector<Cluster> clusters_KLDC2_U = findClusters(isExistHit_KLDC2_U, firstHit_KLDC2_U, 1);
+    std::vector<Cluster> clusters_KLDC2_Up = findClusters(isExistHit_KLDC2_Up, firstHit_KLDC2_Up, 1);
     std::vector<Cluster> clusters_KLDC2_V = findClusters(isExistHit_KLDC2_V, firstHit_KLDC2_V, 1);
+    std::vector<Cluster> clusters_KLDC2_Vp = findClusters(isExistHit_KLDC2_Vp, firstHit_KLDC2_Vp, 1);
     #if dev_fileout_multiplicity_filter_speedtest
     auto t_afterClustering = std::chrono::high_resolution_clock::now();
     #endif
@@ -434,16 +450,30 @@ bool FilterTimeFrameSliceByMultiplicity::ProcessSlice(TTF& tf)
     if(clusters_KLDC1_V.size() >= 2){
         ScatteredParticleLayerCount++;
     }
+    if(clusters_KLDC1_Vp.size() >= 2){
+        ScatteredParticleLayerCount++;
+    }   
+    if(clusters_KLDC1_Up.size() >= 2){
+        ScatteredParticleLayerCount++;
+    }
     if(clusters_KLDC1_U.size() >= 2){
         ScatteredParticleLayerCount++;
     }
+
     if(clusters_KLDC2_U.size() >= 2){
+        ScatteredParticleLayerCount++;
+    }
+    if(clusters_KLDC2_Up.size() >= 2){
+        ScatteredParticleLayerCount++;
+    }
+    if(clusters_KLDC2_Vp.size() >= 2){
         ScatteredParticleLayerCount++;
     }
     if(clusters_KLDC2_V.size() >= 2){
         ScatteredParticleLayerCount++;
     }
-    pass = (ScatteredParticleLayerCount >= 2);
+
+    pass = (ScatteredParticleLayerCount >= 1);
 
     #endif
     return pass;
